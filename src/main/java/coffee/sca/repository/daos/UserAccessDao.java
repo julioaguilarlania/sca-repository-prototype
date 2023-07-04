@@ -1,0 +1,15 @@
+package coffee.sca.repository.daos;
+
+import coffee.sca.repository.entities.UserAccess;
+import java.util.List;
+import java.util.UUID;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+/**
+ *
+ * @author JulioAguilar
+ */
+public interface UserAccessDao extends JpaRepository<UserAccess, UUID> {
+    List<UserAccess> findByEmail(String email);
+    List<UserAccess> findByNameContainingIgnoreCase(String name);
+}
