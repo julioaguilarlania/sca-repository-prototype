@@ -4,6 +4,7 @@ import coffee.sca.repository.daos.UserAccessDao;
 import coffee.sca.repository.dtos.UserDto;
 import coffee.sca.repository.entities.UserAccess;
 import java.util.List;
+import org.modelmapper.ModelMapper;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class UserController {
     
     UserAccessDao userDao;
+    ModelMapper mapper;
 
     public UserController(UserAccessDao userDao) {
         this.userDao = userDao;
@@ -32,6 +34,10 @@ public class UserController {
     }
     
     private UserDto toDto(UserAccess user) {
-        return new UserDto();
+        return mapper.map(user, UserDto.class);
+    }
+    
+    private UserAccess toEntity(UserDto userDto) {
+        return mapper.map(userDto, UserAccess.class);
     }
 }
