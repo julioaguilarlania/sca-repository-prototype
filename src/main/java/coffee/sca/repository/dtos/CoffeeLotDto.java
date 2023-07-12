@@ -1,11 +1,17 @@
 package coffee.sca.repository.dtos;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.Date;
 
 /**
  *
  * @author jaguilar
  */
+@Schema(
+        name = "Coffee Lot",
+        description = "Lot from where a sample was taken.",
+        type = "object"
+)
 public class CoffeeLotDto {
     private String lotDescription;
     private String lotWeight;

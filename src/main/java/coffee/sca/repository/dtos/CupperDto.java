@@ -1,10 +1,19 @@
 package coffee.sca.repository.dtos;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 /**
  *
  * @author jaguilar
  */
+@Schema(
+        name = "Coffee Cupper",
+        description = "Cupper that performed an assessment",
+        type = "object"
+)
 public class CupperDto {
+    @Schema(description = "Unique identifier of a Cupper within the context of a cupping session."
+        + " It might bear no conection to a unique identifier within the app.")    
     private String id;
     private String email;
     private String name;
