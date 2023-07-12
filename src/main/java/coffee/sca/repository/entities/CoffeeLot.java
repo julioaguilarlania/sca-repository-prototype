@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package coffee.sca.repository.entities;
 
 import java.io.Serializable;
@@ -19,6 +15,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
+import java.util.UUID;
 
 /**
  *
@@ -33,9 +30,8 @@ public class CoffeeLot implements Serializable {
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
-    @Lob
     @Column(name = "uid_lot")
-    private Object uidLot;
+    private UUID uidLot;
     @Column(name = "lot_description")
     private String lotDescription;
     @Column(name = "lot_weight")
@@ -53,7 +49,6 @@ public class CoffeeLot implements Serializable {
     private String bagWeight;
     @Column(name = "packaging_material")
     private String packagingMaterial;
-    @Lob
     @Column(name = "extended_information")
     private Object extendedInformation;
     @OneToMany(mappedBy = "uidLot")
@@ -66,7 +61,7 @@ public class CoffeeLot implements Serializable {
     public CoffeeLot() {
     }
 
-    public CoffeeLot(Object uidLot) {
+    public CoffeeLot(UUID uidLot) {
         this.uidLot = uidLot;
     }
 
@@ -74,7 +69,7 @@ public class CoffeeLot implements Serializable {
         return uidLot;
     }
 
-    public void setUidLot(Object uidLot) {
+    public void setUidLot(UUID uidLot) {
         this.uidLot = uidLot;
     }
 

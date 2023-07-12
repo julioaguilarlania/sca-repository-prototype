@@ -22,6 +22,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
+import java.util.UUID;
 
 /**
  *
@@ -36,9 +37,8 @@ public class AssessmentAffective implements Serializable {
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
-    @Lob
     @Column(name = "uid_assessment")
-    private Object uidAssessment;
+    private UUID uidAssessment;
     @Basic(optional = false)
     @Column(name = "assessment_date")
     @Temporal(TemporalType.DATE)
@@ -82,11 +82,11 @@ public class AssessmentAffective implements Serializable {
     public AssessmentAffective() {
     }
 
-    public AssessmentAffective(Object uidAssessment) {
+    public AssessmentAffective(UUID uidAssessment) {
         this.uidAssessment = uidAssessment;
     }
 
-    public AssessmentAffective(Object uidAssessment, Date assessmentDate, String assessmentType, boolean isBlind, boolean hasDefectMoldy, boolean hasDefectPhenolic, boolean hasDefectPotato, BigDecimal score, boolean isScoreCalculated) {
+    public AssessmentAffective(UUID uidAssessment, Date assessmentDate, String assessmentType, boolean isBlind, boolean hasDefectMoldy, boolean hasDefectPhenolic, boolean hasDefectPotato, BigDecimal score, boolean isScoreCalculated) {
         this.uidAssessment = uidAssessment;
         this.assessmentDate = assessmentDate;
         this.assessmentType = assessmentType;
@@ -98,11 +98,11 @@ public class AssessmentAffective implements Serializable {
         this.isScoreCalculated = isScoreCalculated;
     }
 
-    public Object getUidAssessment() {
+    public UUID getUidAssessment() {
         return uidAssessment;
     }
 
-    public void setUidAssessment(Object uidAssessment) {
+    public void setUidAssessment(UUID uidAssessment) {
         this.uidAssessment = uidAssessment;
     }
 

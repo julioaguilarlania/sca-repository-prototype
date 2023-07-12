@@ -6,6 +6,7 @@ import coffee.sca.repository.entities.UserAccess;
 import java.util.List;
 import org.modelmapper.ModelMapper;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -13,7 +14,8 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author JulioAguilar
  */
-@RestController("/api")
+@RestController
+@RequestMapping("/api")
 public class UserController {
     
     UserAccessDao userDao;

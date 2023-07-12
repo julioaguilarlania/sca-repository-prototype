@@ -18,6 +18,7 @@ import jakarta.persistence.NamedQuery;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
+import java.util.UUID;
 
 /**
  *
@@ -32,9 +33,8 @@ public class AssessmentDescriptive implements Serializable {
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
-    @Lob
     @Column(name = "uid_assessment")
-    private Object uidAssessment;
+    private UUID uidAssessment;
     @Basic(optional = false)
     @Column(name = "assessment_date")
     @Temporal(TemporalType.DATE)
@@ -62,22 +62,22 @@ public class AssessmentDescriptive implements Serializable {
     public AssessmentDescriptive() {
     }
 
-    public AssessmentDescriptive(Object uidAssessment) {
+    public AssessmentDescriptive(UUID uidAssessment) {
         this.uidAssessment = uidAssessment;
     }
 
-    public AssessmentDescriptive(Object uidAssessment, Date assessmentDate, String assessmentType, boolean isBlind) {
+    public AssessmentDescriptive(UUID uidAssessment, Date assessmentDate, String assessmentType, boolean isBlind) {
         this.uidAssessment = uidAssessment;
         this.assessmentDate = assessmentDate;
         this.assessmentType = assessmentType;
         this.isBlind = isBlind;
     }
 
-    public Object getUidAssessment() {
+    public UUID getUidAssessment() {
         return uidAssessment;
     }
 
-    public void setUidAssessment(Object uidAssessment) {
+    public void setUidAssessment(UUID uidAssessment) {
         this.uidAssessment = uidAssessment;
     }
 

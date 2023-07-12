@@ -23,6 +23,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
+import java.util.UUID;
 
 /**
  *
@@ -37,9 +38,8 @@ public class CoffeeSample implements Serializable {
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
-    @Lob
     @Column(name = "uid_sample")
-    private Object uidSample;
+    private UUID uidSample;
     @Basic(optional = false)
     @Column(name = "sample_date")
     @Temporal(TemporalType.DATE)
@@ -58,7 +58,6 @@ public class CoffeeSample implements Serializable {
     private String producerName;
     @Column(name = "producer_info")
     private String producerInfo;
-    @Lob
     @Column(name = "extended_information")
     private Object extendedInformation;
     @JoinTable(name = "sample_variety", joinColumns = {
@@ -96,20 +95,20 @@ public class CoffeeSample implements Serializable {
     public CoffeeSample() {
     }
 
-    public CoffeeSample(Object uidSample) {
+    public CoffeeSample(UUID uidSample) {
         this.uidSample = uidSample;
     }
 
-    public CoffeeSample(Object uidSample, Date sampleDate) {
+    public CoffeeSample(UUID uidSample, Date sampleDate) {
         this.uidSample = uidSample;
         this.sampleDate = sampleDate;
     }
 
-    public Object getUidSample() {
+    public UUID getUidSample() {
         return uidSample;
     }
 
-    public void setUidSample(Object uidSample) {
+    public void setUidSample(UUID uidSample) {
         this.uidSample = uidSample;
     }
 

@@ -31,7 +31,7 @@ public class AffectiveDefect implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Basic(optional = false)
-    @Column(name = "defect_id")
+    @Column(name = "defect_id", columnDefinition = "uuid")
     private Integer defectId;
     @Basic(optional = false)
     @Column(name = "cup_number")

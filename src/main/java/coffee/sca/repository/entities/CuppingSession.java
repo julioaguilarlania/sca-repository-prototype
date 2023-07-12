@@ -21,6 +21,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
+import java.util.UUID;
 
 /**
  *
@@ -35,9 +36,8 @@ public class CuppingSession implements Serializable {
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
-    @Lob
     @Column(name = "uid_session")
-    private Object uidSession;
+    private UUID uidSession;
     @Column(name = "session_date")
     @Temporal(TemporalType.DATE)
     private Date sessionDate;
@@ -64,15 +64,15 @@ public class CuppingSession implements Serializable {
     public CuppingSession() {
     }
 
-    public CuppingSession(Object uidSession) {
+    public CuppingSession(UUID uidSession) {
         this.uidSession = uidSession;
     }
 
-    public Object getUidSession() {
+    public UUID getUidSession() {
         return uidSession;
     }
 
-    public void setUidSession(Object uidSession) {
+    public void setUidSession(UUID uidSession) {
         this.uidSession = uidSession;
     }
 

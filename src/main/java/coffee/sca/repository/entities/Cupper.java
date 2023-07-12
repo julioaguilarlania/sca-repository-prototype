@@ -18,6 +18,7 @@ import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import java.util.UUID;
 
 /**
  *
@@ -32,9 +33,8 @@ public class Cupper implements Serializable {
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
-    @Lob
     @Column(name = "uid_cupper")
-    private Object uidCupper;
+    private UUID uidCupper;
     @Column(name = "email")
     private String email;
     @Column(name = "name")
@@ -54,15 +54,15 @@ public class Cupper implements Serializable {
     public Cupper() {
     }
 
-    public Cupper(Object uidCupper) {
+    public Cupper(UUID uidCupper) {
         this.uidCupper = uidCupper;
     }
 
-    public Object getUidCupper() {
+    public UUID getUidCupper() {
         return uidCupper;
     }
 
-    public void setUidCupper(Object uidCupper) {
+    public void setUidCupper(UUID uidCupper) {
         this.uidCupper = uidCupper;
     }
 

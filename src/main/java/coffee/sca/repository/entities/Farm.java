@@ -53,7 +53,6 @@ public class Farm implements Serializable {
     private String soilType;
     @Column(name = "agricultural_style")
     private String agriculturalStyle;
-    @Lob
     @Column(name = "extended_information")
     private Object extendedInformation;
     @ManyToMany(mappedBy = "farmCollection")
