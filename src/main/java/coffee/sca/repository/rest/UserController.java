@@ -1,11 +1,16 @@
 package coffee.sca.repository.rest;
 
 import coffee.sca.repository.daos.UserAccessDao;
+import coffee.sca.repository.dtos.AccessToken;
 import coffee.sca.repository.dtos.UserDto;
 import coffee.sca.repository.entities.UserAccess;
+import io.swagger.v3.oas.annotations.Operation;
 import java.util.List;
 import org.modelmapper.ModelMapper;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -35,6 +40,41 @@ public class UserController {
                 .toList();
     }
     
+    @PostMapping(value="/auth/register")
+    @Operation(
+            description = "Request registration of new user",
+            requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(
+                    description="User data. See Schemas section for details of the expected attributes.",
+                    required = true
+            )
+    )
+    public ResponseEntity<UserDto> register(@RequestBody UserDto user) {
+        return ResponseEntity.ok(null);
+    }
+    
+    @PostMapping(value = "/auth/request_token")
+    @Operation(
+            description = "Request access token",
+            requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(
+                    description="User data. Only email and access_key are required",
+                    required = true
+            )
+    )
+    public ResponseEntity<AccessToken> requestAccessToken(@RequestBody UserDto user) {
+        return ResponseEntity.ok(null);
+    }
+    
+    @PostMapping(value = "/auth/refresh_token")
+    @Operation(
+            description = "Refresh access token",
+            requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(
+                    description="Access token to be extended. It must not have expired.",
+                    required = true
+            )
+    )
+    public ResponseEntity<AccessToken> refreshAccessToken(@RequestBody AccessToken token) {
+        return ResponseEntity.ok(null);
+    }
     private UserDto toDto(UserAccess user) {
         return mapper.map(user, UserDto.class);
     }

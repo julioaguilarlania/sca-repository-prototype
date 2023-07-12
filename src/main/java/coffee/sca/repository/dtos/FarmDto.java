@@ -1,11 +1,17 @@
 package coffee.sca.repository.dtos;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.math.BigDecimal;
 
 /**
  *
  * @author jaguilar
  */
+@Schema(
+        name = "Farm",
+        description = "Coffee farm",
+        type = "object"
+)
 public class FarmDto {
     private String farmName;
     private String locationRegion;
