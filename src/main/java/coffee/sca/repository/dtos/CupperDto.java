@@ -17,8 +17,7 @@ public class CupperDto {
     private String id;
     private String email;
     private String name;
-    // TODO: Map
-    //private Company companyId;
+    private CompanyDto company;
 
     public String getId() {
         return id;
