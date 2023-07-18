@@ -40,6 +40,18 @@ public class UserController {
                 .toList();
     }
     
+    @GetMapping(value="/requests")
+    @Operation(
+            description = "Get list of registration requests"
+    )
+    public List<UserDto> getRequests() {
+        return this.userDao
+                .findByStatus("REQUESTED")
+                .stream()
+                .map(this::toDto)
+                .toList();
+    }
+    
     @PostMapping(value="/auth/register")
     @Operation(
             description = "Request registration of new user",

@@ -18,7 +18,12 @@ public class AssessmentDto {
     @Schema(description = "Unique identifier of a sample within the context of the cupping session."
             + " It might bear no conection to a unique identifier within the app.")
     private String sampleId;
-    private Object physicalSection;
+    @Schema(description = "Assessment type such as: simple, example, combined.")
+    private String assessmentType;
+    private boolean isBlind;
+    private String purpose;
+    
+    private AssessmentPhysicalSectionDto physicalSection;
     private Object descriptiveSection;
     private Object affectiveSection;
     private Object extrinsicSection;
@@ -38,12 +43,37 @@ public class AssessmentDto {
     public void setSampleId(String sampleId) {
         this.sampleId = sampleId;
     }
+    
+     public String getAssessmentType() {
+        return assessmentType;
+    }
 
-    public Object getPhysicalSection() {
+    public void setAssessmentType(String assessmentType) {
+        this.assessmentType = assessmentType;
+    }
+
+    public boolean isIsBlind() {
+        return isBlind;
+    }
+
+    public void setIsBlind(boolean isBlind) {
+        this.isBlind = isBlind;
+    }
+
+    public String getPurpose() {
+        return purpose;
+    }
+
+    public void setPurpose(String purpose) {
+        this.purpose = purpose;
+    }
+
+
+    public AssessmentPhysicalSectionDto getPhysicalSection() {
         return physicalSection;
     }
 
-    public void setPhysicalSection(Object physicalSection) {
+    public void setPhysicalSection(AssessmentPhysicalSectionDto physicalSection) {
         this.physicalSection = physicalSection;
     }
 

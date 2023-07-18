@@ -12,4 +12,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface UserAccessDao extends JpaRepository<UserAccess, UUID> {
     List<UserAccess> findByEmail(String email);
     List<UserAccess> findByNameContainingIgnoreCase(String name);
+    List<UserAccess> findByStatus(String status);
 }
