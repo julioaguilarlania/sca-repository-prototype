@@ -10,9 +10,12 @@ import io.swagger.v3.oas.annotations.headers.Header;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -48,6 +51,22 @@ public class UserController {
                 .stream()
                 .map(this::toDto)
                 .toList();
+    }
+    
+    @GetMapping(value="/users/{id}")
+    @Operation(
+        description = "Get a user information by the id assigned at registration"
+    )
+    public ResponseEntity<UserDto> getUserById(@PathVariable("id") String id) {
+        Optional<UserAccess> userOp = this.userDao
+                .findById(UUID.fromString(id));
+        if (userOp.isPresent()) {
+            return ResponseEntity.ok(toDto(userOp.get()));
+        }
+        else {
+            return ResponseEntity.notFound().build();
+        }
+        
     }
     
     @GetMapping(value="/requests")
