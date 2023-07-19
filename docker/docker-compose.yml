@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: admin.pg
-      POSTGRES_DB: sca
+      POSTGRES_DB: sca_repository
     ports:
       - "5432:5432"
   pgadmin:
