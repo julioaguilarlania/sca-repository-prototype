@@ -12,6 +12,46 @@ import io.swagger.v3.oas.annotations.media.Schema;
         type = "object"
 )
 public class UserDto {
+    @Schema(name = "id", format = "uuid", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+    private String id;
+    @Schema(name = "name", example = "CoffeeTastingApp")
     private String name;
+    @Schema(name = "email", example = "app_uploads@example.com")
     private String email;
+    @Schema(name = "status", description="REQUEST,ACTIVE,INACTIVE", example = "ACTIVE")
+    private String status;
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+    
+    
 }
