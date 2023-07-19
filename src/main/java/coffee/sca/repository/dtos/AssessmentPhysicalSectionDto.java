@@ -1,9 +1,16 @@
 package coffee.sca.repository.dtos;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 /**
  *
  * @author jaguilar
  */
+@Schema(
+        name = "Assessment Physical Section",
+        type = "object",
+        description = "Physical section of a coffee sample assessment"
+)
 public class AssessmentPhysicalSectionDto {
 
     private String coffeeColor;

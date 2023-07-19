@@ -42,6 +42,14 @@ public class CupperDto {
     public void setName(String name) {
         this.name = name;
     }
+
+    public CompanyDto getCompany() {
+        return company;
+    }
+
+    public void setCompany(CompanyDto company) {
+        this.company = company;
+    }
     
     
 }

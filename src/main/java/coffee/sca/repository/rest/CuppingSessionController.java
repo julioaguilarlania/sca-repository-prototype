@@ -2,6 +2,9 @@ package coffee.sca.repository.rest;
 
 import coffee.sca.repository.dtos.CuppingSessionDto;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.headers.Header;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -23,7 +26,12 @@ public class CuppingSessionController {
                     description="Full JSON description of the Tasting Session. See Schemas section for details of the expected attributes.",
                     required = true
             )
-            )
+        )
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "Successful operation"),
+        @ApiResponse(responseCode = "422", description = "Required information was missing",
+                headers = {@Header(name = "Error", description = "Details of the error")})
+    })
     public ResponseEntity uploadTastingSession(@RequestBody CuppingSessionDto tastingSession) {
         return ResponseEntity.ok(null);
     }

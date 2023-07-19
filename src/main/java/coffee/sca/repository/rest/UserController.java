@@ -5,6 +5,10 @@ import coffee.sca.repository.dtos.AccessToken;
 import coffee.sca.repository.dtos.UserDto;
 import coffee.sca.repository.entities.UserAccess;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.headers.Header;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import java.util.List;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.ResponseEntity;
@@ -32,7 +36,13 @@ public class UserController {
     
     
     @GetMapping(value="/users", params = {"name"})
-    public List<UserDto> getUsers(@RequestParam String name) {
+    @Operation(
+            description = "Get list of users whose name or email matches the value"
+    )
+    public List<UserDto> getUsers(
+            @RequestParam 
+            @Parameter(name = "name", description = "String to be found in name or email")
+                    String name) {
         return this.userDao
                 .findByNameContainingIgnoreCase(name)
                 .stream()
@@ -60,6 +70,11 @@ public class UserController {
                     required = true
             )
     )
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "Successful operation"),
+        @ApiResponse(responseCode = "422", description = "Error: Required information is missing",
+                headers = {@Header(name = "Error", description = "Details of the wrong information")})
+    })
     public ResponseEntity<UserDto> register(@RequestBody UserDto user) {
         return ResponseEntity.ok(null);
     }
@@ -72,6 +87,11 @@ public class UserController {
                     required = true
             )
     )
+    @ApiResponses(value = {
+        @ApiResponse(responseCode="200", description="Successful operation"),
+        @ApiResponse(responseCode="422", description="Error: Missing or incorrect information",
+                headers = {@Header(name = "Error", description = "Details of the wrong information")})
+    })
     public ResponseEntity<AccessToken> requestAccessToken(@RequestBody UserDto user) {
         return ResponseEntity.ok(null);
     }
@@ -84,6 +104,11 @@ public class UserController {
                     required = true
             )
     )
+    @ApiResponses(value = {
+        @ApiResponse(responseCode="200", description="Successful operation"),
+        @ApiResponse(responseCode="422", description="Error: Incorrect or expired token",
+                headers = {@Header(name = "Error", description = "Details of the error")})
+    })
     public ResponseEntity<AccessToken> refreshAccessToken(@RequestBody AccessToken token) {
         return ResponseEntity.ok(null);
     }
