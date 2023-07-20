@@ -2,6 +2,7 @@ package coffee.sca.repository.rest;
 
 import coffee.sca.repository.daos.UserAccessDao;
 import coffee.sca.repository.dtos.AccessToken;
+import coffee.sca.repository.dtos.AuthRequestDto;
 import coffee.sca.repository.dtos.UserDto;
 import coffee.sca.repository.entities.UserAccess;
 import io.swagger.v3.oas.annotations.Operation;
@@ -81,7 +82,7 @@ public class UserController {
                 .toList();
     }
     
-    @PostMapping(value="/auth/register")
+    @PostMapping(value="/users/register")
     @Operation(
             description = "Request registration of new user",
             requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(
@@ -111,7 +112,7 @@ public class UserController {
         @ApiResponse(responseCode="422", description="Error: Missing or incorrect information",
                 headers = {@Header(name = "Error", description = "Details of the wrong information")})
     })
-    public ResponseEntity<AccessToken> requestAccessToken(@RequestBody UserDto user) {
+    public ResponseEntity<AccessToken> requestAccessToken(@RequestBody AuthRequestDto user) {
         return ResponseEntity.ok(null);
     }
     

@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api")
 public class CuppingSessionController {
 
-    @PostMapping(value="/tasting_session")
+    @PostMapping(value="/cupping_session")
     @Operation(
             description = "Upload the full information of a Tasting Session",
             requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(
