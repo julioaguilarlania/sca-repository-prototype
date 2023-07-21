@@ -13,7 +13,9 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import org.modelmapper.Converter;
 import org.modelmapper.ModelMapper;
+import org.modelmapper.TypeMap;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -34,9 +36,23 @@ public class UserController {
     UserAccessDao userDao;
     ModelMapper mapper;
 
-    public UserController(UserAccessDao userDao) {
+    public UserController(ModelMapper mapper, UserAccessDao userDao) {
+        this.mapper = mapper;
         this.userDao = userDao;
+        prepareMapper(this.mapper);
     }  
+    
+    private Converter<UUID, String> uuidToString = u -> u.toString();
+    private void prepareMapper(ModelMapper mapper) {
+        TypeMap<UserAccess, UserDto> propMapper = mapper.createTypeMap(UserAccess.class, UserDto.class);
+  
+        propMapper.addMapping(UserAccess::getUidUser, UserDto::setId);
+        /*
+        propMapper.addMappings(
+                mpr -> mpr.using(uuidToString).map(UserAccess::getUidUser,UserDto::setId)
+        );
+*/
+    }
     
     
     @GetMapping(value="/users", params = {"name"})
@@ -48,7 +64,7 @@ public class UserController {
             @Parameter(name = "name", description = "String to be found in name or email")
                     String name) {
         return this.userDao
-                .findByNameContainingIgnoreCase(name)
+                .findByNameContainingIgnoreCaseOrEmailContainingIgnoreCase(name, name)
                 .stream()
                 .map(this::toDto)
                 .toList();
