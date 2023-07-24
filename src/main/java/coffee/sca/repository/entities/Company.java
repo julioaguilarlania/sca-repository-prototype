@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package coffee.sca.repository.entities;
 
 import java.io.Serializable;
@@ -12,8 +8,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.NamedQueries;
-import jakarta.persistence.NamedQuery;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
@@ -23,8 +17,6 @@ import jakarta.persistence.Table;
  */
 @Entity
 @Table(name = "company")
-@NamedQueries({
-    @NamedQuery(name = "Company.findAll", query = "SELECT c FROM Company c")})
 public class Company implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -41,8 +33,6 @@ public class Company implements Serializable {
     private String companySize;
     @Column(name = "country")
     private String country;
-    @OneToMany(mappedBy = "companyId")
-    private Collection<Cupper> cupperCollection;
 
     public Company() {
     }
@@ -89,14 +79,6 @@ public class Company implements Serializable {
 
     public void setCountry(String country) {
         this.country = country;
-    }
-
-    public Collection<Cupper> getCupperCollection() {
-        return cupperCollection;
-    }
-
-    public void setCupperCollection(Collection<Cupper> cupperCollection) {
-        this.cupperCollection = cupperCollection;
     }
 
     @Override

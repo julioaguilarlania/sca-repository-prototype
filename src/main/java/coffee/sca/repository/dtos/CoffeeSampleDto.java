@@ -17,12 +17,12 @@ public class CoffeeSampleDto {
     @Schema(description = "Unique identifier of the sample within the context of the cupping session."
             + " It might bear no conection to a unique identifier within the app.")
     private String id;
-    private Date sampleDate;
-    private String sampleNumber;
-    private String sampleIdentifier;
-    private String sampleWeight;
-    private String sampleType;
-    private String sampleDescription;
+    private Date date;
+    private String number;
+    private String identifier;
+    private String weight;
+    private String type;
+    private String description;
     private String producerName;
     private String producerInfo;
     private Object extendedInformation;
@@ -43,52 +43,52 @@ public class CoffeeSampleDto {
         this.id = id;
     }
 
-    public Date getSampleDate() {
-        return sampleDate;
+    public Date getDate() {
+        return date;
     }
 
-    public void setSampleDate(Date sampleDate) {
-        this.sampleDate = sampleDate;
+    public void setDate(Date date) {
+        this.date = date;
     }
 
-    public String getSampleNumber() {
-        return sampleNumber;
+    public String getNumber() {
+        return number;
     }
 
-    public void setSampleNumber(String sampleNumber) {
-        this.sampleNumber = sampleNumber;
+    public void setNumber(String number) {
+        this.number = number;
     }
 
-    public String getSampleIdentifier() {
-        return sampleIdentifier;
+    public String getIdentifier() {
+        return identifier;
     }
 
-    public void setSampleIdentifier(String sampleIdentifier) {
-        this.sampleIdentifier = sampleIdentifier;
+    public void setIdentifier(String identifier) {
+        this.identifier = identifier;
     }
 
-    public String getSampleWeight() {
-        return sampleWeight;
+    public String getWeight() {
+        return weight;
     }
 
-    public void setSampleWeight(String sampleWeight) {
-        this.sampleWeight = sampleWeight;
+    public void setWeight(String weight) {
+        this.weight = weight;
     }
 
-    public String getSampleType() {
-        return sampleType;
+    public String getType() {
+        return type;
     }
 
-    public void setSampleType(String sampleType) {
-        this.sampleType = sampleType;
+    public void setType(String type) {
+        this.type = type;
     }
 
-    public String getSampleDescription() {
-        return sampleDescription;
+    public String getDescription() {
+        return description;
     }
 
-    public void setSampleDescription(String sampleDescription) {
-        this.sampleDescription = sampleDescription;
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public String getProducerName() {

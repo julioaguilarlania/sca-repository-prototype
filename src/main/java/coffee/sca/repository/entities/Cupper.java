@@ -10,6 +10,7 @@ import jakarta.persistence.Basic;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Lob;
@@ -32,18 +33,18 @@ public class Cupper implements Serializable {
 
     private static final long serialVersionUID = 1L;
     @Id
-    @Basic(optional = false)
+    @GeneratedValue
     @Column(name = "uid_cupper")
     private UUID uidCupper;
     @Column(name = "email")
     private String email;
     @Column(name = "name")
     private String name;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "uidCupper")
-    private Collection<AssessmentExtrinsic> assessmentExtrinsicCollection;
     @JoinColumn(name = "company_id", referencedColumnName = "company_id")
     @ManyToOne
     private Company companyId;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "uidCupper")
+    private Collection<AssessmentExtrinsic> assessmentExtrinsicCollection;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "uidCupper")
     private Collection<AssessmentDescriptive> assessmentDescriptiveCollection;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "uidCupper")

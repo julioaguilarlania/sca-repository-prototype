@@ -13,8 +13,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.NamedQueries;
-import jakarta.persistence.NamedQuery;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
@@ -24,8 +22,6 @@ import jakarta.persistence.Table;
  */
 @Entity
 @Table(name = "source_data_provider")
-@NamedQueries({
-    @NamedQuery(name = "SourceDataProvider.findAll", query = "SELECT s FROM SourceDataProvider s")})
 public class SourceDataProvider implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -39,8 +35,6 @@ public class SourceDataProvider implements Serializable {
     private String name;
     @Column(name = "description")
     private String description;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "dataproviderId")
-    private Collection<CuppingSession> cuppingSessionCollection;
 
     public SourceDataProvider() {
     }
@@ -76,14 +70,6 @@ public class SourceDataProvider implements Serializable {
 
     public void setDescription(String description) {
         this.description = description;
-    }
-
-    public Collection<CuppingSession> getCuppingSessionCollection() {
-        return cuppingSessionCollection;
-    }
-
-    public void setCuppingSessionCollection(Collection<CuppingSession> cuppingSessionCollection) {
-        this.cuppingSessionCollection = cuppingSessionCollection;
     }
 
     @Override

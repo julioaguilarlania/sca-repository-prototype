@@ -11,6 +11,7 @@ import jakarta.persistence.Basic;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Lob;
@@ -29,14 +30,12 @@ import java.util.UUID;
  */
 @Entity
 @Table(name = "cupping_session")
-@NamedQueries({
-    @NamedQuery(name = "CuppingSession.findAll", query = "SELECT c FROM CuppingSession c")})
 public class CuppingSession implements Serializable {
 
     private static final long serialVersionUID = 1L;
     @Id
-    @Basic(optional = false)
     @Column(name = "uid_session")
+    @GeneratedValue
     private UUID uidSession;
     @Column(name = "session_date")
     @Temporal(TemporalType.DATE)
@@ -49,14 +48,14 @@ public class CuppingSession implements Serializable {
     private String cupDescription;
     @JoinColumn(name = "dataprovider_id", referencedColumnName = "dataprovider_id")
     @ManyToOne(optional = false)
-    private SourceDataProvider dataproviderId;
+    private SourceDataProvider dataprovider;
     @OneToMany(mappedBy = "uidSession")
     private Collection<AssessmentExtrinsic> assessmentExtrinsicCollection;
     @OneToMany(mappedBy = "uidSession")
     private Collection<AssessmentDescriptive> assessmentDescriptiveCollection;
     @OneToMany(mappedBy = "uidSession")
     private Collection<AssessmentAffective> assessmentAffectiveCollection;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "uidSession")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "session")
     private Collection<CoffeeSample> coffeeSampleCollection;
     @OneToMany(mappedBy = "uidSession")
     private Collection<AssessmentPhysical> assessmentPhysicalCollection;
@@ -108,12 +107,12 @@ public class CuppingSession implements Serializable {
         this.cupDescription = cupDescription;
     }
 
-    public SourceDataProvider getDataproviderId() {
-        return dataproviderId;
+    public SourceDataProvider getDataprovider() {
+        return dataprovider;
     }
 
-    public void setDataproviderId(SourceDataProvider dataproviderId) {
-        this.dataproviderId = dataproviderId;
+    public void setDataprovider(SourceDataProvider dataprovider) {
+        this.dataprovider = dataprovider;
     }
 
     public Collection<AssessmentExtrinsic> getAssessmentExtrinsicCollection() {

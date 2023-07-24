@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package coffee.sca.repository.entities;
 
 import java.io.Serializable;
@@ -14,7 +10,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
-import jakarta.persistence.Lob;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.NamedQueries;
@@ -75,22 +70,14 @@ public class CoffeeSample implements Serializable {
         @JoinColumn(name = "origin_id", referencedColumnName = "origin_id")})
     @ManyToMany
     private Collection<Origin> originCollection;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "uidSample")
-    private Collection<AssessmentExtrinsic> assessmentExtrinsicCollection;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "uidSample")
-    private Collection<AssessmentDescriptive> assessmentDescriptiveCollection;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "uidSample")
-    private Collection<AssessmentAffective> assessmentAffectiveCollection;
     @JoinColumn(name = "uid_lot", referencedColumnName = "uid_lot")
     @ManyToOne
     private CoffeeLot uidLot;
     @JoinColumn(name = "uid_session", referencedColumnName = "uid_session")
     @ManyToOne(optional = false)
-    private CuppingSession uidSession;
+    private CuppingSession session;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "uidSample")
     private Collection<CoffeeProcessing> coffeeProcessingCollection;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "uidSample")
-    private Collection<AssessmentPhysical> assessmentPhysicalCollection;
 
     public CoffeeSample() {
     }
@@ -208,30 +195,6 @@ public class CoffeeSample implements Serializable {
         this.originCollection = originCollection;
     }
 
-    public Collection<AssessmentExtrinsic> getAssessmentExtrinsicCollection() {
-        return assessmentExtrinsicCollection;
-    }
-
-    public void setAssessmentExtrinsicCollection(Collection<AssessmentExtrinsic> assessmentExtrinsicCollection) {
-        this.assessmentExtrinsicCollection = assessmentExtrinsicCollection;
-    }
-
-    public Collection<AssessmentDescriptive> getAssessmentDescriptiveCollection() {
-        return assessmentDescriptiveCollection;
-    }
-
-    public void setAssessmentDescriptiveCollection(Collection<AssessmentDescriptive> assessmentDescriptiveCollection) {
-        this.assessmentDescriptiveCollection = assessmentDescriptiveCollection;
-    }
-
-    public Collection<AssessmentAffective> getAssessmentAffectiveCollection() {
-        return assessmentAffectiveCollection;
-    }
-
-    public void setAssessmentAffectiveCollection(Collection<AssessmentAffective> assessmentAffectiveCollection) {
-        this.assessmentAffectiveCollection = assessmentAffectiveCollection;
-    }
-
     public CoffeeLot getUidLot() {
         return uidLot;
     }
@@ -240,12 +203,12 @@ public class CoffeeSample implements Serializable {
         this.uidLot = uidLot;
     }
 
-    public CuppingSession getUidSession() {
-        return uidSession;
+    public CuppingSession getSession() {
+        return session;
     }
 
-    public void setUidSession(CuppingSession uidSession) {
-        this.uidSession = uidSession;
+    public void setSession(CuppingSession session) {
+        this.session = session;
     }
 
     public Collection<CoffeeProcessing> getCoffeeProcessingCollection() {
@@ -254,14 +217,6 @@ public class CoffeeSample implements Serializable {
 
     public void setCoffeeProcessingCollection(Collection<CoffeeProcessing> coffeeProcessingCollection) {
         this.coffeeProcessingCollection = coffeeProcessingCollection;
-    }
-
-    public Collection<AssessmentPhysical> getAssessmentPhysicalCollection() {
-        return assessmentPhysicalCollection;
-    }
-
-    public void setAssessmentPhysicalCollection(Collection<AssessmentPhysical> assessmentPhysicalCollection) {
-        this.assessmentPhysicalCollection = assessmentPhysicalCollection;
     }
 
     @Override
