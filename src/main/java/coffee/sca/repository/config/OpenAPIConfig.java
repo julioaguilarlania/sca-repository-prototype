@@ -1,0 +1,27 @@
+package coffee.sca.repository.config;
+
+import io.swagger.v3.oas.annotations.OpenAPIDefinition;
+import io.swagger.v3.oas.annotations.info.Contact;
+import io.swagger.v3.oas.annotations.info.Info;
+import io.swagger.v3.oas.annotations.servers.Server;
+import org.springframework.context.annotation.Configuration;
+
+/**
+ *
+ * @author jaguilar
+ */
+@Configuration
+@OpenAPIDefinition(
+        info = @Info(
+                title = "SCA Value System Repository API",
+                description = "API for the Coffee Value Assessment System repository defined by the Specialty Coffee Association",
+                version = "1.0",
+                contact = @Contact(name = "Mario Fernández-Alduenda", email = "mariof@sca.coffee")
+        ),
+        servers = {
+            @Server(url = "http://sca-api.lania.mx/")
+        }
+)
+public class OpenAPIConfig {
+
+}
