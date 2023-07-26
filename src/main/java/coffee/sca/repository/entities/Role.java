@@ -11,8 +11,6 @@ import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-import jakarta.persistence.NamedQueries;
-import jakarta.persistence.NamedQuery;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
@@ -22,8 +20,6 @@ import jakarta.persistence.Table;
  */
 @Entity
 @Table(name = "role")
-@NamedQueries({
-    @NamedQuery(name = "Role.findAll", query = "SELECT r FROM Role r")})
 public class Role implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -89,7 +85,7 @@ public class Role implements Serializable {
 
     @Override
     public String toString() {
-        return "coffee.sca.repository.entities.Role[ name=" + name + " ]";
+        return name;
     }
     
 }
