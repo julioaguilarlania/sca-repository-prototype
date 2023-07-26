@@ -20,6 +20,8 @@ public class UserDto {
     private String email;
     @Schema(name = "status", description="REQUEST,ACTIVE,INACTIVE", example = "ACTIVE")
     private String status;
+    @Schema(name = "role", description="Role name: APPLICATION,RESEARCHER", example = "APPLICATION")
+    private String role;
 
     public String getId() {
         return id;
@@ -51,6 +53,14 @@ public class UserDto {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
     }
     
     

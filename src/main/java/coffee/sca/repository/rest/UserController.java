@@ -4,12 +4,15 @@ import coffee.sca.repository.daos.UserAccessDao;
 import coffee.sca.repository.dtos.AccessToken;
 import coffee.sca.repository.dtos.AuthRequestDto;
 import coffee.sca.repository.dtos.UserDto;
+import coffee.sca.repository.entities.Role;
 import coffee.sca.repository.entities.UserAccess;
+import coffee.sca.repository.services.UserAccessService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.headers.Header;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import jakarta.annotation.PostConstruct;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -33,20 +36,21 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api")
 public class UserController {
     
+    UserAccessService userService;
     UserAccessDao userDao;
     ModelMapper mapper;
 
-    public UserController(ModelMapper mapper, UserAccessDao userDao) {
-        this.mapper = mapper;
+    public UserController(UserAccessService userService, UserAccessDao userDao, ModelMapper mapper) {
+        this.userService = userService;
         this.userDao = userDao;
-        prepareMapper(this.mapper);
-    }  
+        this.mapper = mapper;
+    }
     
     private Converter<UUID, String> uuidToString = u -> u.toString();
-    private void prepareMapper(ModelMapper mapper) {
-        TypeMap<UserAccess, UserDto> propMapper = mapper.createTypeMap(UserAccess.class, UserDto.class);
-  
-        propMapper.addMapping(UserAccess::getUidUser, UserDto::setId);
+    @PostConstruct
+    private void prepareMapper() {
+        TypeMap<UserAccess, UserDto> dtoMapper = this.mapper.createTypeMap(UserAccess.class, UserDto.class);
+        dtoMapper.addMapping(UserAccess::getUidUser, UserDto::setId);
         /*
         propMapper.addMappings(
                 mpr -> mpr.using(uuidToString).map(UserAccess::getUidUser,UserDto::setId)
@@ -112,7 +116,16 @@ public class UserController {
                 headers = {@Header(name = "Error", description = "Details of the wrong information")})
     })
     public ResponseEntity<UserDto> register(@RequestBody UserDto user) {
-        return ResponseEntity.ok(null);
+        try {
+            UserAccess newUser = userService.registerUser(toEntity(user));
+            return ResponseEntity.ok(toDto(newUser));
+        }
+        catch(Exception ex) {
+            return ResponseEntity
+                    .status(422)
+                    .header("ERROR", ex.getMessage())
+                    .build();
+        }
     }
     
     @PostMapping(value = "/auth/request_token")
@@ -153,6 +166,9 @@ public class UserController {
     }
     
     private UserAccess toEntity(UserDto userDto) {
-        return mapper.map(userDto, UserAccess.class);
+        UserAccess ua = mapper.map(userDto, UserAccess.class);
+        ua.setRoleName(new Role());
+        ua.getRoleName().setName(userDto.getRole());
+        return ua;
     }
 }
