@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package coffee.sca.repository.entities;
 
 import java.io.Serializable;
@@ -13,8 +9,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.NamedQueries;
-import jakarta.persistence.NamedQuery;
 import jakarta.persistence.Table;
 
 /**
@@ -23,8 +17,6 @@ import jakarta.persistence.Table;
  */
 @Entity
 @Table(name = "affective_defect")
-@NamedQueries({
-    @NamedQuery(name = "AffectiveDefect.findAll", query = "SELECT a FROM AffectiveDefect a")})
 public class AffectiveDefect implements Serializable {
 
     private static final long serialVersionUID = 1L;

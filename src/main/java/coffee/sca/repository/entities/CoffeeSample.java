@@ -7,6 +7,7 @@ import jakarta.persistence.Basic;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
@@ -18,7 +19,10 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
+import jakarta.persistence.Transient;
 import java.util.UUID;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 /**
  *
@@ -32,8 +36,8 @@ public class CoffeeSample implements Serializable {
 
     private static final long serialVersionUID = 1L;
     @Id
-    @Basic(optional = false)
     @Column(name = "uid_sample")
+    @GeneratedValue
     private UUID uidSample;
     @Basic(optional = false)
     @Column(name = "sample_date")
@@ -54,6 +58,7 @@ public class CoffeeSample implements Serializable {
     @Column(name = "producer_info")
     private String producerInfo;
     @Column(name = "extended_information")
+    @JdbcTypeCode(SqlTypes.JSON)
     private Object extendedInformation;
     @JoinTable(name = "sample_variety", joinColumns = {
         @JoinColumn(name = "uid_sample", referencedColumnName = "uid_sample")}, inverseJoinColumns = {
@@ -78,7 +83,7 @@ public class CoffeeSample implements Serializable {
     private CuppingSession session;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "uidSample")
     private Collection<CoffeeProcessing> coffeeProcessingCollection;
-
+    
     public CoffeeSample() {
     }
 
@@ -218,6 +223,20 @@ public class CoffeeSample implements Serializable {
     public void setCoffeeProcessingCollection(Collection<CoffeeProcessing> coffeeProcessingCollection) {
         this.coffeeProcessingCollection = coffeeProcessingCollection;
     }
+
+    @Transient
+    private String id;
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+    
+    
+
 
     @Override
     public int hashCode() {

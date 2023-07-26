@@ -14,7 +14,6 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.Lob;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
@@ -30,8 +29,6 @@ import java.util.UUID;
  */
 @Entity
 @Table(name = "assessment_affective")
-@NamedQueries({
-    @NamedQuery(name = "AssessmentAffective.findAll", query = "SELECT a FROM AssessmentAffective a")})
 public class AssessmentAffective implements Serializable {
 
     private static final long serialVersionUID = 1L;

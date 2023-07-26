@@ -14,9 +14,9 @@ import java.util.Set;
         description = "Container for a cupping session elements"
 )
 public class CuppingSessionDto {
-    private Date sessionDate;
-    private String sessionNumber;
-    private String sessionNotes;
+    private Date date;
+    private String number;
+    private String notes;
     private String cupDescription;
     
     @Schema(description = "Coffee samples evaluated in the session")
@@ -26,28 +26,28 @@ public class CuppingSessionDto {
     @Schema(description = "Assesments as per the SCA Value System. Each entry pertains a coffee sample and a cupper.")
     private Set<AssessmentDto> assessments;
 
-    public Date getSessionDate() {
-        return sessionDate;
+    public Date getDate() {
+        return date;
     }
 
-    public void setSessionDate(Date sessionDate) {
-        this.sessionDate = sessionDate;
+    public void setDate(Date date) {
+        this.date = date;
     }
 
-    public String getSessionNumber() {
-        return sessionNumber;
+    public String getNumber() {
+        return number;
     }
 
-    public void setSessionNumber(String sessionNumber) {
-        this.sessionNumber = sessionNumber;
+    public void setNumber(String number) {
+        this.number = number;
     }
 
-    public String getSessionNotes() {
-        return sessionNotes;
+    public String getNotes() {
+        return notes;
     }
 
-    public void setSessionNotes(String sessionNotes) {
-        this.sessionNotes = sessionNotes;
+    public void setNotes(String notes) {
+        this.notes = notes;
     }
 
     public String getCupDescription() {

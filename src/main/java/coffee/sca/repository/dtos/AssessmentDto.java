@@ -1,6 +1,7 @@
 package coffee.sca.repository.dtos;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import java.util.Date;
 
 /**
  *
@@ -22,6 +23,7 @@ public class AssessmentDto {
     private String assessmentType;
     private boolean isBlind;
     private String purpose;
+    private Date date;
     
     private AssessmentPhysicalSectionDto physicalSection;
     private Object descriptiveSection;
@@ -68,6 +70,15 @@ public class AssessmentDto {
         this.purpose = purpose;
     }
 
+    public Date getDate() {
+        return date;
+    }
+
+    public void setDate(Date date) {
+        this.date = date;
+    }
+
+    
 
     public AssessmentPhysicalSectionDto getPhysicalSection() {
         return physicalSection;

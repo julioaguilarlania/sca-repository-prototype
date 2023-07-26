@@ -1,10 +1,14 @@
 package coffee.sca.repository.rest;
 
 import coffee.sca.repository.dtos.CuppingSessionDto;
+import coffee.sca.repository.services.CuppingSessionService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.headers.Header;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import jakarta.servlet.http.HttpServletRequest;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -18,6 +22,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api")
 public class CuppingSessionController {
+    
+    private static Logger LOGGER = LoggerFactory.getLogger(CuppingSessionController.class);
+    CuppingSessionService cuppingSessionService;
+
+    public CuppingSessionController(CuppingSessionService cuppingSessionService) {
+        this.cuppingSessionService = cuppingSessionService;
+    }
+    
 
     @PostMapping(value="/cupping_session")
     @Operation(
@@ -32,7 +44,10 @@ public class CuppingSessionController {
         @ApiResponse(responseCode = "422", description = "Required information was missing",
                 headers = {@Header(name = "Error", description = "Details of the error")})
     })
-    public ResponseEntity uploadTastingSession(@RequestBody CuppingSessionDto tastingSession) {
+    public ResponseEntity uploadTastingSession(@RequestBody CuppingSessionDto tastingSession, HttpServletRequest request) {
+        LOGGER.debug("POST /cupping_session");
+        
+        cuppingSessionService.create(tastingSession);
         return ResponseEntity.ok(null);
     }
 }

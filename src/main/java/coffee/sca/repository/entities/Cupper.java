@@ -6,19 +6,16 @@ package coffee.sca.repository.entities;
 
 import java.io.Serializable;
 import java.util.Collection;
-import jakarta.persistence.Basic;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.Lob;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.NamedQueries;
-import jakarta.persistence.NamedQuery;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 import java.util.UUID;
 
 /**
@@ -27,8 +24,6 @@ import java.util.UUID;
  */
 @Entity
 @Table(name = "cupper")
-@NamedQueries({
-    @NamedQuery(name = "Cupper.findAll", query = "SELECT c FROM Cupper c")})
 public class Cupper implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -121,6 +116,17 @@ public class Cupper implements Serializable {
 
     public void setAssessmentPhysicalCollection(Collection<AssessmentPhysical> assessmentPhysicalCollection) {
         this.assessmentPhysicalCollection = assessmentPhysicalCollection;
+    }
+    
+    @Transient
+    private String id;
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
     }
 
     @Override
