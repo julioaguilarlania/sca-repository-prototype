@@ -141,8 +141,8 @@ public class UserController {
         @ApiResponse(responseCode="422", description="Error: Missing or incorrect information",
                 headers = {@Header(name = "Error", description = "Details of the wrong information")})
     })
-    public ResponseEntity<AccessToken> requestAccessToken(@RequestBody AuthRequestDto user) {
-        return ResponseEntity.ok(null);
+    public ResponseEntity<AccessToken> requestAccessToken(@RequestBody AuthRequestDto request) {
+        return ResponseEntity.ok(userService.createAccessToken(request));
     }
     
     @PostMapping(value = "/auth/refresh_token")

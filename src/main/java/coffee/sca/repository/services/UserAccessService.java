@@ -3,12 +3,21 @@ package coffee.sca.repository.services;
 import coffee.sca.repository.daos.RoleDao;
 import coffee.sca.repository.daos.SourceDataProviderDao;
 import coffee.sca.repository.daos.UserAccessDao;
+import coffee.sca.repository.dtos.AccessToken;
+import coffee.sca.repository.dtos.AuthRequestDto;
 import coffee.sca.repository.entities.Role;
 import coffee.sca.repository.entities.SourceDataProvider;
 import coffee.sca.repository.entities.UserAccess;
+import java.security.SecureRandom;
+import java.util.Base64;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
@@ -27,6 +36,7 @@ public class UserAccessService {
         this.sourceDataProviderRepository = sourceDataProviderRepository;
     }
 
+    @Transactional
     public UserAccess registerUser(UserAccess user) {
         List<UserAccess> previousUsers = userAccessRepository.findByName(user.getName());
         previousUsers.addAll(userAccessRepository.findByEmail(user.getEmail()));
@@ -41,12 +51,43 @@ public class UserAccessService {
         user.setStatus("REQUEST");
         
         user = userAccessRepository.save(user);
-        if ("APPLICATION".equals(user.getRoleName())) {
+        if ("APPLICATION".equals(user.getRoleName().getName())) {
             SourceDataProvider sdp = new SourceDataProvider();
             sdp.setName(user.getName());
             sdp.setDescription(user.getEmail());
             sourceDataProviderRepository.save(sdp);
         }
         return user;
+    }
+    
+    PasswordEncoder passEncoder = new BCryptPasswordEncoder();
+    public AccessToken createAccessToken(AuthRequestDto request) {
+        List<UserAccess> users = userAccessRepository.findByEmail(request.getEmail());
+        if (users.isEmpty()) {
+            throw new RuntimeException("Wrong user or access key");
+        }
+        AccessToken token = new AccessToken();
+        token.setCreationDate(new Date());
+        token.setExpiration(60);
+        token.setToken(generateToken());
+
+        UserAccess user = users.get(0);
+        user.setAccessToken(token.getToken());
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(token.getCreationDate());
+        cal.add(Calendar.MINUTE, 60);
+        user.setAccessTokenExpiration(cal.getTime());
+        userAccessRepository.save(user);
+
+        return token;
+    }
+    
+    private static final SecureRandom srand = new SecureRandom();
+    private static final Base64.Encoder encoder = Base64.getUrlEncoder();
+    private String generateToken() {
+        byte[] randomBytes = new byte[32];
+        srand.nextBytes(randomBytes);
+        return encoder.encodeToString(randomBytes);
+        
     }
 }

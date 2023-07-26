@@ -46,7 +46,7 @@ public class UserAccess implements Serializable {
     @Column(name = "access_token")
     private String accessToken;
     @Column(name = "access_token_expiration")
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     private Date accessTokenExpiration;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "uidUser")
     private Collection<RequestLog> requestLogCollection;
