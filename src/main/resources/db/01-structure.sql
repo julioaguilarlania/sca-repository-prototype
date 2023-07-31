@@ -105,7 +105,7 @@ CREATE TABLE CATA_descriptor
 	descriptor varchar(250) NOT NULL,	-- Descriptor (flavor) name, for example: Fruit, berry, sweet, etc.
 	display_order integer NOT NULL,	-- Sequence order used to determine the display.
 	description varchar(1000) NULL,	-- More details about the descriptor, for example for sweet: A fundamental taste factor of which sucrose is typical.
-	sensory_name varchar(150) NOT NULL,	-- External sensory name identifier associated with the CATA descriptor.
+	sensory_name varchar(150),	-- External sensory name identifier associated with the CATA descriptor.
 	variant_of integer NULL	-- Reference to the CATA identifier indicating the dependence to another CATA identifier.
 )
 ;
@@ -371,7 +371,7 @@ CREATE TABLE user_access
 	status varchar(50) NULL,	-- The User can have the following status: ACTIVE, INACTIVE.
 	access_key varchar(300) NULL,	-- An Access Key is used to identify the user making a request.
 	access_token varchar(300) NULL,	-- Access tokens are used to allow a user the access an API.
-	access_token_expiration date NULL,	-- Date time to determine the expiration of the access token assigned to the user.
+	access_token_expiration timestamp NULL,	-- Date time to determine the expiration of the access token assigned to the user.
 	role_name varchar(50) NOT NULL	-- External role identifier associated with the user.
 )
 ;
