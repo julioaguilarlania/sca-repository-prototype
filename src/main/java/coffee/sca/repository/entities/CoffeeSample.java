@@ -1,5 +1,6 @@
 package coffee.sca.repository.entities;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.Date;
@@ -13,8 +14,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.NamedQueries;
-import jakarta.persistence.NamedQuery;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
@@ -30,8 +29,6 @@ import org.hibernate.type.SqlTypes;
  */
 @Entity
 @Table(name = "coffee_sample")
-@NamedQueries({
-    @NamedQuery(name = "CoffeeSample.findAll", query = "SELECT c FROM CoffeeSample c")})
 public class CoffeeSample implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -59,7 +56,7 @@ public class CoffeeSample implements Serializable {
     private String producerInfo;
     @Column(name = "extended_information")
     @JdbcTypeCode(SqlTypes.JSON)
-    private Object extendedInformation;
+    private JsonNode extendedInformation;
     @JoinTable(name = "sample_variety", joinColumns = {
         @JoinColumn(name = "uid_sample", referencedColumnName = "uid_sample")}, inverseJoinColumns = {
         @JoinColumn(name = "variety_id", referencedColumnName = "variety_id")})
@@ -168,11 +165,11 @@ public class CoffeeSample implements Serializable {
         this.producerInfo = producerInfo;
     }
 
-    public Object getExtendedInformation() {
+    public JsonNode getExtendedInformation() {
         return extendedInformation;
     }
 
-    public void setExtendedInformation(Object extendedInformation) {
+    public void setExtendedInformation(JsonNode extendedInformation) {
         this.extendedInformation = extendedInformation;
     }
 
@@ -235,9 +232,6 @@ public class CoffeeSample implements Serializable {
         this.id = id;
     }
     
-    
-
-
     @Override
     public int hashCode() {
         int hash = 0;
@@ -247,7 +241,6 @@ public class CoffeeSample implements Serializable {
 
     @Override
     public boolean equals(Object object) {
-        // TODO: Warning - this method won't work in the case the id fields are not set
         if (!(object instanceof CoffeeSample)) {
             return false;
         }
@@ -260,7 +253,7 @@ public class CoffeeSample implements Serializable {
 
     @Override
     public String toString() {
-        return "coffee.sca.repository.entities.CoffeeSample[ uidSample=" + uidSample + " ]";
+        return "CoffeeSample[ " + uidSample + " ]";
     }
     
 }

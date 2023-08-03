@@ -1,7 +1,7 @@
 package coffee.sca.repository.dtos;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import io.swagger.v3.oas.annotations.media.Schema;
-import java.util.Collection;
 import java.util.Date;
 
 /**
@@ -25,7 +25,7 @@ public class CoffeeSampleDto {
     private String description;
     private String producerName;
     private String producerInfo;
-    private Object extendedInformation;
+    private JsonNode extendedInformation;
     private String varieties;
     private FarmDto farm;
     private String origin;
@@ -107,11 +107,11 @@ public class CoffeeSampleDto {
         this.producerInfo = producerInfo;
     }
 
-    public Object getExtendedInformation() {
+    public JsonNode getExtendedInformation() {
         return extendedInformation;
     }
 
-    public void setExtendedInformation(Object extendedInformation) {
+    public void setExtendedInformation(JsonNode extendedInformation) {
         this.extendedInformation = extendedInformation;
     }
 

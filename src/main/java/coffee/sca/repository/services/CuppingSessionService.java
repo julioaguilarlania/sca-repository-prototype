@@ -1,13 +1,18 @@
 package coffee.sca.repository.services;
 
+import coffee.sca.repository.daos.AffectiveValueDao;
 import coffee.sca.repository.daos.AssessmentAffectiveDao;
 import coffee.sca.repository.daos.AssessmentPhysicalDao;
 import coffee.sca.repository.daos.CoffeeSampleDao;
 import coffee.sca.repository.daos.CupperDao;
 import coffee.sca.repository.daos.CuppingSessionDao;
 import coffee.sca.repository.daos.SourceDataProviderDao;
+import coffee.sca.repository.dtos.AffectiveValueDto;
 import coffee.sca.repository.dtos.AssessmentDto;
+import coffee.sca.repository.dtos.CupperDto;
 import coffee.sca.repository.dtos.CuppingSessionDto;
+import coffee.sca.repository.dtos.CuppingSessionIdsDto;
+import coffee.sca.repository.entities.AffectiveValue;
 import coffee.sca.repository.entities.AssessmentAffective;
 import coffee.sca.repository.entities.AssessmentPhysical;
 import coffee.sca.repository.entities.CoffeeSample;
@@ -23,6 +28,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 /**
  *
@@ -40,8 +46,9 @@ public class CuppingSessionService {
     SourceDataProviderDao providerRepository;
     AssessmentPhysicalDao physicalRepository;
     AssessmentAffectiveDao affectiveRepository;
+    AffectiveValueDao affectiveValueRepository;
 
-    public CuppingSessionService(ModelMapper mapper, CuppingSessionDao cuppingSessionRepository, CupperDao cupperRepository, CoffeeSampleDao sampleRepository, SourceDataProviderDao providerRepository, AssessmentPhysicalDao physicalRepository, AssessmentAffectiveDao affectiveRepository) {
+    public CuppingSessionService(ModelMapper mapper, CuppingSessionDao cuppingSessionRepository, CupperDao cupperRepository, CoffeeSampleDao sampleRepository, SourceDataProviderDao providerRepository, AssessmentPhysicalDao physicalRepository, AssessmentAffectiveDao affectiveRepository, AffectiveValueDao affectiveValueRepository) {
         this.mapper = mapper;
         this.cuppingSessionRepository = cuppingSessionRepository;
         this.cupperRepository = cupperRepository;
@@ -49,29 +56,42 @@ public class CuppingSessionService {
         this.providerRepository = providerRepository;
         this.physicalRepository = physicalRepository;
         this.affectiveRepository = affectiveRepository;
+        this.affectiveValueRepository = affectiveValueRepository;
     }
 
-    
-    
     @Transactional
-    public CuppingSessionDto create(CuppingSessionDto cuppingSession) {
+    public CuppingSessionIdsDto create(CuppingSessionDto cuppingSession) {
         LOGGER.debug("create CuppingSession");
         CuppingSession session = mapper.map(cuppingSession, CuppingSession.class);
         SourceDataProvider provider = providerRepository.findByName("APPONE").get(0);
         session.setDataprovider(provider);
         final CuppingSession session1 = this.cuppingSessionRepository.save(session);
+        CuppingSessionIdsDto idsDto = new CuppingSessionIdsDto();
+        idsDto.setUid(session1.getUidSession().toString());
+        
         List<CoffeeSample> samples = cuppingSession.getSamples()
                 .stream()
                 .map(cs -> mapper.map(cs, CoffeeSample.class))
+                .map(cs -> {LOGGER.trace("Sample: {},{}", cs.getId(),cs.getExtendedInformation());return cs;})
                 .map(s -> {s.setSession(session1); s.setSampleDate(new Date()); ; return s;})
                 .toList();
         sampleRepository.saveAll(samples);
+        for (CoffeeSample cs : samples) {
+            LOGGER.trace("Saved Sample: {},{}", cs.getId(),cs.getUidSample());
+            idsDto.addSample(cs.getId(), cs.getUidSample().toString());
+        }
         
+        samples
+                .stream()
+                .map(cs -> {LOGGER.trace("Saved Sample: {},{}", cs.getId(),cs.getExtendedInformation());return cs;})
+                .map(cs -> {idsDto.addSample(cs.getId(), cs.getUidSample().toString()); return cs;})
+                .count();
+
         List<Cupper> cuppers = cuppingSession.getCuppers()
                 .stream()
-                .map(cp -> mapper.map(cp, Cupper.class))
+                .map(cp -> saveCupper(cp))
+                .map(scp -> {idsDto.addCupper(scp.getId(), scp.getUidCupper().toString()); return scp;})
                 .toList();
-        cupperRepository.saveAll(cuppers);
         
         for (AssessmentDto assessment : cuppingSession.getAssessments()) {
             String sampleId = assessment.getSampleId();
@@ -111,10 +131,42 @@ public class CuppingSessionService {
                 assessmentAffective.setUidCupper(savedCupper.get());
                 assessmentAffective.setAssessmentDate(session1.getSessionDate());
                 assessmentAffective.setAssessmentType(assessment.getAssessmentType());
-                affectiveRepository.save(assessmentAffective);
+                final AssessmentAffective assessmentAffective1 = affectiveRepository.save(assessmentAffective);
+                if (assessment.getAffectiveSection().getValues() != null) {
+                    List<AffectiveValue> values = assessment.getAffectiveSection().getValues()
+                            .stream()
+                            .map(avd -> mapper.map(avd, AffectiveValue.class))
+                            .map(av -> {
+                                av.setUidAssessment(assessmentAffective1.getUidAssessment());
+                                LOGGER.trace(av.toString());
+                                return av;
+                            })
+                            .toList();
+                    affectiveValueRepository.saveAll(values);
+                }
             }
         }
         
-        return cuppingSession;
+        return idsDto;
+    }
+    
+    private Cupper saveCupper(CupperDto cdto) {
+        LOGGER.trace("saveCupper: {}", cdto.getEmail());
+        Cupper cupper = mapper.map(cdto, Cupper.class);
+        if (StringUtils.hasText(cupper.getEmail())) {
+            List<Cupper> prevCupper = cupperRepository.findByEmail(cupper.getEmail());
+            if (!prevCupper.isEmpty()) {
+                LOGGER.trace("{} found", cupper.getEmail());
+                cupper.setUidCupper(prevCupper.get(0).getUidCupper());
+            }
+        }
+        String id = cupper.getId();
+        cupper = cupperRepository.save(cupper);
+        cupper.setId(id);//Recover id since its get lost on saving
+        return cupper;
+    }
+    
+    private void saveAffectiveValue(AffectiveValueDto value) {
+        
     }
 }

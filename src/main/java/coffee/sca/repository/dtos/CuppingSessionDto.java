@@ -1,5 +1,6 @@
 package coffee.sca.repository.dtos;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.Date;
 import java.util.Set;
@@ -13,6 +14,7 @@ import java.util.Set;
         type = "object",
         description = "Container for a cupping session elements"
 )
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class CuppingSessionDto {
     private Date date;
     private String number;
@@ -83,5 +85,5 @@ public class CuppingSessionDto {
     public void setAssessments(Set<AssessmentDto> assessments) {
         this.assessments = assessments;
     }
-    
+
 }

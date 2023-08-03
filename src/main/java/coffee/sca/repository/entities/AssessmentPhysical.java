@@ -25,8 +25,6 @@ import java.util.UUID;
  */
 @Entity
 @Table(name = "assessment_physical")
-@NamedQueries({
-    @NamedQuery(name = "AssessmentPhysical.findAll", query = "SELECT a FROM AssessmentPhysical a")})
 public class AssessmentPhysical implements Serializable {
 
     private static final long serialVersionUID = 1L;
