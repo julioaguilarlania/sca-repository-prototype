@@ -27,7 +27,7 @@ public class AssessmentDto {
     
     private AssessmentPhysicalSectionDto physicalSection;
     private Object descriptiveSection;
-    private Object affectiveSection;
+    private AssessmentAffectiveSectionDto affectiveSection;
     private Object extrinsicSection;
 
     public String getCupperId() {
@@ -96,11 +96,11 @@ public class AssessmentDto {
         this.descriptiveSection = descriptiveSection;
     }
 
-    public Object getAffectiveSection() {
+    public AssessmentAffectiveSectionDto getAffectiveSection() {
         return affectiveSection;
     }
 
-    public void setAffectiveSection(Object affectiveSection) {
+    public void setAffectiveSection(AssessmentAffectiveSectionDto affectiveSection) {
         this.affectiveSection = affectiveSection;
     }
 

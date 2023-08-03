@@ -1,6 +1,7 @@
 package coffee.sca.repository.dtos;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 /**
  *
@@ -12,6 +13,7 @@ public class AssessmentAffectiveSectionDto {
     private boolean hasDefectPotato;
     private BigDecimal score;
     private boolean isScoreCalculated;
+    private List<AffectiveValueDto> values;
 
     public boolean isHasDefectMoldy() {
         return hasDefectMoldy;
@@ -53,5 +55,14 @@ public class AssessmentAffectiveSectionDto {
         this.isScoreCalculated = isScoreCalculated;
     }
 
+    public List<AffectiveValueDto> getValues() {
+        return values;
+    }
+
+    public void setValues(List<AffectiveValueDto> values) {
+        this.values = values;
+    }
+
+    
     
 }
