@@ -13,7 +13,7 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 @OpenAPIDefinition(
         info = @Info(
-                title = "SCA Value System Repository API",
+                title = "SCA Coffee Value Assessment Repository API",
                 description = "API for the Coffee Value Assessment System repository defined by the Specialty Coffee Association",
                 version = "1.0",
                 contact = @Contact(name = "Mario Fernández-Alduenda", email = "mariof@sca.coffee")
