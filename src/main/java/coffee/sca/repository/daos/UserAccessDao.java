@@ -15,4 +15,5 @@ public interface UserAccessDao extends JpaRepository<UserAccess, UUID> {
     List<UserAccess> findByNameContainingIgnoreCase(String name);
     List<UserAccess> findByNameContainingIgnoreCaseOrEmailContainingIgnoreCase(String name, String email);
     List<UserAccess> findByStatus(String status);
+    List<UserAccess> findByAccessToken(String token);
 }

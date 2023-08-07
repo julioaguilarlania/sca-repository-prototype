@@ -19,6 +19,7 @@ import coffee.sca.repository.entities.CoffeeSample;
 import coffee.sca.repository.entities.Cupper;
 import coffee.sca.repository.entities.CuppingSession;
 import coffee.sca.repository.entities.SourceDataProvider;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;

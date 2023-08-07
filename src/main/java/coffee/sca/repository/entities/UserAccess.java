@@ -11,8 +11,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.NamedQueries;
-import jakarta.persistence.NamedQuery;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
@@ -25,8 +23,6 @@ import java.util.UUID;
  */
 @Entity
 @Table(name = "user_access")
-@NamedQueries({
-    @NamedQuery(name = "UserAccess.findAll", query = "SELECT u FROM UserAccess u")})
 public class UserAccess implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -48,10 +44,6 @@ public class UserAccess implements Serializable {
     @Column(name = "access_token_expiration")
     @Temporal(TemporalType.TIMESTAMP)
     private Date accessTokenExpiration;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "uidUser")
-    private Collection<RequestLog> requestLogCollection;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "uidUser")
-    private Collection<OperationLog> operationLogCollection;
     @JoinColumn(name = "role_name", referencedColumnName = "name")
     @ManyToOne(optional = false)
     private Role roleName;
@@ -122,22 +114,6 @@ public class UserAccess implements Serializable {
 
     public void setAccessTokenExpiration(Date accessTokenExpiration) {
         this.accessTokenExpiration = accessTokenExpiration;
-    }
-
-    public Collection<RequestLog> getRequestLogCollection() {
-        return requestLogCollection;
-    }
-
-    public void setRequestLogCollection(Collection<RequestLog> requestLogCollection) {
-        this.requestLogCollection = requestLogCollection;
-    }
-
-    public Collection<OperationLog> getOperationLogCollection() {
-        return operationLogCollection;
-    }
-
-    public void setOperationLogCollection(Collection<OperationLog> operationLogCollection) {
-        this.operationLogCollection = operationLogCollection;
     }
 
     public Role getRoleName() {

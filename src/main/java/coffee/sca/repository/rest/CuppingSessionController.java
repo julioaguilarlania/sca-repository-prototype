@@ -27,6 +27,7 @@ public class CuppingSessionController {
     
     private static Logger LOGGER = LoggerFactory.getLogger(CuppingSessionController.class);
     CuppingSessionService cuppingSessionService;
+    private final static String AUTHORIZATION_HEADER = "Authorization";
 
     public CuppingSessionController(CuppingSessionService cuppingSessionService) {
         this.cuppingSessionService = cuppingSessionService;
@@ -46,7 +47,9 @@ public class CuppingSessionController {
         @ApiResponse(responseCode = "422", description = "Required information was missing",
                 headers = {@Header(name = "Error", description = "Details of the error")})
     })
-    public ResponseEntity<CuppingSessionIdsDto> uploadTastingSession(@RequestBody CuppingSessionDto tastingSession, HttpServletRequest request) {
+    public ResponseEntity<CuppingSessionIdsDto> uploadTastingSession(
+            @RequestBody CuppingSessionDto tastingSession, 
+            HttpServletRequest request) {
         LOGGER.debug("POST /cupping_session");
         try {
             CuppingSessionIdsDto idsDto = cuppingSessionService.create(tastingSession);

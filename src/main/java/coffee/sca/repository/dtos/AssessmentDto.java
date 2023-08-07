@@ -26,9 +26,9 @@ public class AssessmentDto {
     private Date date;
     
     private AssessmentPhysicalSectionDto physicalSection;
-    private Object descriptiveSection;
+    private AssessmentDescriptiveSectionDto descriptiveSection;
     private AssessmentAffectiveSectionDto affectiveSection;
-    private Object extrinsicSection;
+    private AssessmentExtrinsicSectionDto extrinsicSection;
 
     public String getCupperId() {
         return cupperId;
@@ -88,11 +88,11 @@ public class AssessmentDto {
         this.physicalSection = physicalSection;
     }
 
-    public Object getDescriptiveSection() {
+    public AssessmentDescriptiveSectionDto getDescriptiveSection() {
         return descriptiveSection;
     }
 
-    public void setDescriptiveSection(Object descriptiveSection) {
+    public void setDescriptiveSection(AssessmentDescriptiveSectionDto descriptiveSection) {
         this.descriptiveSection = descriptiveSection;
     }
 
@@ -104,11 +104,11 @@ public class AssessmentDto {
         this.affectiveSection = affectiveSection;
     }
 
-    public Object getExtrinsicSection() {
+    public AssessmentExtrinsicSectionDto getExtrinsicSection() {
         return extrinsicSection;
     }
 
-    public void setExtrinsicSection(Object extrinsicSection) {
+    public void setExtrinsicSection(AssessmentExtrinsicSectionDto extrinsicSection) {
         this.extrinsicSection = extrinsicSection;
     }
     

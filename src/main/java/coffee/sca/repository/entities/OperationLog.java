@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package coffee.sca.repository.entities;
 
 import java.io.Serializable;
@@ -14,11 +10,10 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.NamedQueries;
-import jakarta.persistence.NamedQuery;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
+import java.util.UUID;
 
 /**
  *
@@ -26,8 +21,6 @@ import jakarta.persistence.TemporalType;
  */
 @Entity
 @Table(name = "operation_log")
-@NamedQueries({
-    @NamedQuery(name = "OperationLog.findAll", query = "SELECT o FROM OperationLog o")})
 public class OperationLog implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -45,9 +38,8 @@ public class OperationLog implements Serializable {
     private String operation;
     @Column(name = "details")
     private String details;
-    @JoinColumn(name = "uid_user", referencedColumnName = "uid_user")
-    @ManyToOne(optional = false)
-    private UserAccess uidUser;
+    @Column(name = "uid_user")
+    private UUID uidUser;
 
     public OperationLog() {
     }
@@ -94,11 +86,11 @@ public class OperationLog implements Serializable {
         this.details = details;
     }
 
-    public UserAccess getUidUser() {
+    public UUID getUidUser() {
         return uidUser;
     }
 
-    public void setUidUser(UserAccess uidUser) {
+    public void setUidUser(UUID uidUser) {
         this.uidUser = uidUser;
     }
 
@@ -124,7 +116,7 @@ public class OperationLog implements Serializable {
 
     @Override
     public String toString() {
-        return "coffee.sca.repository.entities.OperationLog[ operationId=" + operationId + " ]";
+        return "OperationLog[ =" + operationId + " ]";
     }
     
 }

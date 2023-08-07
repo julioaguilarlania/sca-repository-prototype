@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package coffee.sca.repository.entities;
 
 import java.io.Serializable;
@@ -19,6 +15,7 @@ import jakarta.persistence.NamedQuery;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
+import java.util.UUID;
 
 /**
  *
@@ -48,9 +45,8 @@ public class RequestLog implements Serializable {
     private String status;
     @Column(name = "app")
     private String app;
-    @JoinColumn(name = "uid_user", referencedColumnName = "uid_user")
-    @ManyToOne(optional = false)
-    private UserAccess uidUser;
+    @Column(name = "uid_user")
+    private UUID uidUser;
 
     public RequestLog() {
     }
@@ -106,11 +102,11 @@ public class RequestLog implements Serializable {
         this.app = app;
     }
 
-    public UserAccess getUidUser() {
+    public UUID getUidUser() {
         return uidUser;
     }
 
-    public void setUidUser(UserAccess uidUser) {
+    public void setUidUser(UUID uidUser) {
         this.uidUser = uidUser;
     }
 
@@ -136,7 +132,7 @@ public class RequestLog implements Serializable {
 
     @Override
     public String toString() {
-        return "coffee.sca.repository.entities.RequestLog[ requestId=" + requestId + " ]";
+        return "RequestLog[ " + requestId + " ]";
     }
     
 }

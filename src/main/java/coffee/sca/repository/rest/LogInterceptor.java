@@ -1,0 +1,61 @@
+package coffee.sca.repository.rest;
+
+import coffee.sca.repository.daos.OperationLogDao;
+import coffee.sca.repository.entities.OperationLog;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.util.Date;
+import java.util.Optional;
+import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
+import org.springframework.web.servlet.HandlerInterceptor;
+
+/**
+ *
+ * @author jaguilar
+ */
+@Component
+public class LogInterceptor implements HandlerInterceptor {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(LogInterceptor.class);
+    private OperationLogDao logRepository;
+
+    public LogInterceptor(OperationLogDao logRepository) {
+        this.logRepository = logRepository;
+    }
+
+    @Override
+    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+        LOGGER.debug("preHandle()");
+        OperationLog log = new OperationLog();
+        log.setDate(new Date());
+        log.setOperation(request.getServletPath().substring(4));
+        LOGGER.trace("Path: {}", log.getOperation());
+        if (request.getAttribute("USER_UID") != null) {
+            log.setUidUser((UUID) request.getAttribute("USER_UID"));
+        }
+        log.setDetails("");
+        log = logRepository.save(log);
+        request.setAttribute("LOG_ID", log.getOperationId());
+        return true;
+    }
+    
+    
+
+    @Override
+    public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) throws Exception {
+        Integer idLog = (Integer) request.getAttribute("LOG_ID");
+        if (idLog != null && idLog > 0) {
+            Optional<OperationLog> opLog = logRepository.findById(idLog);
+            if (opLog.isPresent()) {
+                OperationLog log = opLog.get();
+                log.setDetails(log.getDetails() + ",STATUS=" + response.getStatus());
+                logRepository.save(log);
+            }
+        }
+    }
+    
+    
+}
