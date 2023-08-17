@@ -3,6 +3,7 @@ package coffee.sca.repository.rest;
 import coffee.sca.repository.daos.UserAccessDao;
 import coffee.sca.repository.dtos.AccessToken;
 import coffee.sca.repository.dtos.AuthRequestDto;
+import coffee.sca.repository.dtos.RegistrationRequestDto;
 import coffee.sca.repository.dtos.UserDto;
 import coffee.sca.repository.entities.Role;
 import coffee.sca.repository.entities.UserAccess;
@@ -115,10 +116,13 @@ public class UserController {
         @ApiResponse(responseCode = "422", description = "Error: Required information is missing",
                 headers = {@Header(name = "Error", description = "Details of the wrong information")})
     })
-    public ResponseEntity<UserDto> register(@RequestBody UserDto user) {
+    public ResponseEntity<UserDto> register(@RequestBody RegistrationRequestDto rr) {
         try {
-            UserAccess newUser = userService.registerUser(toEntity(user));
-            return ResponseEntity.ok(toDto(newUser));
+            UserAccess newUser = userService.registerUser(toEntity(rr));
+            return ResponseEntity
+                    .ok()
+                    .header("USER_UID", newUser.getUidUser().toString())
+                    .body(toDto(newUser));
         }
         catch(Exception ex) {
             return ResponseEntity
@@ -170,5 +174,9 @@ public class UserController {
         ua.setRoleName(new Role());
         ua.getRoleName().setName(userDto.getRole());
         return ua;
+    }
+    
+    private UserAccess toEntity(RegistrationRequestDto reqDto) {
+        return toEntity(mapper.map(reqDto, UserDto.class));
     }
 }

@@ -2,6 +2,7 @@ package coffee.sca.repository.rest;
 
 import coffee.sca.repository.daos.UserAccessDao;
 import coffee.sca.repository.entities.UserAccess;
+import jakarta.annotation.PostConstruct;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.util.Date;
@@ -29,7 +30,7 @@ public class AuthenticationInterceptor implements HandlerInterceptor {
     public AuthenticationInterceptor(UserAccessDao userRepository) {
         this.userRepository = userRepository;
     }
-
+    
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         LOGGER.debug("preHandle()");
