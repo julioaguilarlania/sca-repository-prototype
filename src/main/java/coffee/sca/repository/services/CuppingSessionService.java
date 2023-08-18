@@ -2,10 +2,12 @@ package coffee.sca.repository.services;
 
 import coffee.sca.repository.daos.AffectiveValueDao;
 import coffee.sca.repository.daos.AssessmentAffectiveDao;
+import coffee.sca.repository.daos.AssessmentDescriptiveDao;
 import coffee.sca.repository.daos.AssessmentPhysicalDao;
 import coffee.sca.repository.daos.CoffeeSampleDao;
 import coffee.sca.repository.daos.CupperDao;
 import coffee.sca.repository.daos.CuppingSessionDao;
+import coffee.sca.repository.daos.DescriptiveValueDao;
 import coffee.sca.repository.daos.SourceDataProviderDao;
 import coffee.sca.repository.dtos.AffectiveValueDto;
 import coffee.sca.repository.dtos.AssessmentDto;
@@ -14,10 +16,12 @@ import coffee.sca.repository.dtos.CuppingSessionDto;
 import coffee.sca.repository.dtos.CuppingSessionIdsDto;
 import coffee.sca.repository.entities.AffectiveValue;
 import coffee.sca.repository.entities.AssessmentAffective;
+import coffee.sca.repository.entities.AssessmentDescriptive;
 import coffee.sca.repository.entities.AssessmentPhysical;
 import coffee.sca.repository.entities.CoffeeSample;
 import coffee.sca.repository.entities.Cupper;
 import coffee.sca.repository.entities.CuppingSession;
+import coffee.sca.repository.entities.DescriptiveValue;
 import coffee.sca.repository.entities.SourceDataProvider;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Date;
@@ -48,8 +52,10 @@ public class CuppingSessionService {
     AssessmentPhysicalDao physicalRepository;
     AssessmentAffectiveDao affectiveRepository;
     AffectiveValueDao affectiveValueRepository;
+    AssessmentDescriptiveDao descriptiveRepository;
+    DescriptiveValueDao descriptiveValueRepository;
 
-    public CuppingSessionService(ModelMapper mapper, CuppingSessionDao cuppingSessionRepository, CupperDao cupperRepository, CoffeeSampleDao sampleRepository, SourceDataProviderDao providerRepository, AssessmentPhysicalDao physicalRepository, AssessmentAffectiveDao affectiveRepository, AffectiveValueDao affectiveValueRepository) {
+    public CuppingSessionService(ModelMapper mapper, CuppingSessionDao cuppingSessionRepository, CupperDao cupperRepository, CoffeeSampleDao sampleRepository, SourceDataProviderDao providerRepository, AssessmentPhysicalDao physicalRepository, AssessmentAffectiveDao affectiveRepository, AffectiveValueDao affectiveValueRepository, AssessmentDescriptiveDao descriptiveRepository, DescriptiveValueDao descriptiveValueRepository) {
         this.mapper = mapper;
         this.cuppingSessionRepository = cuppingSessionRepository;
         this.cupperRepository = cupperRepository;
@@ -58,7 +64,11 @@ public class CuppingSessionService {
         this.physicalRepository = physicalRepository;
         this.affectiveRepository = affectiveRepository;
         this.affectiveValueRepository = affectiveValueRepository;
+        this.descriptiveRepository = descriptiveRepository;
+        this.descriptiveValueRepository = descriptiveValueRepository;
     }
+
+
 
     @Transactional
     public CuppingSessionIdsDto create(CuppingSessionDto cuppingSession) {
@@ -134,7 +144,7 @@ public class CuppingSessionService {
                 assessmentAffective.setAssessmentType(assessment.getAssessmentType());
                 final AssessmentAffective assessmentAffective1 = affectiveRepository.save(assessmentAffective);
                 if (assessment.getAffectiveSection().getValues() != null) {
-                    List<AffectiveValue> values = assessment.getAffectiveSection().getValues()
+                    List<AffectiveValue> affValues = assessment.getAffectiveSection().getValues()
                             .stream()
                             .map(avd -> mapper.map(avd, AffectiveValue.class))
                             .map(av -> {
@@ -143,8 +153,32 @@ public class CuppingSessionService {
                                 return av;
                             })
                             .toList();
-                    affectiveValueRepository.saveAll(values);
+                    affectiveValueRepository.saveAll(affValues);
                 }
+            }
+            
+            if (assessment.getDescriptiveSection() != null) {
+                AssessmentDescriptive assessmentDescriptive = mapper.map(assessment.getDescriptiveSection(), AssessmentDescriptive.class);
+                assessmentDescriptive.setUidAssessment(uuidAssessment);
+                assessmentDescriptive.setUidSession(session1);
+                assessmentDescriptive.setUidSample(savedSample.get());
+                assessmentDescriptive.setUidCupper(savedCupper.get());
+                assessmentDescriptive.setAssessmentDate(session1.getSessionDate());
+                assessmentDescriptive.setAssessmentType(assessment.getAssessmentType());
+                final AssessmentDescriptive assessmentDescriptive1 = descriptiveRepository.save(assessmentDescriptive);
+                if (assessment.getDescriptiveSection().getValues() != null) {
+                    List<DescriptiveValue> descValues = assessment.getDescriptiveSection().getValues()
+                            .stream()
+                            .map(dvd -> mapper.map(dvd, DescriptiveValue.class))
+                            .map(dv -> {
+                                dv.setUidAssessment(assessmentDescriptive1.getUidAssessment());
+                                LOGGER.trace(dv.toString());
+                                return dv;
+                            })
+                            .toList();
+                    descriptiveValueRepository.saveAll(descValues);
+                }
+                
             }
         }
         
