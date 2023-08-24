@@ -1,5 +1,6 @@
 package coffee.sca.repository.dtos;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -7,6 +8,11 @@ import java.util.List;
  *
  * @author jaguilar
  */
+@Schema(
+        name = "Assessment Affective Section",
+        type = "object",
+        description = "Affective section of a coffee sample assessment"
+)
 public class AssessmentAffectiveSectionDto {
     private boolean hasDefectMoldy;
     private boolean hasDefectPhenolic;

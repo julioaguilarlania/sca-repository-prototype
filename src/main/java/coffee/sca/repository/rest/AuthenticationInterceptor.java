@@ -2,7 +2,6 @@ package coffee.sca.repository.rest;
 
 import coffee.sca.repository.daos.UserAccessDao;
 import coffee.sca.repository.entities.UserAccess;
-import jakarta.annotation.PostConstruct;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.util.Date;
@@ -10,7 +9,6 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import org.springframework.web.servlet.HandlerInterceptor;
@@ -46,6 +44,7 @@ public class AuthenticationInterceptor implements HandlerInterceptor {
                     request.setAttribute("APPLICATION", user.getName());
                 }
             }
+            LOGGER.trace("User {} with role {} found", user.getUidUser(), user.getRoleName().getName());
             return true;
         } catch(AuthorizationException aex) {
             response.addHeader("ERROR", aex.getMessage());

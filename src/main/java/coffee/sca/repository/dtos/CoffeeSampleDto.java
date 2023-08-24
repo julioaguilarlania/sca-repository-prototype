@@ -11,7 +11,8 @@ import java.util.Date;
 @Schema(
         name = "Coffee Sample",
         description = "Coffee sample that was evaluated",
-        type = "object"
+        type = "object",
+        requiredProperties = {"identifier"}
 )
 public class CoffeeSampleDto {
     @Schema(description = "Unique identifier of the sample within the context of the cupping session."

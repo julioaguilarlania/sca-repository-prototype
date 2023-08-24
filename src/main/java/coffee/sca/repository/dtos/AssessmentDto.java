@@ -9,8 +9,10 @@ import java.util.Date;
  */
 @Schema(
         name = "Coffee Assessment",
-        description = "Coffee assessment according the the 2023 SCA Value System",
-        type = "object"
+        description = "Coffee assessment according the the 2023 SCA Value System. "
+                + "No specific section is required but at least one section should be uploaded.",
+        type = "object",
+        requiredProperties = {"cupperId","sampleId"}
 )
 public class AssessmentDto {
     @Schema(description = "Unique identifier of a Cupper within the context of a cupping session."

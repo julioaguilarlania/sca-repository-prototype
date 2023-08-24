@@ -1,5 +1,6 @@
 package coffee.sca.repository.dtos;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -8,7 +9,11 @@ import java.util.Map;
  *
  * @author jaguilar
  */
-
+@Schema(
+        name = "Assigned Id",
+        type = "object",
+        description = "Original Id as uploaded and assigned UUID"
+)
 class AssignedId {
     private String id;
     private String uid;
@@ -38,6 +43,11 @@ class AssignedId {
     
 }
 
+@Schema(
+        name = "Cupping Session Ids",
+        type = "object",
+        description = "Ids assigned to the main elements of a cupping session"
+)
 public class CuppingSessionIdsDto {
     private String uid;
     private List<AssignedId> cuppers;

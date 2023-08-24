@@ -12,7 +12,8 @@ import java.util.Set;
 @Schema(
         name = "Cupping Session",
         type = "object",
-        description = "Container for a cupping session elements"
+        description = "Container for a cupping session elements",
+        requiredProperties = {"samples","cuppers","assessments"}
 )
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class CuppingSessionDto {

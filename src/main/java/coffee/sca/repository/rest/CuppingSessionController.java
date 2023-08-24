@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -57,7 +58,7 @@ public class CuppingSessionController {
         }
         catch(Exception ex) {
             LOGGER.error("ERROR POSTing cupping session", ex);
-            return ResponseEntity.status(HttpStatusCode.valueOf(422))
+            return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY)
                     .header("ERROR", ex.getMessage())
                     .build();
         }

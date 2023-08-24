@@ -25,8 +25,6 @@ import jakarta.persistence.Table;
  */
 @Entity
 @Table(name = "farm")
-@NamedQueries({
-    @NamedQuery(name = "Farm.findAll", query = "SELECT f FROM Farm f")})
 public class Farm implements Serializable {
 
     private static final long serialVersionUID = 1L;

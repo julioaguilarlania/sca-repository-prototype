@@ -4,10 +4,12 @@ import coffee.sca.repository.daos.AffectiveValueDao;
 import coffee.sca.repository.daos.AssessmentAffectiveDao;
 import coffee.sca.repository.daos.AssessmentDescriptiveDao;
 import coffee.sca.repository.daos.AssessmentPhysicalDao;
+import coffee.sca.repository.daos.CoffeeLotDao;
 import coffee.sca.repository.daos.CoffeeSampleDao;
 import coffee.sca.repository.daos.CupperDao;
 import coffee.sca.repository.daos.CuppingSessionDao;
 import coffee.sca.repository.daos.DescriptiveValueDao;
+import coffee.sca.repository.daos.FarmDao;
 import coffee.sca.repository.daos.SourceDataProviderDao;
 import coffee.sca.repository.dtos.AffectiveValueDto;
 import coffee.sca.repository.dtos.AssessmentDto;
@@ -17,6 +19,7 @@ import coffee.sca.repository.dtos.CuppingSessionIdsDto;
 import coffee.sca.repository.entities.AffectiveValue;
 import coffee.sca.repository.entities.AssessmentAffective;
 import coffee.sca.repository.entities.AssessmentDescriptive;
+import coffee.sca.repository.entities.AssessmentExtrinsic;
 import coffee.sca.repository.entities.AssessmentPhysical;
 import coffee.sca.repository.entities.CoffeeSample;
 import coffee.sca.repository.entities.Cupper;
@@ -54,8 +57,10 @@ public class CuppingSessionService {
     AffectiveValueDao affectiveValueRepository;
     AssessmentDescriptiveDao descriptiveRepository;
     DescriptiveValueDao descriptiveValueRepository;
+    CoffeeLotDao coffeeLotRepository;
+    FarmDao farmRepository;
 
-    public CuppingSessionService(ModelMapper mapper, CuppingSessionDao cuppingSessionRepository, CupperDao cupperRepository, CoffeeSampleDao sampleRepository, SourceDataProviderDao providerRepository, AssessmentPhysicalDao physicalRepository, AssessmentAffectiveDao affectiveRepository, AffectiveValueDao affectiveValueRepository, AssessmentDescriptiveDao descriptiveRepository, DescriptiveValueDao descriptiveValueRepository) {
+    public CuppingSessionService(ModelMapper mapper, CuppingSessionDao cuppingSessionRepository, CupperDao cupperRepository, CoffeeSampleDao sampleRepository, SourceDataProviderDao providerRepository, AssessmentPhysicalDao physicalRepository, AssessmentAffectiveDao affectiveRepository, AffectiveValueDao affectiveValueRepository, AssessmentDescriptiveDao descriptiveRepository, DescriptiveValueDao descriptiveValueRepository, CoffeeLotDao coffeeLotRepository, FarmDao farmRepository) {
         this.mapper = mapper;
         this.cuppingSessionRepository = cuppingSessionRepository;
         this.cupperRepository = cupperRepository;
@@ -66,7 +71,11 @@ public class CuppingSessionService {
         this.affectiveValueRepository = affectiveValueRepository;
         this.descriptiveRepository = descriptiveRepository;
         this.descriptiveValueRepository = descriptiveValueRepository;
+        this.coffeeLotRepository = coffeeLotRepository;
+        this.farmRepository = farmRepository;
     }
+    
+
 
 
 
@@ -178,6 +187,18 @@ public class CuppingSessionService {
                             .toList();
                     descriptiveValueRepository.saveAll(descValues);
                 }
+                
+            }
+            
+            if (assessment.getExtrinsicSection() != null) {
+                AssessmentExtrinsic assessmentExtrinsic = mapper.map(assessment.getExtrinsicSection(), AssessmentExtrinsic.class);
+                assessmentExtrinsic.setUidAssessment(uuidAssessment);
+                assessmentExtrinsic.setUidSession(session1);
+                assessmentExtrinsic.setUidSample(savedSample.get());
+                assessmentExtrinsic.setUidCupper(savedCupper.get());
+                assessmentExtrinsic.setAssessmentDate(session1.getSessionDate());
+                assessmentExtrinsic.setAssessmentType(assessment.getAssessmentType());
+                
                 
             }
         }

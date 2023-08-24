@@ -5,6 +5,7 @@ import coffee.sca.repository.dtos.AccessToken;
 import coffee.sca.repository.dtos.AuthRequestDto;
 import coffee.sca.repository.dtos.RegistrationRequestDto;
 import coffee.sca.repository.dtos.UserDto;
+import coffee.sca.repository.dtos.UserWithAccessKeyDto;
 import coffee.sca.repository.entities.Role;
 import coffee.sca.repository.entities.UserAccess;
 import coffee.sca.repository.services.UserAccessService;
@@ -14,13 +15,17 @@ import io.swagger.v3.oas.annotations.headers.Header;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.annotation.PostConstruct;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.modelmapper.Converter;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeMap;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -64,15 +69,24 @@ public class UserController {
     @Operation(
             description = "Get list of users whose name or email matches the value"
     )
-    public List<UserDto> getUsers(
+    public ResponseEntity<List<UserDto>> getUsers(
             @RequestParam 
             @Parameter(name = "name", description = "String to be found in name or email")
-                    String name) {
-        return this.userDao
-                .findByNameContainingIgnoreCaseOrEmailContainingIgnoreCase(name, name)
-                .stream()
-                .map(this::toDto)
-                .toList();
+                    String name, HttpServletRequest request) {
+        if (checkRole(request, "ADMIN")) {
+            List<UserDto> users = this.userDao
+                    .findByNameContainingIgnoreCaseOrEmailContainingIgnoreCase(name, name)
+                    .stream()
+                    .map(this::toDto)
+                    .toList();
+            return ResponseEntity.ok(users);
+        }
+        else {
+            return ResponseEntity
+                    .status(HttpStatus.UNAUTHORIZED)
+                    .header("ERROR", "Operation not available for current user")
+                    .build();
+        }
     }
     
     @GetMapping(value="/users/{id}")
@@ -89,6 +103,37 @@ public class UserController {
             return ResponseEntity.notFound().build();
         }
         
+    }
+    
+    @PostMapping(value="/users/{id}/access_key")
+    @Operation(
+            description = "Sets a random access key for a user"
+    )
+    public ResponseEntity<UserWithAccessKeyDto> setAccessKey(
+            @PathVariable("id") String id,
+            HttpServletRequest request) {
+        try {
+            UUID currentUid = (UUID) request.getAttribute("USER_UID");
+            if (currentUid != null &&
+                    (checkRole(request, "ADMIN")) || currentUid.equals(id)) {
+                UserAccess user = userService.setRandomAccessKey(id);
+                UserWithAccessKeyDto resultUser = mapper.map(user, UserWithAccessKeyDto.class);
+                resultUser.setAccessKey(user.getTemp());
+                return ResponseEntity.ok(resultUser);
+            }
+            else {
+                return ResponseEntity
+                    .status(HttpStatus.UNAUTHORIZED)
+                    .header("ERROR", "Operation not available for current user")
+                    .build(); 
+            }
+        }
+        catch(Exception ex) {
+            return ResponseEntity
+                    .status(HttpStatus.UNPROCESSABLE_ENTITY)
+                    .header("ERROR", ex.getMessage())
+                    .build(); 
+        }
     }
     
     @GetMapping(value="/requests")
@@ -126,7 +171,7 @@ public class UserController {
         }
         catch(Exception ex) {
             return ResponseEntity
-                    .status(422)
+                    .status(HttpStatus.UNPROCESSABLE_ENTITY)
                     .header("ERROR", ex.getMessage())
                     .build();
         }
@@ -146,7 +191,15 @@ public class UserController {
                 headers = {@Header(name = "Error", description = "Details of the wrong information")})
     })
     public ResponseEntity<AccessToken> requestAccessToken(@RequestBody AuthRequestDto request) {
-        return ResponseEntity.ok(userService.createAccessToken(request));
+        try {
+            return ResponseEntity.ok(userService.createAccessToken(request));
+        }
+        catch (Exception ex) {
+            return ResponseEntity
+                    .status(HttpStatus.UNPROCESSABLE_ENTITY)
+                    .header("ERROR", ex.getMessage())
+                    .build();
+        }
     }
     
     @PostMapping(value = "/auth/refresh_token")
@@ -165,6 +218,19 @@ public class UserController {
     public ResponseEntity<AccessToken> refreshAccessToken(@RequestBody AccessToken token) {
         return ResponseEntity.ok(null);
     }
+    
+        
+    private boolean checkRole(HttpServletRequest request, String role) {
+        String foundRole = (String) request.getAttribute("ROLE");
+        if (StringUtils.hasText(role) && role.equals(foundRole)) {
+            return true;
+        }
+        else {
+            return false;
+        }
+    }
+    
+    
     private UserDto toDto(UserAccess user) {
         return mapper.map(user, UserDto.class);
     }

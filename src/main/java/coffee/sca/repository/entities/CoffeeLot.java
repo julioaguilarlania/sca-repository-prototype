@@ -23,8 +23,6 @@ import java.util.UUID;
  */
 @Entity
 @Table(name = "coffee_lot")
-@NamedQueries({
-    @NamedQuery(name = "CoffeeLot.findAll", query = "SELECT c FROM CoffeeLot c")})
 public class CoffeeLot implements Serializable {
 
     private static final long serialVersionUID = 1L;

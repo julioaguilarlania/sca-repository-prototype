@@ -2,11 +2,18 @@ package coffee.sca.repository.dtos;
 
 import coffee.sca.repository.entities.*;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
  *
  * @author jaguilar
  */
+@Schema(
+        name = "Descriptive Value",
+        type = "object",
+        description = "Descriptive Value Intensity",
+        requiredProperties = {"sensoryName","intensity"}
+)
 public class DescriptiveValueDto {
     private String sensoryName;
     private Integer intensity;

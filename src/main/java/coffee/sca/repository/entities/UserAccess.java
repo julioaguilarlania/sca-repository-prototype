@@ -15,6 +15,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
+import jakarta.persistence.Transient;
 import java.util.UUID;
 
 /**
@@ -47,7 +48,7 @@ public class UserAccess implements Serializable {
     @JoinColumn(name = "role_name", referencedColumnName = "name")
     @ManyToOne(optional = false)
     private Role roleName;
-
+    
     public UserAccess() {
     }
 
@@ -148,5 +149,17 @@ public class UserAccess implements Serializable {
     public String toString() {
         return "coffee.sca.repository.entities.UserAccess[ uidUser=" + uidUser + " ]";
     }
+    
+    @Transient
+    private String temp;
+
+    public String getTemp() {
+        return temp;
+    }
+
+    public void setTemp(String temp) {
+        this.temp = temp;
+    }
+
     
 }

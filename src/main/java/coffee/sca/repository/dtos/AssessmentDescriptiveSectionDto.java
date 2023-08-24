@@ -1,11 +1,17 @@
 package coffee.sca.repository.dtos;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.List;
 
 /**
  *
  * @author jaguilar
  */
+@Schema(
+        name = "Assessment Descriptive Section",
+        type = "object",
+        description = "Descritive section of a coffee sample assessment"
+)
 public class AssessmentDescriptiveSectionDto {
     private static final long serialVersionUID = 1L;
     private String additionalInfo;

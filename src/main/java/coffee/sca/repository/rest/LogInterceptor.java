@@ -33,6 +33,9 @@ public class LogInterceptor implements HandlerInterceptor {
         OperationLog log = new OperationLog();
         log.setDate(new Date());
         log.setOperation(request.getServletPath().substring(4));
+        if (log.getOperation().length() > 50) {
+            log.setOperation(log.getOperation().substring(0,50));
+        }
         LOGGER.trace("Path: {}", log.getOperation());
         if (request.getAttribute("USER_UID") != null) {
             log.setUidUser((UUID) request.getAttribute("USER_UID"));

@@ -13,7 +13,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 )
 public class AuthRequestDto {
     private String email;
-    private String access_key;
+    private String accessKey;
 
     public String getEmail() {
         return email;
@@ -23,12 +23,12 @@ public class AuthRequestDto {
         this.email = email;
     }
 
-    public String getAccess_key() {
-        return access_key;
+    public String getAccessKey() {
+        return accessKey;
     }
 
-    public void setAccess_key(String access_key) {
-        this.access_key = access_key;
+    public void setAccessKey(String access_key) {
+        this.accessKey = access_key;
     }
     
 }

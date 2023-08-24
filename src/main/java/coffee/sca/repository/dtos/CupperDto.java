@@ -9,12 +9,15 @@ import io.swagger.v3.oas.annotations.media.Schema;
 @Schema(
         name = "Coffee Cupper",
         description = "Cupper that performed an assessment",
-        type = "object"
+        type = "object",
+        requiredProperties = {"id"}
 )
 public class CupperDto {
     @Schema(description = "Unique identifier of a Cupper within the context of a cupping session."
         + " It might bear no conection to a unique identifier within the app.")    
     private String id;
+    @Schema(description = "Optional email. If it's specified it might be used to link"
+            + "information through different cupping sessions.")
     private String email;
     private String name;
     private CompanyDto company;

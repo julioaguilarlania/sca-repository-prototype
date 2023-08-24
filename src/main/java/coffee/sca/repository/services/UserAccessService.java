@@ -14,10 +14,14 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 /**
  *
@@ -25,6 +29,8 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 public class UserAccessService {
+    
+    private final static Logger LOGGER = LoggerFactory.getLogger(UserAccessService.class);
     
     private UserAccessDao userAccessRepository;
     private RoleDao roleRepository;
@@ -46,7 +52,7 @@ public class UserAccessService {
         
         Optional<Role> opRole = roleRepository.findById(user.getRoleName().getName());
         if (opRole.isEmpty()) {
-            throw new RuntimeException("Role name not existing");
+            throw new RuntimeException("Role name does not exist");
         }
         user.setStatus("REQUEST");
         
@@ -62,16 +68,23 @@ public class UserAccessService {
     
     PasswordEncoder passEncoder = new BCryptPasswordEncoder();
     public AccessToken createAccessToken(AuthRequestDto request) {
+        LOGGER.debug("createAccessToken({})", request.getEmail());
         List<UserAccess> users = userAccessRepository.findByEmail(request.getEmail());
-        if (users.isEmpty()) {
+        if (users.isEmpty() || !StringUtils.hasText(request.getAccessKey())) {
             throw new RuntimeException("Wrong user or access key");
         }
+
+        UserAccess user = users.get(0);
+        LOGGER.trace("User {} found", user.getUidUser().toString());
+        if (!passEncoder.matches(request.getAccessKey(), user.getAccessKey())) {
+            throw new RuntimeException("Wrong user or access key");            
+        }
+
         AccessToken token = new AccessToken();
         token.setCreationDate(new Date());
         token.setExpiration(60);
         token.setToken(generateToken());
-
-        UserAccess user = users.get(0);
+            
         user.setAccessToken(token.getToken());
         Calendar cal = Calendar.getInstance();
         cal.setTime(token.getCreationDate());
@@ -88,6 +101,22 @@ public class UserAccessService {
         byte[] randomBytes = new byte[32];
         srand.nextBytes(randomBytes);
         return encoder.encodeToString(randomBytes);
-        
     }
+
+    public UserAccess setRandomAccessKey(String id) {
+        Optional<UserAccess> opUser = userAccessRepository.findById(UUID.fromString(id));
+        if (opUser.isEmpty()) {
+            throw new RuntimeException("No user found");
+        }
+
+        UserAccess user = opUser.get();
+        String newKey = generateToken();
+        newKey = newKey.substring(0,newKey.length()-2);
+        user.setAccessKey(passEncoder.encode(newKey));
+        userAccessRepository.saveAndFlush(user);
+        LOGGER.trace("key:{}", user.getAccessKey());
+        user.setTemp(newKey);
+        return user;
+    }
+
 }
