@@ -15,9 +15,7 @@ import java.util.Date;
         requiredProperties = {"cupperId","sampleId"}
 )
 public class AssessmentDto {
-    @Schema(description = "Unique identifier of a Cupper within the context of a cupping session."
-        + " It might bear no conection to a unique identifier within the app.")
-    private String cupperId;
+    
     @Schema(description = "Unique identifier of a sample within the context of the cupping session."
             + " It might bear no conection to a unique identifier within the app.")
     private String sampleId;
@@ -31,14 +29,6 @@ public class AssessmentDto {
     private AssessmentDescriptiveSectionDto descriptiveSection;
     private AssessmentAffectiveSectionDto affectiveSection;
     private AssessmentExtrinsicSectionDto extrinsicSection;
-
-    public String getCupperId() {
-        return cupperId;
-    }
-
-    public void setCupperId(String cupperId) {
-        this.cupperId = cupperId;
-    }
 
     public String getSampleId() {
         return sampleId;

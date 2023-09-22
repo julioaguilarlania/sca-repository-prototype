@@ -107,11 +107,13 @@ public class CuppingSessionService {
                 .map(cs -> {idsDto.addSample(cs.getId(), cs.getUidSample().toString()); return cs;})
                 .count();
 
+        /*
         List<Cupper> cuppers = cuppingSession.getCuppers()
                 .stream()
                 .map(cp -> saveCupper(cp))
                 .map(scp -> {idsDto.addCupper(scp.getId(), scp.getUidCupper().toString()); return scp;})
                 .toList();
+                */
         
         for (AssessmentDto assessment : cuppingSession.getAssessments()) {
             String sampleId = assessment.getSampleId();
@@ -122,14 +124,12 @@ public class CuppingSessionService {
             if (savedSample.isEmpty()) {
                 throw new RuntimeException("Coffee sample with id " + sampleId + " not present in session");
             }
-            String cupperId = assessment.getCupperId();
-            Optional<Cupper> savedCupper = cuppers
-                    .stream()
-                    .filter(c -> cupperId.equals(c.getId()))
-                    .findFirst();
-            if (savedCupper.isEmpty()) {
-                throw new RuntimeException("Cupper with id " + cupperId + " not present in session");
-            }
+            
+            // TODO: Cupper
+            //String cupperId = assessment.getCupperId();
+            Cupper anonCupper = new Cupper();
+            anonCupper.setId("ANONYMOUS CUPPER");
+            cupperRepository.save(anonCupper);
             
             UUID uuidAssessment = UUID.randomUUID();
             if (assessment.getPhysicalSection() != null) {
@@ -137,7 +137,7 @@ public class CuppingSessionService {
                 assessmentPhysical.setUidAssessment(uuidAssessment);
                 assessmentPhysical.setUidSession(session1);
                 assessmentPhysical.setUidSample(savedSample.get());
-                assessmentPhysical.setUidCupper(savedCupper.get());
+                assessmentPhysical.setUidCupper(anonCupper);
                 assessmentPhysical.setAssessmentDate(session1.getSessionDate());
                 assessmentPhysical.setAssessmentType(assessment.getAssessmentType());
                 physicalRepository.save(assessmentPhysical);
@@ -148,7 +148,7 @@ public class CuppingSessionService {
                 assessmentAffective.setUidAssessment(uuidAssessment);
                 assessmentAffective.setUidSession(session1);
                 assessmentAffective.setUidSample(savedSample.get());
-                assessmentAffective.setUidCupper(savedCupper.get());
+                assessmentAffective.setUidCupper(anonCupper);
                 assessmentAffective.setAssessmentDate(session1.getSessionDate());
                 assessmentAffective.setAssessmentType(assessment.getAssessmentType());
                 final AssessmentAffective assessmentAffective1 = affectiveRepository.save(assessmentAffective);
@@ -171,7 +171,7 @@ public class CuppingSessionService {
                 assessmentDescriptive.setUidAssessment(uuidAssessment);
                 assessmentDescriptive.setUidSession(session1);
                 assessmentDescriptive.setUidSample(savedSample.get());
-                assessmentDescriptive.setUidCupper(savedCupper.get());
+                assessmentDescriptive.setUidCupper(anonCupper);
                 assessmentDescriptive.setAssessmentDate(session1.getSessionDate());
                 assessmentDescriptive.setAssessmentType(assessment.getAssessmentType());
                 final AssessmentDescriptive assessmentDescriptive1 = descriptiveRepository.save(assessmentDescriptive);
@@ -195,7 +195,7 @@ public class CuppingSessionService {
                 assessmentExtrinsic.setUidAssessment(uuidAssessment);
                 assessmentExtrinsic.setUidSession(session1);
                 assessmentExtrinsic.setUidSample(savedSample.get());
-                assessmentExtrinsic.setUidCupper(savedCupper.get());
+                assessmentExtrinsic.setUidCupper(anonCupper);
                 assessmentExtrinsic.setAssessmentDate(session1.getSessionDate());
                 assessmentExtrinsic.setAssessmentType(assessment.getAssessmentType());
                 

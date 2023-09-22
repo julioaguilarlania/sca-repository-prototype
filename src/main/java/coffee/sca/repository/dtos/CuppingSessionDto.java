@@ -24,8 +24,6 @@ public class CuppingSessionDto {
     
     @Schema(description = "Coffee samples evaluated in the session")
     private Set<CoffeeSampleDto> samples;
-    @Schema(description = "Basic information of the cuppers")
-    private Set<CupperDto> cuppers;
     @Schema(description = "Assesments as per the SCA Value System. Each entry pertains a coffee sample and a cupper.")
     private Set<AssessmentDto> assessments;
 
@@ -69,14 +67,6 @@ public class CuppingSessionDto {
 
     public void setSamples(Set<CoffeeSampleDto> samples) {
         this.samples = samples;
-    }
-
-    public Set<CupperDto> getCuppers() {
-        return cuppers;
-    }
-
-    public void setCuppers(Set<CupperDto> cuppers) {
-        this.cuppers = cuppers;
     }
 
     public Set<AssessmentDto> getAssessments() {

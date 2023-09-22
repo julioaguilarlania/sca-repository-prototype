@@ -50,7 +50,7 @@ class AssignedId {
 )
 public class CuppingSessionIdsDto {
     private String uid;
-    private List<AssignedId> cuppers;
+    //private List<AssignedId> cuppers;
     private List<AssignedId> samples;
 
     public String getUid() {
@@ -61,6 +61,7 @@ public class CuppingSessionIdsDto {
         this.uid = uid;
     }
 
+    /*
     public List<AssignedId> getCuppers() {
         return cuppers;
     }
@@ -68,6 +69,14 @@ public class CuppingSessionIdsDto {
     public void setCuppers(List<AssignedId> cuppers) {
         this.cuppers = cuppers;
     }
+    
+    public void addCupper(String id, String uid) {
+        if (cuppers == null) {
+            cuppers = new ArrayList<>();
+        }
+        cuppers.add(new AssignedId(id, uid));
+    }
+    */
 
     public List<AssignedId> getSamples() {
         return samples;
@@ -75,13 +84,6 @@ public class CuppingSessionIdsDto {
 
     public void setSamples(List<AssignedId> samples) {
         this.samples = samples;
-    }
-    
-    public void addCupper(String id, String uid) {
-        if (cuppers == null) {
-            cuppers = new ArrayList<>();
-        }
-        cuppers.add(new AssignedId(id, uid));
     }
     
     public void addSample(String id, String uid) {
