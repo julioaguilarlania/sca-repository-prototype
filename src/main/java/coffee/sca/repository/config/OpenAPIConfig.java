@@ -3,6 +3,7 @@ package coffee.sca.repository.config;
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;
 import io.swagger.v3.oas.annotations.info.Contact;
 import io.swagger.v3.oas.annotations.info.Info;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.servers.Server;
 import org.springframework.context.annotation.Configuration;
 
@@ -20,7 +21,8 @@ import org.springframework.context.annotation.Configuration;
         ),
         servers = {
             @Server(url = "http://sca-api.lania.mx/")
-        }
+        },
+        security = @SecurityRequirement(name="BearerToken")
 )
 public class OpenAPIConfig {
 
