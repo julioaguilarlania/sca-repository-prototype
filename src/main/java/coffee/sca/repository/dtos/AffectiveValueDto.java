@@ -1,12 +1,23 @@
 package coffee.sca.repository.dtos;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 /**
  *
  * @author jaguilar
  */
+@Schema(
+    name = "Affective Value",
+    type = "object",
+    description = "Affective Value impression",
+    requiredProperties = {"sensoryName","impressionOfQuality"}
+)
 public class AffectiveValueDto {
+    @Schema(description = "Sensory name.", allowableValues = {"Fragrance","Aroma","Flavor","Aftertaste","Acidity","Sweetness","Mouthfeel","Overall"})
     String sensoryName;
+    @Schema(description = "Impression of quality. Integer between 1 and 9.")
     Integer impressionOfQuality;
+    @Schema(description = "Additional comments.")
     String comments;
 
     public String getSensoryName() {

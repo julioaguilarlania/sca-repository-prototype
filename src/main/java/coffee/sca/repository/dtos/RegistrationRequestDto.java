@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 @Schema(
         name = "RegistrationRequest",
         description = "SCA Repository registration request",
+        requiredProperties = {"name","email","role"},
         type = "object"
 )
 public class RegistrationRequestDto {

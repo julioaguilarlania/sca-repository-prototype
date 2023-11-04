@@ -15,7 +15,9 @@ import io.swagger.v3.oas.annotations.media.Schema;
         requiredProperties = {"sensoryName","intensity"}
 )
 public class DescriptiveValueDto {
+    @Schema(description = "Sensory name.", allowableValues = {"Fragrance","Aroma","Flavor","Aftertaste","Acidity","Sweetness","Mouthfeel"})
     private String sensoryName;
+    @Schema(description = "Integer value between 1 and 15")
     private Integer intensity;
     @JsonIgnore
     private ElicitedDescriptor descriptor;

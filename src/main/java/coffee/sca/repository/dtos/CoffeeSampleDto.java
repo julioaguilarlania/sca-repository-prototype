@@ -12,22 +12,23 @@ import java.util.Date;
         name = "Coffee Sample",
         description = "Coffee sample that was evaluated",
         type = "object",
-        requiredProperties = {"identifier"}
+        requiredProperties = {"id"}
 )
 public class CoffeeSampleDto {
     @Schema(description = "Unique identifier of the sample within the context of the cupping session."
             + " It might bear no conection to a unique identifier within the app.")
     private String id;
+    @Schema(description = "Date when the sample was taken.")
     private Date date;
-    private String number;
+    @Schema(description = "Description used in blind tastings")
     private String identifier;
     private String weight;
     private String type;
     private String description;
     private String producerName;
     private String producerInfo;
+    @Schema(description = "Any extra information that might be submitted. Any JSON structure can be submitted.")
     private JsonNode extendedInformation;
-    private String varieties;
     private FarmDto farm;
     private String origin;
     private CoffeeLotDto lot;
@@ -50,14 +51,6 @@ public class CoffeeSampleDto {
 
     public void setDate(Date date) {
         this.date = date;
-    }
-
-    public String getNumber() {
-        return number;
-    }
-
-    public void setNumber(String number) {
-        this.number = number;
     }
 
     public String getIdentifier() {
@@ -114,14 +107,6 @@ public class CoffeeSampleDto {
 
     public void setExtendedInformation(JsonNode extendedInformation) {
         this.extendedInformation = extendedInformation;
-    }
-
-    public String getVarieties() {
-        return varieties;
-    }
-
-    public void setVarieties(String varieties) {
-        this.varieties = varieties;
     }
 
     public FarmDto getFarm() {

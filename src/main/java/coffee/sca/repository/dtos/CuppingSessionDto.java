@@ -17,9 +17,13 @@ import java.util.Set;
 )
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class CuppingSessionDto {
+    @Schema(description = "Date of the session")
     private Date date;
-    private String number;
+    @Schema(description = "Id provided by the App")
+    private String providerId;
+    @Schema(description = "Any notes of the description")
     private String notes;
+    @Schema(description = "Description of the cups")
     private String cupDescription;
     
     @Schema(description = "Coffee samples evaluated in the session")
@@ -36,12 +40,22 @@ public class CuppingSessionDto {
     }
 
     public String getNumber() {
-        return number;
+        return providerId;
     }
 
     public void setNumber(String number) {
-        this.number = number;
+        this.providerId = number;
     }
+
+    public String getProviderId() {
+        return providerId;
+    }
+
+    public void setProviderId(String providerId) {
+        this.providerId = providerId;
+    }
+    
+    
 
     public String getNotes() {
         return notes;
