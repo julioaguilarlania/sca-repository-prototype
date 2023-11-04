@@ -11,9 +11,14 @@ import coffee.sca.repository.entities.UserAccess;
 import coffee.sca.repository.services.UserAccessService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
 import io.swagger.v3.oas.annotations.headers.Header;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
+import io.swagger.v3.oas.annotations.security.SecurityScheme;
+import io.swagger.v3.oas.annotations.security.SecuritySchemes;
 import jakarta.annotation.PostConstruct;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
@@ -69,6 +74,7 @@ public class UserController {
     @Operation(
             description = "Get list of users whose name or email matches the value"
     )
+    //@SecurityRequirement(name = "AccessToken")
     public ResponseEntity<List<UserDto>> getUsers(
             @RequestParam 
             @Parameter(name = "name", description = "String to be found in name or email")
@@ -161,6 +167,7 @@ public class UserController {
         @ApiResponse(responseCode = "422", description = "Error: Required information is missing",
                 headers = {@Header(name = "Error", description = "Details of the wrong information")})
     })
+    @SecurityRequirements()
     public ResponseEntity<UserDto> register(@RequestBody RegistrationRequestDto rr) {
         try {
             UserAccess newUser = userService.registerUser(toEntity(rr));
@@ -190,6 +197,7 @@ public class UserController {
         @ApiResponse(responseCode="422", description="Error: Missing or incorrect information",
                 headers = {@Header(name = "Error", description = "Details of the wrong information")})
     })
+    @SecurityRequirements()
     public ResponseEntity<AccessToken> requestAccessToken(@RequestBody AuthRequestDto request) {
         try {
             return ResponseEntity.ok(userService.createAccessToken(request));

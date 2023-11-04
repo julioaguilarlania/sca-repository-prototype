@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api")
 public class AssessmentController {
     
+    /*
     @GetMapping("/cupper/assessments")
     @Operation(
             description = "Obtain all the assessments made by a cupper"
@@ -26,6 +27,7 @@ public class AssessmentController {
     public List<AssessmentDto> getAssessmentsByCupper(@RequestBody CupperDto cupper) {
         return Collections.EMPTY_LIST;
     }
+    */
     
     @GetMapping("/sample/assessments")
     @Operation(
