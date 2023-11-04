@@ -11,8 +11,6 @@ import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-import jakarta.persistence.NamedQueries;
-import jakarta.persistence.NamedQuery;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
@@ -22,8 +20,6 @@ import jakarta.persistence.Table;
  */
 @Entity
 @Table(name = "sensory_attribute")
-@NamedQueries({
-    @NamedQuery(name = "SensoryAttribute.findAll", query = "SELECT s FROM SensoryAttribute s")})
 public class SensoryAttribute implements Serializable {
 
     private static final long serialVersionUID = 1L;

@@ -15,8 +15,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
-import jakarta.persistence.NamedQueries;
-import jakarta.persistence.NamedQuery;
 import jakarta.persistence.Table;
 
 /**
@@ -25,8 +23,6 @@ import jakarta.persistence.Table;
  */
 @Entity
 @Table(name = "coffee_variety")
-@NamedQueries({
-    @NamedQuery(name = "CoffeeVariety.findAll", query = "SELECT c FROM CoffeeVariety c")})
 public class CoffeeVariety implements Serializable {
 
     private static final long serialVersionUID = 1L;
