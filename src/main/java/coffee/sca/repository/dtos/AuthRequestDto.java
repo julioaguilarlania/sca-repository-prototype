@@ -31,4 +31,7 @@ public class AuthRequestDto {
         this.accessKey = access_key;
     }
     
+    public void setAccess_key(String access_key) {
+        this.accessKey = access_key;
+    }
 }
