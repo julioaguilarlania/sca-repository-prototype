@@ -30,6 +30,7 @@ import coffee.sca.repository.entities.Cupper;
 import coffee.sca.repository.entities.CuppingSession;
 import coffee.sca.repository.entities.DescriptiveValue;
 import coffee.sca.repository.entities.SourceDataProvider;
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -95,7 +96,7 @@ public class CuppingSessionService {
         
         OperationResult operResult = new OperationResult();
         CuppingSession session = mapper.map(cuppingSession, CuppingSession.class);
-        SourceDataProvider provider = providerRepository.findByName("APPONE").get(0);
+        SourceDataProvider provider = providerRepository.findByName(cuppingSession.getProviderId()).get(0);
         session.setDataprovider(provider);
         final CuppingSession session1 = this.cuppingSessionRepository.save(session);
         CuppingSessionIdsDto idsDto = new CuppingSessionIdsDto();
@@ -137,7 +138,6 @@ public class CuppingSessionService {
                 throw new RuntimeException("Coffee sample with id " + sampleId + " not present in session");
             }
             
-            // TODO: Cupper
             //String cupperId = assessment.getCupperId();
             Cupper anonCupper = new Cupper();
             anonCupper.setId("ANONYMOUS CUPPER");
@@ -243,10 +243,6 @@ public class CuppingSessionService {
         cupper = cupperRepository.save(cupper);
         cupper.setId(id);//Recover id since its get lost on saving
         return cupper;
-    }
-    
-    private void saveAffectiveValue(AffectiveValueDto value) {
-        
     }
 
     private List<String> sensoryNames;

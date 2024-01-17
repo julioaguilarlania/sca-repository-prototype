@@ -20,6 +20,10 @@ import org.springframework.web.servlet.HandlerInterceptor;
 @Component
 public class AuthenticationInterceptor implements HandlerInterceptor {
 
+    public final static String UID_ATTRIBUTE = "USER_UID";
+    public final static String ROLE_ATTRIBUTE = "ROLE";
+    public final static String APP_ATTRIBUTE = "APPLICATION";
+    
     private final static String AUTHORIZATION_HEADER = "Authorization";
     private final Logger LOGGER = LoggerFactory.getLogger(AuthenticationInterceptor.class);
     
@@ -38,10 +42,10 @@ public class AuthenticationInterceptor implements HandlerInterceptor {
         try {
             UserAccess user = getUser(request);
             if (user != null) {
-                request.setAttribute("USER_UID", user.getUidUser());
-                request.setAttribute("ROLE", user.getRoleName().getName());
-                if ("APPLICATION".equals(user.getRoleName().getName())) {
-                    request.setAttribute("APPLICATION", user.getName());
+                request.setAttribute(UID_ATTRIBUTE, user.getUidUser());
+                request.setAttribute(ROLE_ATTRIBUTE, user.getRoleName().getName());
+                if (APP_ATTRIBUTE.equals(user.getRoleName().getName())) {
+                    request.setAttribute(APP_ATTRIBUTE, user.getName());
                 }
             }
             LOGGER.trace("User {} with role {} found", user.getUidUser(), user.getRoleName().getName());

@@ -9,13 +9,14 @@ import io.swagger.v3.oas.annotations.headers.Header;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.servlet.http.HttpServletRequest;
+import java.util.UUID;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.ResponseEntity.BodyBuilder;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -59,6 +60,14 @@ public class CuppingSessionController {
             HttpServletRequest request) {
         LOGGER.debug("POST /cupping_session");
         try {
+            String userUid = ((UUID) request.getAttribute(AuthenticationInterceptor.UID_ATTRIBUTE)).toString();
+            String appName = (String) request.getAttribute(AuthenticationInterceptor.APP_ATTRIBUTE);
+            if (!StringUtils.hasText(appName)) {
+                LOGGER.warn("Session submitted by non App user. UID: {}", userUid.toString());
+                throw new IllegalAccessException("Session submitted by non App user.");
+            }
+            LOGGER.debug("App: {}", appName);
+            tastingSession.setProviderId(appName);
             OperationResult<CuppingSessionIdsDto> result = cuppingSessionService.create(tastingSession);
             BodyBuilder respBuilder = ResponseEntity.ok();
             if (result.getWarnings() != null) {
