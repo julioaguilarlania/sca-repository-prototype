@@ -1,0 +1,106 @@
+{
+    "date":"2023-05-20",
+    "notes":"Cupping Session 1",
+    "number":"Session 12 2023",
+    "cuppers": [
+        {
+        "id":"c1",
+        "name":"Test Cupper 1",
+        "email":"cupperone@example.com"
+        },
+        {
+        "id":"c2",
+        "email":"cuppertwo@example.com",
+        "company":{
+            "description":"Coffee Toaster One",
+            "companySize":"Small franchise"
+            }
+        }
+    ],
+    "samples":[
+        {
+            "number":1,
+            "id":"A",
+            "type":"Contest",
+            "producerName":"Farm A1"
+        },
+        {
+            "number":2,
+            "id":"B",
+            "type":"Contest",
+            "producerName":"Farm B2"
+        },
+        {
+            "number":3,
+            "id":"C",
+            "type":"Contest",
+            "extendedInformation":{
+                "field1":"valueA",
+                "fieldB":2,
+                "fieldC":[{"x":11,"y":"12"},{"x":21,"y":"22"}]
+            }
+        }
+    ],
+    "assessments":[
+        {
+            "cupperId":"c1",
+            "sampleId":"A",
+            "assessmentType":"simple",
+            "purpose":"API testing",
+            "physicalSection":{
+                "coffeeColor":"blueish-green",
+                "appearance":"Rough",
+                "moisturePercentage":"25"
+            },
+            "affectiveSection":{
+                "hasDeffectMoldy":false,
+                "score":"12.5",
+                "isScoreCalculated":false,
+                "values": [
+                    {"sensoryName":"Fragrance", "impressionOfQuality":7,"comments":"Test comments"},
+                    {"sensoryName":"Aroma", "impressionOfQuality":6},
+                    {"sensoryName":"Flavor", "impressionOfQuality":9}
+                ]
+            },
+            "descriptiveSection":{
+                "values":[
+                    {"sensoryName":"Fragrance","intensity":7},
+                    {"sensoryName":"Aroma","intensity":6},
+                    {"sensoryName":"Flavor","intensity":8},
+                    {"sensoryName":"Aftertaste","intensity":7}
+                ],
+                "cataValues":[
+                    {"section":"Fragrance/Aroma","values":["Floral","Fruity","Sweet"]},
+                    {"section":"Flavor/Afterste","values":["Sour/Fermented","Sour","Roasted"]},
+                    {"section":"Flavor/Afterstate/Main Tastes", "values":["Sour", "Bitter"]}
+                ]
+            }
+        },
+        {
+            "cupperId":"c1",
+            "sampleId":"B",
+            "assessmentType":"simple",
+            "physicalSection":{
+                "coffeeColor":"green",
+                "appearance":"Perfectly treated",
+                "moisturePercentage":"27"
+            }
+        },
+        {
+            "cupperId":"c2",
+            "sampleId":"A",
+            "assessmentType":"simple",
+            "affectiveSection":{
+                "hasDeffectMoldy":true,
+                "score":"7.21",
+                "isScoreCalculated":false
+            }
+        },
+        {
+            "cupperId":"c2",
+            "sampleId":"C",
+            "assessmentType":"simple"
+        }
+
+    ]
+}
