@@ -3,8 +3,7 @@
 CREATE VIEW vw_affective_assessment AS
 SELECT
    a.uid_assessment
-  ,a.score 
-  ,c.name as cupper_name
+  ,a.score
   ,a.has_defect_moldy
   ,a.has_defect_phenolic
   ,a.has_defect_potato
@@ -71,7 +70,6 @@ SELECT
    a.uid_assessment
   ,a.assessment_date
   ,a.assessment_type
-  ,c.name as cupper_name
   ,a.purpose
   ,a.additional_info
   ,v.fragrance
