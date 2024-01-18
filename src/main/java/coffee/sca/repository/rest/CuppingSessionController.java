@@ -4,22 +4,29 @@ import coffee.sca.repository.dtos.CuppingSessionDto;
 import coffee.sca.repository.dtos.CuppingSessionIdsDto;
 import coffee.sca.repository.services.CuppingSessionService;
 import coffee.sca.repository.services.OperationResult;
+import coffee.sca.repository.services.SessionExcelGenerator;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.headers.Header;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.ResponseEntity.BodyBuilder;
 import org.springframework.util.StringUtils;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -33,11 +40,14 @@ public class CuppingSessionController {
     
     private static Logger LOGGER = LoggerFactory.getLogger(CuppingSessionController.class);
     CuppingSessionService cuppingSessionService;
+    SessionExcelGenerator sessionExcelGenerator;
     private final static String AUTHORIZATION_HEADER = "Authorization";
     private final static int HEADER_LIMIT = 8100;
 
-    public CuppingSessionController(CuppingSessionService cuppingSessionService) {
+    public CuppingSessionController(CuppingSessionService cuppingSessionService, 
+            SessionExcelGenerator sessionExcelGenerator) {
         this.cuppingSessionService = cuppingSessionService;
+        this.sessionExcelGenerator = sessionExcelGenerator;
     }
     
 
@@ -87,5 +97,16 @@ public class CuppingSessionController {
                     .header("ERROR", ex.getMessage())
                     .build();
         }
+    }
+    
+    @GetMapping("/assessments")
+    public void getAssessmentsByTimePeriod(
+            @RequestParam("startDate")
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate start,
+            @RequestParam("endDate")
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate end,
+            HttpServletResponse response
+    ) {
+        sessionExcelGenerator.generateSessionExcel(start, end, response);
     }
 }
