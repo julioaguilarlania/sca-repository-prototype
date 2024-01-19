@@ -9,6 +9,7 @@ import coffee.sca.repository.daos.CoffeeLotDao;
 import coffee.sca.repository.daos.CoffeeSampleDao;
 import coffee.sca.repository.daos.CupperDao;
 import coffee.sca.repository.daos.CuppingSessionDao;
+import coffee.sca.repository.daos.DescriptiveCataDao;
 import coffee.sca.repository.daos.DescriptiveValueDao;
 import coffee.sca.repository.daos.FarmDao;
 import coffee.sca.repository.daos.SensoryAttributeDao;
@@ -28,14 +29,14 @@ import coffee.sca.repository.entities.AssessmentPhysical;
 import coffee.sca.repository.entities.CoffeeSample;
 import coffee.sca.repository.entities.Cupper;
 import coffee.sca.repository.entities.CuppingSession;
+import coffee.sca.repository.entities.DescriptiveCata;
 import coffee.sca.repository.entities.DescriptiveValue;
 import coffee.sca.repository.entities.SourceDataProvider;
-import jakarta.servlet.http.HttpServletResponse;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.stream.Stream;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -63,11 +64,25 @@ public class CuppingSessionService {
     AssessmentDescriptiveDao descriptiveRepository;
     DescriptiveValueDao descriptiveValueRepository;
     SensoryAttributeDao sensoryAttributeRepository;
-    CataDescriptorDao cataDescriptorDao;
+    CataDescriptorDao cataDescriptorRepository;
+    DescriptiveCataDao descriptiveCataRepository;
     CoffeeLotDao coffeeLotRepository;
     FarmDao farmRepository;
 
-    public CuppingSessionService(ModelMapper mapper, CuppingSessionDao cuppingSessionRepository, CupperDao cupperRepository, CoffeeSampleDao sampleRepository, SourceDataProviderDao providerRepository, AssessmentPhysicalDao physicalRepository, AssessmentAffectiveDao affectiveRepository, AffectiveValueDao affectiveValueRepository, AssessmentDescriptiveDao descriptiveRepository, DescriptiveValueDao descriptiveValueRepository, SensoryAttributeDao sensoryAttributeRepository, CataDescriptorDao cataDescriptorDao, CoffeeLotDao coffeeLotRepository, FarmDao farmRepository) {
+    public CuppingSessionService(ModelMapper mapper, 
+            CuppingSessionDao cuppingSessionRepository, 
+            CupperDao cupperRepository, 
+            CoffeeSampleDao sampleRepository, 
+            SourceDataProviderDao providerRepository, 
+            AssessmentPhysicalDao physicalRepository, 
+            AssessmentAffectiveDao affectiveRepository, 
+            AffectiveValueDao affectiveValueRepository, 
+            AssessmentDescriptiveDao descriptiveRepository, 
+            DescriptiveValueDao descriptiveValueRepository, 
+            SensoryAttributeDao sensoryAttributeRepository, 
+            CataDescriptorDao cataDescriptorRepository, 
+            DescriptiveCataDao descriptiveCataRepository,
+            CoffeeLotDao coffeeLotRepository, FarmDao farmRepository) {
         this.mapper = mapper;
         this.cuppingSessionRepository = cuppingSessionRepository;
         this.cupperRepository = cupperRepository;
@@ -79,7 +94,8 @@ public class CuppingSessionService {
         this.descriptiveRepository = descriptiveRepository;
         this.descriptiveValueRepository = descriptiveValueRepository;
         this.sensoryAttributeRepository = sensoryAttributeRepository;
-        this.cataDescriptorDao = cataDescriptorDao;
+        this.cataDescriptorRepository = cataDescriptorRepository;
+        this.descriptiveCataRepository = descriptiveCataRepository;
         this.coffeeLotRepository = coffeeLotRepository;
         this.farmRepository = farmRepository;
     }
@@ -205,9 +221,13 @@ public class CuppingSessionService {
                 if (assessment.getDescriptiveSection().getCataValues() != null) {
                     LOGGER.trace("Processing CATA values");
                     List<DescriptiveCataValueDto> cataSections = assessment.getDescriptiveSection().getCataValues();
-                    for (DescriptiveCataValueDto section : cataSections) {
-                        LOGGER.debug(section.getSection());
-                    }
+                    CataSearchResults cataIds = findCataIds(cataSections);
+                    LOGGER.trace("Found CATA ids: {}", cataIds.getFoundIds());
+                    List<DescriptiveCata> descCatas = cataIds.getFoundIds()
+                            .stream()
+                            .map(idCata -> new DescriptiveCata(uuidAssessment, idCata))
+                            .toList();
+                    descriptiveCataRepository.saveAll(descCatas);
                 }
                 
             }
@@ -266,5 +286,24 @@ public class CuppingSessionService {
             return false;
         }
         return true;
+    }
+    
+    private CataSearchResults findCataIds(List<DescriptiveCataValueDto> cataValues) {
+        CataSearchResults results = new CataSearchResults();
+        for (DescriptiveCataValueDto section : cataValues) {
+            for (String value : section.getValues()) {
+                List<Long> idList = cataDescriptorRepository.findByCategoryAndDescriptor(section.getSection(), value);
+                if (idList != null && idList.size() > 0) {
+                    LOGGER.trace("CATA {}/{} -> {}", section.getSection(), value, idList.get(0));
+                    results.addFoundId(idList.get(0).intValue());
+                }
+                else {
+                    LOGGER.trace("CATA {}/{} -> NOT FOUND", section.getSection(), value);
+                    results.addNotFoundValue(section.getSection(), value);
+                }
+            }
+        }
+        LOGGER.trace("{} ids found, {} values ignored", results.getFoundIdsCount(), results.getNotFoundValuesCount());
+        return results;
     }
 }

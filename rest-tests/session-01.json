@@ -72,7 +72,10 @@
                 "cataValues":[
                     {"section":"Fragrance/Aroma","values":["Floral","Fruity","Sweet"]},
                     {"section":"Flavor/Afterste","values":["Sour/Fermented","Sour","Roasted"]},
-                    {"section":"Flavor/Afterstate/Main Tastes", "values":["Sour", "Bitter"]}
+                    {"section":"Flavor/Aftertaste","values":["Sour/Fermented","Sour","Roasted"]},
+                    {"section":"Flavor/Aftertaste/Main Tastes", "values":["Sour", "Bitter","Hot"]},
+                    {"section":"MOUTHFEEL","values":["OILY","WISHY WASHY"]},
+                    {"section":"acidity","values":["dry acidity","sweet"]}
                 ]
             }
         },
