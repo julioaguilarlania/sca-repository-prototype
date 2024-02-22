@@ -1,17 +1,23 @@
 package coffee.sca.repository.services;
 
+import coffee.sca.repository.daos.CataDescriptorDao;
+import coffee.sca.repository.daos.CoffeeSampleDao;
 import coffee.sca.repository.daos.CuppingSessionDao;
+import coffee.sca.repository.daos.DescriptiveCataDao;
 import coffee.sca.repository.daos.SessionCountDao;
+import coffee.sca.repository.entities.CataDescriptor;
 import coffee.sca.repository.entities.VSessionsCount;
 import jakarta.servlet.ServletOutputStream;
 import jakarta.servlet.http.HttpServletResponse;
 import java.math.BigDecimal;
-import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.FillPatternType;
@@ -24,7 +30,9 @@ import org.apache.poi.xssf.usermodel.XSSFFont;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 /**
  *
@@ -32,15 +40,21 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class SessionExcelGenerator {
-    
+
     private static Logger LOGGER = LoggerFactory.getLogger(SessionExcelGenerator.class);
 
     private SessionCountDao sessionCountRep;
     private CuppingSessionDao cuppingSessionRep;
+    private CataDescriptorDao cataDescriptorRep;
+    private DescriptiveCataDao descriptiveCataRep;
+    private CoffeeSampleDao coffeeSampleRep;
 
-    public SessionExcelGenerator(SessionCountDao sessionCountRep, CuppingSessionDao cuppingSessionRep) {
+    public SessionExcelGenerator(SessionCountDao sessionCountRep, CuppingSessionDao cuppingSessionRep, CataDescriptorDao cataDescriptorRep, DescriptiveCataDao descriptiveCataRep, CoffeeSampleDao coffeeSampleRep) {
         this.sessionCountRep = sessionCountRep;
         this.cuppingSessionRep = cuppingSessionRep;
+        this.cataDescriptorRep = cataDescriptorRep;
+        this.descriptiveCataRep = descriptiveCataRep;
+        this.coffeeSampleRep = coffeeSampleRep;
     }
 
     public void generateSessionExcel(LocalDate begin, LocalDate end, HttpServletResponse response) {
@@ -48,16 +62,17 @@ public class SessionExcelGenerator {
         Workbook workbook = new XSSFWorkbook();
         generateCountsSheet(workbook, begin, end);
         generateAssessmentsSheet(workbook, begin, end);
+        generateSamplesSheet(workbook, begin, end);
         LOGGER.debug("Excel generated. Sending");
-        
+
         try {
             response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+            response.setHeader("Content-Disposition","attachment; filename=\"SCA-Repository.xlsx\"");
             ServletOutputStream outputStream = response.getOutputStream();
             workbook.write(outputStream);
             workbook.close();
             outputStream.close();
-        }
-        catch(Exception ex) {
+        } catch (Exception ex) {
             LOGGER.warn("ERROR generating Excel", ex);
             throw new RuntimeException("Error generating Excel: " + ex.getMessage());
         }
@@ -65,10 +80,12 @@ public class SessionExcelGenerator {
     }
 
     private DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MMMM dd, yyyy");
+
     private void generateCountsSheet(Workbook workbook, LocalDate begin, LocalDate end) {
+        LOGGER.debug("Counts sheet");
         Sheet sheet = workbook.createSheet("Totals");
         Row title = sheet.createRow(0);
-        
+
         CellStyle titleStyle = workbook.createCellStyle();
         //headerStyle.setFillForegroundColor(IndexedColors.LIGHT_BLUE.getIndex());
         //headerStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
@@ -78,7 +95,7 @@ public class SessionExcelGenerator {
         font.setFontHeightInPoints((short) 16);
         font.setBold(true);
         titleStyle.setFont(font);
-        
+
         Cell titleCell = title.createCell(0);
         titleCell.setCellValue("Cupping Sessions by Provider");
         titleCell.setCellStyle(titleStyle);
@@ -86,20 +103,20 @@ public class SessionExcelGenerator {
         Row periodRow = sheet.createRow(1);
         Cell periodCell = periodRow.createCell(0);
         periodCell.setCellValue("From " + begin.format(dtf) + " to " + end.format(dtf));
-        
+
         Row headersRow = sheet.createRow(3);
         Cell headerCell = headersRow.createCell(0);
         headerCell.setCellValue("Provider");
         headerCell = headersRow.createCell(1);
         headerCell.setCellValue("# Sessions");
-        
+
         Integer currentRow = headersRow.getRowNum();
         List<VSessionsCount> sessionCounts = sessionCountRep.getCountsByProvider(begin, end);
-        
+
         CellStyle providerStyle = workbook.createCellStyle();
         CellStyle countStyle = workbook.createCellStyle();
         countStyle.setAlignment(HorizontalAlignment.RIGHT);
-        
+
         for (VSessionsCount count : sessionCounts) {
             currentRow++;
             Row providerRow = sheet.createRow(currentRow);
@@ -111,32 +128,44 @@ public class SessionExcelGenerator {
             cell.setCellValue(count.getSessionsCount());
         }
     }
-    
-    private static String[] HEADERS_LABELS = {
-        "Affective Score","Moldy defect","Phenolic defect","Potato defect",
-        "Defects/Cup","Non uniform cups",
-        "Fragrance","Aroma","Flavor","Aftertase","Acidity","Sweetness","Mouthfeel",
-        "Overall","Sensory description",
-        "Date", "Type", "Purpose","Additional Info",
-        "Fragrance","Aroma","Flavor","Aftertase","Acidity","Sweetness","Mouthfeel",
-        "UID"
+
+    private static final String[] ASSESSMENTS_HEADERS_LABELS = {
+        "Date", "Type", "Blind", "Purpose", "Color", "Appearance", "Description",
+        "Bean Size", "Moisture", "Chemical description", "Water activity",
+        "Sample UID",
+        "Fragrance", "Aroma", "Fragrance/Aroma_CATA",
+        "Flavor", "Aftertaste", "Flavor/Aftertaste_CATA",
+        "Acidity", "Acidity_CATA",
+        "Sweetness",
+        "Mouthfeel", "Mouthfeel_CATA",
+        "Elicited descriptor",
+        "Affective Score", "Moldy defect", "Phenolic defect", "Potato defect",
+        "Defects/Cup", "Non uniform cups",
+        "Fragrance", "Aroma", "Flavor", "Aftertase", "Acidity", "Sweetness", "Mouthfeel",
+        "Overall", "Sensory description", "Assessment UID"
     };
-    private static String[] COLS_TYPES = {
-        "UUID","DOUBLE","BOOLEAN","BOOLEAN","BOOLEAN","LONG","LONG",
-        "INTEGER","INTEGER","INTEGER","INTEGER","INTEGER","INTEGER","INTEGER","INTEGER",
-        "STRING",
-        "UUID","DATE", "STRING", "STRING", "STRING", 
-        "DOUBLE", "DOUBLE","DOUBLE", "DOUBLE","DOUBLE", "DOUBLE","DOUBLE", "STRING"
+    private static final String[] ASSESSMENTS_COLS_TYPES = {
+        "DATE", "STRING", "BOOLEAN", "STRING", "STRING", "STRING", "STRING",
+        "STRING", "STRING", "STRING", "STRING",
+        "UID",
+        "DOUBLE", "DOUBLE", "DOUBLE", "DOUBLE", "DOUBLE", "DOUBLE", "DOUBLE",
+        "STRING", "DOUBLE", "BOOLEAN", "BOOLEAN", "BOOLEAN",
+        "LONG", "LONG",
+        "INTEGER", "INTEGER", "INTEGER", "INTEGER", "INTEGER", "INTEGER", "INTEGER", "INTEGER",
+        "STRING", "UUID", "STRING"
     };
-    private static List<Integer> SKIP_COLS = List.of(0, 16);
+    private static final int NUM_COLUMNS = 85;
+    //private static List<Integer> SKIP_COLS = List.of(0, 16);
     SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+
+    CellStyle headerStyle;
+
     private void generateAssessmentsSheet(Workbook workbook, LocalDate begin, LocalDate end) {
-        
-        List<Object[]> assessmentsData = cuppingSessionRep.getAssessmentsByPeriod(begin, end);
+        LOGGER.debug("Assessments sheet");
         Sheet sheet = workbook.createSheet("Assessments");
         Row headers = sheet.createRow(0);
-        
-        CellStyle headerStyle = workbook.createCellStyle();
+
+        headerStyle = workbook.createCellStyle();
         headerStyle.setFillForegroundColor(IndexedColors.GREY_25_PERCENT.getIndex());
         headerStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
 
@@ -145,49 +174,150 @@ public class SessionExcelGenerator {
         font.setFontHeightInPoints((short) 11);
         font.setBold(true);
         headerStyle.setFont(font);
+
+        List<CataDescriptor> catas = cataDescriptorRep.findAll(Sort.by("cataId"));
+        Map<Integer, Integer> catasColsIds = new HashMap<>();
+        List<String> headersLabelsList = new ArrayList<>();
+
+        for (String label : ASSESSMENTS_HEADERS_LABELS) {
+            if (label.endsWith("_CATA")) {
+                String prefijo = label.split("_")[0];
+                LOGGER.trace("Adding CATA values for {}", prefijo);
+                catas.stream()
+                        .filter(c -> prefijo.equals(c.getCategory()))
+                        .forEach(c -> {
+                            catasColsIds.put(headersLabelsList.size(), c.getCataId());
+                            headersLabelsList.add(c.getCategory() + "___" + c.getDescriptor());
+                        });
+            } else {
+                headersLabelsList.add(label);
+            }
+        }
+        //System.out.println(headersLabelsList);
+        //System.out.println(catasColsIds.keySet());
         int colIndex = 0;
-        for (String label : HEADERS_LABELS) {
+        for (String label : headersLabelsList) {
             Cell headerCell = headers.createCell(colIndex++);
             headerCell.setCellStyle(headerStyle);
             headerCell.setCellValue(label);
         }
         int rowIndex = 1;
+
+        List<Object[]> assessmentsData = cuppingSessionRep.getAssessmentsByPeriod(begin, end);
         for (Object[] objs : assessmentsData) {
             Row row = sheet.createRow(rowIndex++);
-            colIndex = 0;
             int originalColIndex = 0;
-            for (Object obj: objs) {
-                if (!SKIP_COLS.contains(originalColIndex)) {
-                    LOGGER.trace("col {} should be {} is {}", originalColIndex, COLS_TYPES[originalColIndex], 
-                            obj != null ? obj.getClass().getName(): "NULL");
-                    Cell cell = row.createCell(colIndex++);
+            String assessmentsCata = (String) objs[objs.length - 1];
+            boolean haveCatas = StringUtils.hasText(assessmentsCata);
+            for (colIndex = 0; colIndex < NUM_COLUMNS; colIndex++) {
+                if (catasColsIds.containsKey(colIndex)) {
+                    if (haveCatas) {
+                        int cataId = catasColsIds.get(colIndex);
+                        Cell cell = row.createCell(colIndex);
+                        LOGGER.trace("col {} is CATA", colIndex);
+                        if (assessmentsCata.contains(headersLabelsList.get(cataId))) {
+                            cell.setCellValue(1);
+                        }
+                        else
+                        {
+                            cell.setCellValue(0);
+                        }
+                    }
+                } else {//if (!SKIP_COLS.contains(originalColIndex)) {
+                    Object obj = objs[originalColIndex];
+                    LOGGER.trace("col {} should be {} is {}", originalColIndex, ASSESSMENTS_COLS_TYPES[originalColIndex],
+                            obj != null ? obj.getClass().getName() : "NULL");
+                    Cell cell = row.createCell(colIndex);
                     if (obj != null) {
-                        switch(COLS_TYPES[originalColIndex]) {
-                            case("DATE"):
+                        switch (ASSESSMENTS_COLS_TYPES[originalColIndex]) {
+                            case ("DATE"):
                                 cell.setCellValue(sdf.format((Date) obj));
                                 break;
-                            case("DOUBLE"):
+                            case ("DOUBLE"):
                                 cell.setCellValue(((BigDecimal) obj).doubleValue());
                                 break;
-                            case("LONG"):
+                            case ("LONG"):
                                 cell.setCellValue(((Long) obj).longValue());
                                 break;
-                            case("INTEGER"):
+                            case ("INTEGER"):
                                 cell.setCellValue(((Integer) obj).intValue());
                                 break;
-                            case("BOOLEAN"):
-                                cell.setCellValue(((Boolean) obj).booleanValue());
+                            case ("BOOLEAN"):
+                                int intValue = (Boolean) obj ? 1 : 0;
+                                cell.setCellValue(intValue);
                                 break;
-                            case("STRING"):
+                            case ("STRING"):
                             default:
                                 cell.setCellValue(obj.toString());
                         }
                     }
+                    originalColIndex++;
                 }
-                originalColIndex++;
+
             }
-            Cell cell = row.createCell(colIndex-1);
-            cell.setCellValue(objs[0].toString());
         }
     }
+
+    private static final String[] SAMPLES_HEADERS_LABELS = {
+        "Sample UID", "Date", "Number", "Provider Identifier", "Weight", "Type",
+        "Description", "Producer name", "Producer info", "Extended information", 
+        "Session UID", "Session date", "Session notes", "Session description"
+    };
+
+    private static final String[] SAMPLES_COL_TYPES = {
+        "UID", "DATE", "STRING", "STRING", "STRING", "STRING", 
+        "STRING", "STRING", "STRING", "STRING", 
+        "UID", "DATE", "STRING", "STRING"
+    };
+
+    private void generateSamplesSheet(Workbook workbook, LocalDate begin, LocalDate end) {
+        LOGGER.debug("Samples sheet");
+        Sheet sheet = workbook.createSheet("Coffee samples");
+        Row headers = sheet.createRow(0);
+
+        int colIndex = 0;
+        for (String label : SAMPLES_HEADERS_LABELS) {
+            Cell headerCell = headers.createCell(colIndex++);
+            headerCell.setCellStyle(headerStyle);
+            headerCell.setCellValue(label);
+        }
+        int rowIndex = 1;
+
+        List<Object[]> samplesData = coffeeSampleRep.getSamplesByPeriod(begin, end);
+        for (Object[] objs : samplesData) {
+            Row row = sheet.createRow(rowIndex++);
+            for (colIndex = 0; colIndex < SAMPLES_HEADERS_LABELS.length; colIndex++) {
+                Object obj = objs[colIndex];
+                LOGGER.trace("col {} should be {} is {}", colIndex, SAMPLES_COL_TYPES[colIndex],
+                        obj != null ? obj.getClass().getName() : "NULL");
+                Cell cell = row.createCell(colIndex);
+                if (obj != null) {
+                    switch (SAMPLES_COL_TYPES[colIndex]) {
+                        case ("DATE"):
+                            cell.setCellValue(sdf.format((Date) obj));
+                            break;
+                        case ("DOUBLE"):
+                            cell.setCellValue(((BigDecimal) obj).doubleValue());
+                            break;
+                        case ("LONG"):
+                            cell.setCellValue(((Long) obj).longValue());
+                            break;
+                        case ("INTEGER"):
+                            cell.setCellValue(((Integer) obj).intValue());
+                            break;
+                        case ("BOOLEAN"):
+                            // SCA indicated using 1s and 0s is more convenient
+                            int intValue = (Boolean) obj ? 1 : 0;
+                            cell.setCellValue(intValue);
+                            //cell.setCellValue(((Boolean) obj).booleanValue());
+                            break;
+                        case ("STRING"):
+                        default:
+                            cell.setCellValue(obj.toString());
+                    }
+                }
+            }
+        }
+    }
+
 }

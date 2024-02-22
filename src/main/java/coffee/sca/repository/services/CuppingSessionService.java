@@ -32,7 +32,6 @@ import coffee.sca.repository.entities.CuppingSession;
 import coffee.sca.repository.entities.DescriptiveCata;
 import coffee.sca.repository.entities.DescriptiveValue;
 import coffee.sca.repository.entities.SourceDataProvider;
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -126,7 +125,7 @@ public class CuppingSessionService {
                 .toList();
         sampleRepository.saveAll(samples);
         for (CoffeeSample cs : samples) {
-            LOGGER.trace("Saved Sample: {},{}", cs.getId(),cs.getUidSample());
+            LOGGER.trace("Saved Sample: {}, {}, {}", cs.getId(),cs.getSampleIdentifier(), cs.getUidSample());
             idsDto.addSample(cs.getId(), cs.getUidSample().toString());
         }
         

@@ -16,6 +16,5 @@ public interface CataDescriptorDao extends JpaRepository<CataDescriptor, Integer
             + " LIKE UPPER(:cat) AND UPPER(descriptor) LIKE UPPER(:desc)",
             nativeQuery = true)
     public List<Long> findByCategoryAndDescriptor(
-            @Param("cat")String section, @Param("desc")String value);
-    
+            @Param("cat")String section, @Param("desc")String value);    
 }
