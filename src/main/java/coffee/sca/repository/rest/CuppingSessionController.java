@@ -92,8 +92,9 @@ public class CuppingSessionController {
         }
         catch(Exception ex) {
             LOGGER.error("ERROR POSTing cupping session", ex);
+            String errorMessage = ex.getMessage().replaceAll("[\\r\\n]+", "");
             return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY)
-                    .header("ERROR", ex.getMessage())
+                    .header("ERROR", errorMessage)
                     .build();
         }
     }
