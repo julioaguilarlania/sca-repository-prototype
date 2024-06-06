@@ -189,7 +189,7 @@ public class UserController {
     )
     @ApiResponses(value = {
         @ApiResponse(responseCode="200", description="Successful operation"),
-        @ApiResponse(responseCode="422", description="Error: Missing or incorrect information",
+        @ApiResponse(responseCode="401", description="Error: Missing or incorrect information",
                 headers = {@Header(name = "Error", description = "Details of the wrong information")})
     })
     @SecurityRequirements()
@@ -199,7 +199,7 @@ public class UserController {
         }
         catch (Exception ex) {
             return ResponseEntity
-                    .status(HttpStatus.UNPROCESSABLE_ENTITY)
+                    .status(HttpStatus.UNAUTHORIZED)
                     .header("ERROR", ex.getMessage())
                     .build();
         }
