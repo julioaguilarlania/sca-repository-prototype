@@ -159,6 +159,10 @@ public class CuppingSessionService {
             cupperRepository.save(anonCupper);
             
             UUID uuidAssessment = UUID.randomUUID();
+            
+            if (!StringUtils.hasText(assessment.getAssessmentType())) {
+                assessment.setAssessmentType("NORMAL");
+            }
             if (assessment.getPhysicalSection() != null) {
                 AssessmentPhysical assessmentPhysical = mapper.map(assessment.getPhysicalSection(), AssessmentPhysical.class);
                 assessmentPhysical.setUidAssessment(uuidAssessment);
