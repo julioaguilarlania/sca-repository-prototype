@@ -15,8 +15,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.NamedQueries;
-import jakarta.persistence.NamedQuery;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
@@ -229,7 +227,7 @@ public class AssessmentAffective implements Serializable {
 
     @Override
     public String toString() {
-        return "coffee.sca.repository.entities.AssessmentAffective[ uidAssessment=" + uidAssessment + " ]";
+        return "AssessmentAffective[ uidAssessment=" + uidAssessment + " ]";
     }
     
 }
