@@ -52,7 +52,7 @@ public class AuthenticationInterceptor implements HandlerInterceptor {
             return true;
         } catch(AuthorizationException aex) {
             response.addHeader("ERROR", aex.getMessage());
-            response.setStatus(HttpStatus.BAD_REQUEST.value());
+            response.setStatus(HttpStatus.UNAUTHORIZED.value());
             return false;
         } 
     }
