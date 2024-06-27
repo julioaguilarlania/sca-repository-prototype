@@ -35,6 +35,8 @@ public class CataDescriptor implements Serializable {
     private int displayOrder;
     @Column(name = "description")
     private String description;
+    @Column(name = "api_version")
+    private Integer apiVersion;
     @OneToMany(mappedBy = "variantOf")
     private Collection<CataDescriptor> cataDescriptorCollection;
     @JoinColumn(name = "variant_of", referencedColumnName = "cata_id")
@@ -98,6 +100,14 @@ public class CataDescriptor implements Serializable {
         this.description = description;
     }
 
+    public Integer getApiVersion() {
+        return apiVersion;
+    }
+
+    public void setApiVersion(Integer apiVersion) {
+        this.apiVersion = apiVersion;
+    }
+    
     public Collection<CataDescriptor> getCataDescriptorCollection() {
         return cataDescriptorCollection;
     }

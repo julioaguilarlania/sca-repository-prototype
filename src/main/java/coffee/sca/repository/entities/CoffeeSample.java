@@ -19,6 +19,7 @@ import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
 import jakarta.persistence.Transient;
+import java.math.BigDecimal;
 import java.util.UUID;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
@@ -54,6 +55,8 @@ public class CoffeeSample implements Serializable {
     private String producerName;
     @Column(name = "producer_info")
     private String producerInfo;
+    @Column(name = "roast_level")
+    private BigDecimal roastLevel;
     @Column(name = "extended_information")
     @JdbcTypeCode(SqlTypes.JSON)
     private JsonNode extendedInformation;
@@ -165,6 +168,15 @@ public class CoffeeSample implements Serializable {
         this.producerInfo = producerInfo;
     }
 
+    public BigDecimal getRoastLevel() {
+        return roastLevel;
+    }
+
+    public void setRoastLevel(BigDecimal roastLevel) {
+        this.roastLevel = roastLevel;
+    }
+
+    
     public JsonNode getExtendedInformation() {
         return extendedInformation;
     }
