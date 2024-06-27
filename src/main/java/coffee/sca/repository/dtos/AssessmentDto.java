@@ -9,7 +9,7 @@ import java.util.Date;
  */
 @Schema(
         name = "Coffee Assessment",
-        description = "Coffee assessment according the the 2023 SCA Value System. "
+        description = "Coffee assessment according the the 2024 revision of the SCA Value Assessment System."
                 + "No specific section is required but at least one section should be uploaded.",
         type = "object",
         requiredProperties = {"cupperId","sampleId"}

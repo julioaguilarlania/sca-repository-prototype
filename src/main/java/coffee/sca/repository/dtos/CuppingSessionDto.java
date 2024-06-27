@@ -12,7 +12,7 @@ import java.util.Set;
 @Schema(
         name = "Cupping Session",
         type = "object",
-        description = "Container for a cupping session elements",
+        description = "Container for a cupping session elements.",
         requiredProperties = {"samples","cuppers","assessments"}
 )
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -25,6 +25,10 @@ public class CuppingSessionDto {
     private String notes;
     @Schema(description = "Description of the cups")
     private String cupDescription;
+    @Schema(description = "API version. 1 for the inicial SCA specification and 2 for the June 2024 revision.", 
+            allowableValues = {"1","2"},
+            defaultValue = "1")
+    private String apiVersion;
     
     @Schema(description = "Coffee samples evaluated in the session")
     private Set<CoffeeSampleDto> samples;
@@ -73,8 +77,14 @@ public class CuppingSessionDto {
         this.cupDescription = cupDescription;
     }
 
-    
-    
+    public String getApiVersion() {
+        return apiVersion;
+    }
+
+    public void setApiVersion(String apiVersion) {
+        this.apiVersion = apiVersion;
+    }
+
     public Set<CoffeeSampleDto> getSamples() {
         return samples;
     }
