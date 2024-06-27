@@ -41,6 +41,6 @@ Content-Type: application/json
 
 ###
 # Query assessments
-GET {{host}}/api/assessments?startDate=2023-01-01&endDate=2024-01-17
+GET {{host}}/api/assessments?startDate=2023-01-01&endDate=2024-02-22
 Authorization: Bearer {{token}}
 Accept: application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
