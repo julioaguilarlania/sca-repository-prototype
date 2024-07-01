@@ -14,7 +14,6 @@ import java.util.UUID;
     description = "All the information related to the planting, tending and harvesting process"
 )
 public class FarmingInformationDto {
-    private UUID sampleId;
     private String country;
     private String region;
     private String farmName;
@@ -26,14 +25,6 @@ public class FarmingInformationDto {
             + " Geographical data (altitude, latitude, longitud, GPS coordinates,...),"
             + " Botanical, cultivation or picking information (Pruning, fertilizing, shading, growing conditions, harvesting approach)")
     private String otherInfo;
-
-    public UUID getSampleId() {
-        return sampleId;
-    }
-
-    public void setSampleId(UUID sampleId) {
-        this.sampleId = sampleId;
-    }
 
     public String getCountry() {
         return country;

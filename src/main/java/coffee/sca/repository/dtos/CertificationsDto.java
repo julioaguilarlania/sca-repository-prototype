@@ -16,27 +16,26 @@ import java.util.UUID;
 )
 public class CertificationsDto {
 
-    private UUID sampleId;
+    @Schema(description = "Is the coffee 4C certified")
     private Boolean fourCAvailable;
+    @Schema(description = "Known information about the 4C certification (Number, date, etc.)")
     private String fourC;
+    @Schema(description = "Is the coffee certified as Fairtrade")
     private Boolean fairTradeAvailable;
+    @Schema(description = "Any known information about the Fairtrade certification of this coffee (Id, date, validity, etc.)")
     private String fairTrade;
+    @Schema(description = "Is the coffee certified as Organic")
     private Boolean organicAvailable;
+    @Schema(description = "Any known information about the Organic certificacion (Id, date, etc.)")
     private String organic;
+    @Schema(description = "Is the coffee certified by the Rainforest Alliance")
     private Boolean rainForestAvailable;
+    @Schema(description = "Any extra information about the Rainforest certification (Id, date, etc.)")
     private String rainForest;
-    @Schema(description = "Other less-known certification, verification schemes by private companies, geographical indications, etc.")
+    @Schema(description = "Other certifications, verification schemes by private companies, geographical indications, etc.")
     private Boolean otherCertificationsAvailable;
-    
+    @Schema(description = "Information about other certifications (Name, entity, date)")
     private String otherCertifications;
-
-    public UUID getSampleId() {
-        return sampleId;
-    }
-
-    public void setSampleId(UUID sampleId) {
-        this.sampleId = sampleId;
-    }
 
     public Boolean getFourCAvailable() {
         return fourCAvailable;

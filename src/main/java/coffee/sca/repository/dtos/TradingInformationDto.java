@@ -13,7 +13,6 @@ import java.util.UUID;
     description = "Information that is considered of value in the Importing/Exporting activities."
 )
 public class TradingInformationDto {
-    private UUID sampleId;
     private String sizeGrade;
     private String otherGrade;
     @Schema(description = "Identifier provided by the International Coffee Organization.")
@@ -21,14 +20,6 @@ public class TradingInformationDto {
     @Schema(description = "Information related to the trading process, like"
             + " Trading model, prices, etc.")
     private String otherInfo;
-
-    public UUID getSampleId() {
-        return sampleId;
-    }
-
-    public void setSampleId(UUID sampleId) {
-        this.sampleId = sampleId;
-    }
 
     public String getSizeGrade() {
         return sizeGrade;

@@ -14,7 +14,6 @@ import java.util.UUID;
 )
 public class ProcessingInformationDto {
 
-    private UUID sampleId;
     private String wetMillName;
     private String dryMillName;
     private String otherProcessorsInfo;
@@ -25,14 +24,6 @@ public class ProcessingInformationDto {
             + " fermentation types (Lactic, Anaerobic, Carbonic maceration, etc.)"
             + " and additions to the process(Microbial starters, fermentation adjunts, flavoring agents, etc.)")
     private String otherProcessInfo;
-
-    public UUID getSampleId() {
-        return sampleId;
-    }
-
-    public void setSampleId(UUID sampleId) {
-        this.sampleId = sampleId;
-    }
 
     public String getWetMillName() {
         return wetMillName;

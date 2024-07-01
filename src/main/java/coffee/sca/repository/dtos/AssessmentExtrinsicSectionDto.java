@@ -14,7 +14,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 )
 class AssessmentExtrinsicSectionDto {
     private FarmingInformationDto farmingInfo;
-    private ProcessingInformationDto preocessingInfo;
+    private ProcessingInformationDto processingInfo;
     private TradingInformationDto tradingInfo;
     private CertificationsDto certifications;
 
@@ -26,12 +26,12 @@ class AssessmentExtrinsicSectionDto {
         this.farmingInfo = farmingInfo;
     }
 
-    public ProcessingInformationDto getPreocessingInfo() {
-        return preocessingInfo;
+    public ProcessingInformationDto getProcessingInfo() {
+        return processingInfo;
     }
 
-    public void setPreocessingInfo(ProcessingInformationDto preocessingInfo) {
-        this.preocessingInfo = preocessingInfo;
+    public void setProcessingInfo(ProcessingInformationDto preocessingInfo) {
+        this.processingInfo = preocessingInfo;
     }
 
     public TradingInformationDto getTradingInfo() {
