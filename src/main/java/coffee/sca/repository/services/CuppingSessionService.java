@@ -32,6 +32,7 @@ import coffee.sca.repository.entities.CuppingSession;
 import coffee.sca.repository.entities.DescriptiveCata;
 import coffee.sca.repository.entities.DescriptiveValue;
 import coffee.sca.repository.entities.SourceDataProvider;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -110,6 +111,7 @@ public class CuppingSessionService {
         LOGGER.debug("create CuppingSession");
         
         OperationResult operResult = new OperationResult();
+        checkApiVersion(cuppingSession);
         CuppingSession session = mapper.map(cuppingSession, CuppingSession.class);
         SourceDataProvider provider = providerRepository.findByName(cuppingSession.getProviderId()).get(0);
         session.setDataprovider(provider);
@@ -243,8 +245,6 @@ public class CuppingSessionService {
                 assessmentExtrinsic.setUidCupper(anonCupper);
                 assessmentExtrinsic.setAssessmentDate(session1.getSessionDate());
                 assessmentExtrinsic.setAssessmentType(assessment.getAssessmentType());
-                
-                
             }
         }
         
@@ -296,7 +296,7 @@ public class CuppingSessionService {
         for (DescriptiveCataValueDto section : cataValues) {
             for (String value : section.getValues()) {
                 List<Long> idList = cataDescriptorRepository.findByCategoryAndDescriptor(section.getSection(), value);
-                if (idList != null && idList.size() > 0) {
+                if (idList != null && !idList.isEmpty()) {
                     LOGGER.trace("CATA {}/{} -> {}", section.getSection(), value, idList.get(0));
                     results.addFoundId(idList.get(0).intValue());
                 }
@@ -308,5 +308,17 @@ public class CuppingSessionService {
         }
         LOGGER.trace("{} ids found, {} values ignored", results.getFoundIdsCount(), results.getNotFoundValuesCount());
         return results;
+    }
+
+    private static String[] VALID_API_VERSIONS = {"1", "2"};
+    private static String DEFAULT_API_VERSION = "1";
+    private void checkApiVersion(CuppingSessionDto cuppingSession) {
+        if (!StringUtils.hasText(cuppingSession.getApiVersion())) {
+            cuppingSession.setApiVersion(DEFAULT_API_VERSION);
+        }
+        
+        if (Arrays.binarySearch(VALID_API_VERSIONS, cuppingSession.getApiVersion()) == -1) {
+            
+        }
     }
 }
