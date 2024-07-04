@@ -3,6 +3,7 @@ package coffee.sca.repository.services;
 import coffee.sca.repository.daos.AffectiveValueDao;
 import coffee.sca.repository.daos.AssessmentAffectiveDao;
 import coffee.sca.repository.daos.AssessmentDescriptiveDao;
+import coffee.sca.repository.daos.AssessmentExtrinsicDao;
 import coffee.sca.repository.daos.AssessmentPhysicalDao;
 import coffee.sca.repository.daos.CataDescriptorDao;
 import coffee.sca.repository.daos.CoffeeLotDao;
@@ -32,7 +33,6 @@ import coffee.sca.repository.entities.CuppingSession;
 import coffee.sca.repository.entities.DescriptiveCata;
 import coffee.sca.repository.entities.DescriptiveValue;
 import coffee.sca.repository.entities.SourceDataProvider;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -66,8 +66,10 @@ public class CuppingSessionService {
     SensoryAttributeDao sensoryAttributeRepository;
     CataDescriptorDao cataDescriptorRepository;
     DescriptiveCataDao descriptiveCataRepository;
+    AssessmentExtrinsicDao extrinsicRepository;
     CoffeeLotDao coffeeLotRepository;
     FarmDao farmRepository;
+    
 
     public CuppingSessionService(ModelMapper mapper, 
             CuppingSessionDao cuppingSessionRepository, 
@@ -245,6 +247,8 @@ public class CuppingSessionService {
                 assessmentExtrinsic.setUidCupper(anonCupper);
                 assessmentExtrinsic.setAssessmentDate(session1.getSessionDate());
                 assessmentExtrinsic.setAssessmentType(assessment.getAssessmentType());
+                extrinsicRepository.save(assessmentExtrinsic);
+                //if (assessmentExtrinsic)
             }
         }
         
@@ -310,15 +314,50 @@ public class CuppingSessionService {
         return results;
     }
 
-    private static String[] VALID_API_VERSIONS = {"1", "2"};
-    private static String DEFAULT_API_VERSION = "1";
+    private static Integer[] VALID_API_VERSIONS = {1, 2};
+    private enum Version {
+        INITIAL_2023(1),
+        SECOND_JUNE_2024(2);
+        private final int number;
+        private Version(int n) {
+            this.number = n;
+        }
+        public int getNumber() { return number; }
+        public static Version valueOf(int vi) {
+            for (Version v : Version.values()) {
+                if (v.getNumber() == vi) return v;
+            }
+            throw new IllegalArgumentException("API version value not valid");
+        }
+    }
+    private static Integer DEFAULT_API_VERSION = 1;
     private void checkApiVersion(CuppingSessionDto cuppingSession) {
-        if (!StringUtils.hasText(cuppingSession.getApiVersion())) {
+        if (cuppingSession.getApiVersion() == null) {
             cuppingSession.setApiVersion(DEFAULT_API_VERSION);
         }
         
-        if (Arrays.binarySearch(VALID_API_VERSIONS, cuppingSession.getApiVersion()) == -1) {
-            
+        Version version = Version.valueOf(cuppingSession.getApiVersion());
+        
+        switch(version) {
+            case INITIAL_2023:
+                for (AssessmentDto assessment : cuppingSession.getAssessments()) {
+                    if (assessment.getExtrinsicSection() != null) {
+                        assessment.getExtrinsicSection().setCertifications(null);
+                        assessment.getExtrinsicSection().setFarmingInfo(null);
+                        assessment.getExtrinsicSection().setProcessingInfo(null);
+                        assessment.getExtrinsicSection().setTradingInfo(null);
+                    }
+                }
+                break;
+            case SECOND_JUNE_2024:
+                for (AssessmentDto assessment : cuppingSession.getAssessments()) {
+                    if (assessment.getExtrinsicSection() != null) {
+                        assessment.getExtrinsicSection().setCoffeeLot(null);
+                        assessment.getExtrinsicSection().setFarm(null);
+                        assessment.getExtrinsicSection().setOrigin(null);
+                    }
+                }
+                break;
         }
     }
 }
