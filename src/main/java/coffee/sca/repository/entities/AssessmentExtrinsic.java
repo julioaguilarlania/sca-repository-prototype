@@ -8,8 +8,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.NamedQueries;
-import jakarta.persistence.NamedQuery;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
@@ -21,8 +19,6 @@ import java.util.UUID;
  */
 @Entity
 @Table(name = "assessment_extrinsic")
-@NamedQueries({
-    @NamedQuery(name = "AssessmentExtrinsic.findAll", query = "SELECT a FROM AssessmentExtrinsic a")})
 public class AssessmentExtrinsic implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -53,6 +49,18 @@ public class AssessmentExtrinsic implements Serializable {
     @JoinColumn(name = "uid_session", referencedColumnName = "uid_session")
     @ManyToOne
     private CuppingSession uidSession;
+    
+        // V1 properties
+    
+    
+    // V2 properties
+    private Certifications certifications;
+    private FarmingInformation farmingInfo;
+    private ProcessingInformation processingInfo;
+    private TradingInformation tradingInfo;
+    
+
+
 
     public AssessmentExtrinsic() {
     }
@@ -139,6 +147,40 @@ public class AssessmentExtrinsic implements Serializable {
     public void setUidSession(CuppingSession uidSession) {
         this.uidSession = uidSession;
     }
+
+    public Certifications getCertifications() {
+        return certifications;
+    }
+
+    public void setCertifications(Certifications certifications) {
+        this.certifications = certifications;
+    }
+
+    public FarmingInformation getFarmingInfo() {
+        return farmingInfo;
+    }
+
+    public void setFarmingInfo(FarmingInformation farmingInfo) {
+        this.farmingInfo = farmingInfo;
+    }
+
+    public ProcessingInformation getProcessingInfo() {
+        return processingInfo;
+    }
+
+    public void setProcessingInfo(ProcessingInformation processingInfo) {
+        this.processingInfo = processingInfo;
+    }
+
+    public TradingInformation getTradingInfo() {
+        return tradingInfo;
+    }
+
+    public void setTradingInfo(TradingInformation tradingInfo) {
+        this.tradingInfo = tradingInfo;
+    }
+    
+    
 
     @Override
     public int hashCode() {

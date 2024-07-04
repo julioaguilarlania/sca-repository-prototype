@@ -12,7 +12,7 @@ import java.util.UUID;
  * @author Jaguilar
  */
 @Entity
-@Table(name="certificatoins")
+@Table(name="certifications")
 public class Certifications {
 
     @Id

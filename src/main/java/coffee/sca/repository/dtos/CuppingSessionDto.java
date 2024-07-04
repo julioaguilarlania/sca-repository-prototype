@@ -28,7 +28,7 @@ public class CuppingSessionDto {
     @Schema(description = "API version. 1 for the inicial SCA specification and 2 for the June 2024 revision.", 
             allowableValues = {"1","2"},
             defaultValue = "1")
-    private String apiVersion;
+    private Integer apiVersion;
     
     @Schema(description = "Coffee samples evaluated in the session")
     private Set<CoffeeSampleDto> samples;
@@ -77,11 +77,11 @@ public class CuppingSessionDto {
         this.cupDescription = cupDescription;
     }
 
-    public String getApiVersion() {
+    public Integer getApiVersion() {
         return apiVersion;
     }
 
-    public void setApiVersion(String apiVersion) {
+    public void setApiVersion(Integer apiVersion) {
         this.apiVersion = apiVersion;
     }
 

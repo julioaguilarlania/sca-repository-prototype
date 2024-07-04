@@ -8,8 +8,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.NamedQueries;
-import jakarta.persistence.NamedQuery;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
@@ -51,7 +49,7 @@ public class AssessmentDescriptive implements Serializable {
     @JoinColumn(name = "uid_session", referencedColumnName = "uid_session")
     @ManyToOne
     private CuppingSession uidSession;
-
+    
     public AssessmentDescriptive() {
     }
 
