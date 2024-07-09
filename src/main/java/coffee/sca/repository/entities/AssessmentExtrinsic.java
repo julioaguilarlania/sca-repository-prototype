@@ -8,9 +8,12 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
+import jakarta.persistence.Transient;
 import java.util.UUID;
 
 /**
@@ -54,9 +57,13 @@ public class AssessmentExtrinsic implements Serializable {
     
     
     // V2 properties
+    @Transient
     private Certifications certifications;
+    @Transient
     private FarmingInformation farmingInfo;
+    @Transient
     private ProcessingInformation processingInfo;
+    @Transient
     private TradingInformation tradingInfo;
     
 

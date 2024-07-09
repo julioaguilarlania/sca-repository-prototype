@@ -17,104 +17,104 @@ import java.util.UUID;
 public class CertificationsDto {
 
     @Schema(description = "Is the coffee 4C certified")
-    private Boolean fourCAvailable;
+    private Boolean fourC;
     @Schema(description = "Known information about the 4C certification (Number, date, etc.)")
-    private String fourC;
+    private String fourCDetails;
     @Schema(description = "Is the coffee certified as Fairtrade")
-    private Boolean fairTradeAvailable;
+    private Boolean fairTrade;
     @Schema(description = "Any known information about the Fairtrade certification of this coffee (Id, date, validity, etc.)")
-    private String fairTrade;
+    private String fairTradeDetails;
     @Schema(description = "Is the coffee certified as Organic")
-    private Boolean organicAvailable;
+    private Boolean organic;
     @Schema(description = "Any known information about the Organic certificacion (Id, date, etc.)")
-    private String organic;
+    private String organicDetails;
     @Schema(description = "Is the coffee certified by the Rainforest Alliance")
-    private Boolean rainForestAvailable;
+    private Boolean rainForest;
     @Schema(description = "Any extra information about the Rainforest certification (Id, date, etc.)")
-    private String rainForest;
+    private String rainForestDetails;
     @Schema(description = "Other certifications, verification schemes by private companies, geographical indications, etc.")
-    private Boolean otherCertificationsAvailable;
+    private Boolean otherCertifications;
     @Schema(description = "Information about other certifications (Name, entity, date)")
-    private String otherCertifications;
+    private String otherCertificationsDetails;
 
-    public Boolean getFourCAvailable() {
-        return fourCAvailable;
-    }
-
-    public void setFourCAvailable(Boolean fourCAvailable) {
-        this.fourCAvailable = fourCAvailable;
-    }
-
-    public String getFourC() {
+    public Boolean getFourC() {
         return fourC;
     }
 
-    public void setFourC(String fourC) {
+    public void setFourC(Boolean fourC) {
         this.fourC = fourC;
     }
 
-    public Boolean getFairTradeAvailable() {
-        return fairTradeAvailable;
+    public String getFourCDetails() {
+        return fourCDetails;
     }
 
-    public void setFairTradeAvailable(Boolean fairTradeAvailable) {
-        this.fairTradeAvailable = fairTradeAvailable;
+    public void setFourCDetails(String fourCDetails) {
+        this.fourCDetails = fourCDetails;
     }
 
-    public String getFairTrade() {
+    public Boolean getFairTrade() {
         return fairTrade;
     }
 
-    public void setFairTrade(String fairTrade) {
+    public void setFairTrade(Boolean fairTrade) {
         this.fairTrade = fairTrade;
     }
 
-    public Boolean getOrganicAvailable() {
-        return organicAvailable;
+    public String getFairTradeDetails() {
+        return fairTradeDetails;
     }
 
-    public void setOrganicAvailable(Boolean organicAvailable) {
-        this.organicAvailable = organicAvailable;
+    public void setFairTradeDetails(String fairTradeDetails) {
+        this.fairTradeDetails = fairTradeDetails;
     }
 
-    public String getOrganic() {
+    public Boolean getOrganic() {
         return organic;
     }
 
-    public void setOrganic(String organic) {
+    public void setOrganic(Boolean organic) {
         this.organic = organic;
     }
 
-    public Boolean getRainForestAvailable() {
-        return rainForestAvailable;
+    public String getOrganicDetails() {
+        return organicDetails;
     }
 
-    public void setRainForestAvailable(Boolean rainForestAvailable) {
-        this.rainForestAvailable = rainForestAvailable;
+    public void setOrganicDetails(String organicDetails) {
+        this.organicDetails = organicDetails;
     }
 
-    public String getRainForest() {
+    public Boolean getRainForest() {
         return rainForest;
     }
 
-    public void setRainForest(String rainForest) {
+    public void setRainForest(Boolean rainForest) {
         this.rainForest = rainForest;
     }
 
-    public Boolean getOtherCertificationsAvailable() {
-        return otherCertificationsAvailable;
+    public String getRainForestDetails() {
+        return rainForestDetails;
     }
 
-    public void setOtherCertificationsAvailable(Boolean otherCertificationsAvailable) {
-        this.otherCertificationsAvailable = otherCertificationsAvailable;
+    public void setRainForestDetails(String rainForestDetails) {
+        this.rainForestDetails = rainForestDetails;
     }
 
-    public String getOtherCertifications() {
+    public Boolean getOtherCertifications() {
         return otherCertifications;
     }
 
-    public void setOtherCertifications(String otherCertifications) {
+    public void setOtherCertifications(Boolean otherCertifications) {
         this.otherCertifications = otherCertifications;
+    }
+
+    public String getOtherCertificationsDetails() {
+        return otherCertificationsDetails;
+    }
+
+    public void setOtherCertificationsDetails(String otherCertificationsDetails) {
+        this.otherCertificationsDetails = otherCertificationsDetails;
     }
     
     

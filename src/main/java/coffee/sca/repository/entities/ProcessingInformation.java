@@ -16,6 +16,7 @@ import java.util.UUID;
 public class ProcessingInformation {
 
     @Id
+    @Column(name="uid_sample")
     private UUID sampleId;
     @Basic
     @Column(name="wet_mill_name_available")

@@ -16,37 +16,38 @@ import java.util.UUID;
 public class Certifications {
 
     @Id
+    @Column(name="uid_sample")
     private UUID sampleId;
     @Basic
     @Column(name="four_c")
     private Boolean fourC;
     @Basic
     @Column(name="four_c_description")
-    private String fourCDescription;
+    private String fourCDetails;
     @Basic
     @Column(name="fair_trade")
     private Boolean fairTrade;
     @Basic
     @Column(name="fair_trade_description")
-    private String fairTradeDescription;
+    private String fairTradeDetails;
     @Basic
     @Column(name="organic")
     private Boolean organic;
     @Basic
     @Column(name="organic_description")
-    private String organicDescription;
+    private String organicDetails;
     @Basic
     @Column(name="rainforest")
     private Boolean rainforest;
     @Basic
     @Column(name="rainforest_description")
-    private String rainforestDescription;
+    private String rainforestDetails;
     @Basic
     @Column(name="other_certifications")
     private Boolean otherCertifications;
     @Basic
     @Column(name="other_certifications_description")
-    private String otherCertificationsDescriptions;
+    private String otherCertificationsDetails;
 
     public UUID getSampleId() {
         return sampleId;
@@ -64,12 +65,12 @@ public class Certifications {
         this.fourC = fourC;
     }
 
-    public String getFourCDescription() {
-        return fourCDescription;
+    public String getFourCDetails() {
+        return fourCDetails;
     }
 
-    public void setFourCDescription(String fourCDescription) {
-        this.fourCDescription = fourCDescription;
+    public void setFourCDetails(String fourCDetails) {
+        this.fourCDetails = fourCDetails;
     }
 
     public Boolean getFairTrade() {
@@ -80,12 +81,12 @@ public class Certifications {
         this.fairTrade = fairTrade;
     }
 
-    public String getFairTradeDescription() {
-        return fairTradeDescription;
+    public String getFairTradeDetails() {
+        return fairTradeDetails;
     }
 
-    public void setFairTradeDescription(String fairTradeDescription) {
-        this.fairTradeDescription = fairTradeDescription;
+    public void setFairTradeDetails(String fairTradeDetails) {
+        this.fairTradeDetails = fairTradeDetails;
     }
 
     public Boolean isOrganic() {
@@ -96,12 +97,12 @@ public class Certifications {
         this.organic = organic;
     }
 
-    public String getOrganicDescription() {
-        return organicDescription;
+    public String getOrganicDetails() {
+        return organicDetails;
     }
 
-    public void setOrganicDescription(String organicDescription) {
-        this.organicDescription = organicDescription;
+    public void setOrganicDetails(String organicDetails) {
+        this.organicDetails = organicDetails;
     }
 
     public Boolean getRainforest() {
@@ -112,12 +113,12 @@ public class Certifications {
         this.rainforest = rainforest;
     }
 
-    public String getRainforestDescription() {
-        return rainforestDescription;
+    public String getRainforestDetails() {
+        return rainforestDetails;
     }
 
-    public void setRainforestDescription(String rainforestDescription) {
-        this.rainforestDescription = rainforestDescription;
+    public void setRainforestDetails(String rainforestDetails) {
+        this.rainforestDetails = rainforestDetails;
     }
 
     public Boolean getOtherCertifications() {
@@ -128,12 +129,12 @@ public class Certifications {
         this.otherCertifications = otherCertifications;
     }
 
-    public String getOtherCertificationsDescriptions() {
-        return otherCertificationsDescriptions;
+    public String getOtherCertificationsDetails() {
+        return otherCertificationsDetails;
     }
 
-    public void setOtherCertificationsDescriptions(String otherCertificationsDescriptions) {
-        this.otherCertificationsDescriptions = otherCertificationsDescriptions;
+    public void setOtherCertificationsDetails(String otherCertificationsDetails) {
+        this.otherCertificationsDetails = otherCertificationsDetails;
     }
     
     

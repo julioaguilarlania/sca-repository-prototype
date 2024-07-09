@@ -17,7 +17,7 @@ import org.springframework.util.StringUtils;
 @Table(name = "farming_information")
 public class FarmingInformation {
     @Id
-    @Column(name="sample_id")
+    @Column(name="uid_sample")
     private UUID sampleId;
     @Basic
     @Column(name="country_available")

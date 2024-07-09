@@ -16,6 +16,7 @@ import java.util.UUID;
 public class TradingInformation {
     
     @Id
+    @Column(name="uid_sample")
     private UUID sampleId;
     @Basic
     @Column(name="size_grade_available")
@@ -81,6 +82,40 @@ public class TradingInformation {
     public void setOtherInfo(String otherInfo) {
         this.otherInfo = otherInfo;
     }
+
+    public Boolean getSizeGradeAvailable() {
+        return sizeGradeAvailable;
+    }
+
+    public void setSizeGradeAvailable(Boolean sizeGradeAvailable) {
+        this.sizeGradeAvailable = sizeGradeAvailable;
+    }
+
+    public Boolean getOtherGradeAvailable() {
+        return otherGradeAvailable;
+    }
+
+    public void setOtherGradeAvailable(Boolean otherGradeAvailable) {
+        this.otherGradeAvailable = otherGradeAvailable;
+    }
+
+    public Boolean getICOMarkAvailable() {
+        return ICOMarkAvailable;
+    }
+
+    public void setICOMarkAvailable(Boolean ICOMarkAvailable) {
+        this.ICOMarkAvailable = ICOMarkAvailable;
+    }
+
+    public Boolean getOtherInfoAvailable() {
+        return otherInfoAvailable;
+    }
+
+    public void setOtherInfoAvailable(Boolean otherInfoAvailable) {
+        this.otherInfoAvailable = otherInfoAvailable;
+    }
+    
+    
     
     
 }
