@@ -6,6 +6,7 @@ import coffee.sca.repository.daos.AssessmentDescriptiveDao;
 import coffee.sca.repository.daos.AssessmentExtrinsicDao;
 import coffee.sca.repository.daos.AssessmentPhysicalDao;
 import coffee.sca.repository.daos.CataDescriptorDao;
+import coffee.sca.repository.daos.CertificationsDao;
 import coffee.sca.repository.daos.CoffeeLotDao;
 import coffee.sca.repository.daos.CoffeeSampleDao;
 import coffee.sca.repository.daos.CupperDao;
@@ -13,8 +14,11 @@ import coffee.sca.repository.daos.CuppingSessionDao;
 import coffee.sca.repository.daos.DescriptiveCataDao;
 import coffee.sca.repository.daos.DescriptiveValueDao;
 import coffee.sca.repository.daos.FarmDao;
+import coffee.sca.repository.daos.FarmingInformationDao;
+import coffee.sca.repository.daos.ProcessingInformationDao;
 import coffee.sca.repository.daos.SensoryAttributeDao;
 import coffee.sca.repository.daos.SourceDataProviderDao;
+import coffee.sca.repository.daos.TradingInformationDao;
 import coffee.sca.repository.dtos.AffectiveValueDto;
 import coffee.sca.repository.dtos.AssessmentDto;
 import coffee.sca.repository.dtos.CupperDto;
@@ -32,7 +36,10 @@ import coffee.sca.repository.entities.Cupper;
 import coffee.sca.repository.entities.CuppingSession;
 import coffee.sca.repository.entities.DescriptiveCata;
 import coffee.sca.repository.entities.DescriptiveValue;
+import coffee.sca.repository.entities.FarmingInformation;
+import coffee.sca.repository.entities.ProcessingInformation;
 import coffee.sca.repository.entities.SourceDataProvider;
+import coffee.sca.repository.entities.TradingInformation;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -69,6 +76,10 @@ public class CuppingSessionService {
     AssessmentExtrinsicDao extrinsicRepository;
     CoffeeLotDao coffeeLotRepository;
     FarmDao farmRepository;
+    CertificationsDao certificationsRepository;
+    FarmingInformationDao farmingInfoRepository;
+    ProcessingInformationDao processingInfoRepository;
+    TradingInformationDao tradingInfoRepository;
     
 
     public CuppingSessionService(ModelMapper mapper, 
@@ -84,7 +95,13 @@ public class CuppingSessionService {
             SensoryAttributeDao sensoryAttributeRepository, 
             CataDescriptorDao cataDescriptorRepository, 
             DescriptiveCataDao descriptiveCataRepository,
-            CoffeeLotDao coffeeLotRepository, FarmDao farmRepository) {
+            AssessmentExtrinsicDao extrinsicRepository,
+            CoffeeLotDao coffeeLotRepository, 
+            FarmDao farmRepository,
+            CertificationsDao certsRepository,
+            FarmingInformationDao farmingInfoRepository,
+            ProcessingInformationDao processingInfoRepository,
+            TradingInformationDao tradingInfoRepository) {
         this.mapper = mapper;
         this.cuppingSessionRepository = cuppingSessionRepository;
         this.cupperRepository = cupperRepository;
@@ -98,8 +115,13 @@ public class CuppingSessionService {
         this.sensoryAttributeRepository = sensoryAttributeRepository;
         this.cataDescriptorRepository = cataDescriptorRepository;
         this.descriptiveCataRepository = descriptiveCataRepository;
+        this.extrinsicRepository = extrinsicRepository;
         this.coffeeLotRepository = coffeeLotRepository;
         this.farmRepository = farmRepository;
+        this.certificationsRepository = certsRepository;
+        this.farmingInfoRepository = farmingInfoRepository;
+        this.processingInfoRepository = processingInfoRepository;
+        this.tradingInfoRepository = tradingInfoRepository;
     }
 
 
@@ -248,7 +270,174 @@ public class CuppingSessionService {
                 assessmentExtrinsic.setAssessmentDate(session1.getSessionDate());
                 assessmentExtrinsic.setAssessmentType(assessment.getAssessmentType());
                 extrinsicRepository.save(assessmentExtrinsic);
-                //if (assessmentExtrinsic)
+                if (assessmentExtrinsic.getCertifications() != null) {
+                    assessmentExtrinsic.getCertifications().setSampleId(savedSample.get().getUidSample());
+                    certificationsRepository.save(assessmentExtrinsic.getCertifications());
+                }
+                if (assessmentExtrinsic.getFarmingInfo() != null) {
+                    FarmingInformation farmingInfo = assessmentExtrinsic.getFarmingInfo();
+                    boolean saveFarmingInfo = false;
+                    if (StringUtils.hasText(farmingInfo.getCountry())) {
+                        farmingInfo.setCountryAvailable(true);
+                        saveFarmingInfo = true;
+                    }
+                    else {
+                        farmingInfo.setCountryAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(farmingInfo.getRegion())) {
+                        farmingInfo.setRegionAvailable(true);
+                        saveFarmingInfo = true;
+                    }
+                    else {
+                        farmingInfo.setRegionAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(farmingInfo.getFarmName())) {
+                        farmingInfo.setFarmNameAvailable(true);
+                        saveFarmingInfo = true;
+                    }
+                    else {
+                        farmingInfo.setFarmNameAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(farmingInfo.getProducerName())) {
+                        farmingInfo.setProducerNameAvailable(true);
+                        saveFarmingInfo = true;
+                    }
+                    else {
+                        farmingInfo.setProducerNameAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(farmingInfo.getSpecies())) {
+                        farmingInfo.setRegionAvailable(true);
+                        saveFarmingInfo = true;
+                    }
+                    else {
+                        farmingInfo.setSpeciesAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(farmingInfo.getVarieties())) {
+                        farmingInfo.setVarietiesAvailable(true);
+                        saveFarmingInfo = true;
+                    }
+                    else {
+                        farmingInfo.setVarietiesAvailable(false);
+                    }
+                    
+                    if (farmingInfo.getHarvestDate()!= null) {
+                        farmingInfo.setHarvestDateAvailable(true);
+                        saveFarmingInfo = true;
+                    }
+                    else {
+                        farmingInfo.setHarvestDateAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(farmingInfo.getOtherInfo())) {
+                        farmingInfo.setOtherInformationAvailable(true);
+                        saveFarmingInfo = true;
+                    }
+                    else {
+                        farmingInfo.setOtherInformationAvailable(false);
+                    }
+                    
+                    if (saveFarmingInfo) {
+                        farmingInfo.setSampleId(savedSample.get().getUidSample());
+                        farmingInfoRepository.save(farmingInfo);
+                    }
+                }
+                
+                if (assessmentExtrinsic.getProcessingInfo() != null) {
+                    boolean saveProcessingInfo = false;
+                    ProcessingInformation processingInfo = assessmentExtrinsic.getProcessingInfo();
+                    
+                    if (StringUtils.hasText(processingInfo.getDryMillName())) {
+                        saveProcessingInfo = true;
+                        processingInfo.setDryMillNameAvailable(true);
+                    }
+                    else {
+                        processingInfo.setDryMillNameAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(processingInfo.getWetMillName())) {
+                        saveProcessingInfo = true;
+                        processingInfo.setWetMillNameAvailable(true);
+                    }
+                    else {
+                        processingInfo.setWetMillNameAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(processingInfo.getOtherProcessorsInfo())) {
+                        saveProcessingInfo = true;
+                        processingInfo.setOtherProcessorsInfoAvailable(true);
+                    }
+                    else {
+                        processingInfo.setOtherProcessorsInfoAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(processingInfo.getOtherProcessInfo())) {
+                        saveProcessingInfo = true;
+                        processingInfo.setOtherProcessInfoAvailable(true);
+                    }
+                    else {
+                        processingInfo.setOtherProcessInfoAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(processingInfo.getWashProcessDescription())
+                            || StringUtils.hasText(processingInfo.getNaturalProcessDescription())
+                        ) {
+                        saveProcessingInfo = true;
+                    }
+                    
+                    if (saveProcessingInfo) {
+                        processingInfo.setSampleId(savedSample.get().getUidSample());
+                        processingInfoRepository.save(processingInfo);
+                    }
+                }
+                
+                if (assessmentExtrinsic.getTradingInfo() != null) {
+                    boolean saveTradingInfo = false;
+                    TradingInformation tradingInfo = assessmentExtrinsic.getTradingInfo();
+                    
+                    if (StringUtils.hasText(tradingInfo.getSizeGrade())) {
+                        saveTradingInfo = true;
+                        tradingInfo.setSizeGradeAvailable(true);
+                    }
+                    else {
+                        tradingInfo.setSizeGradeAvailable(false);
+                    }
+
+                    if (StringUtils.hasText(tradingInfo.getICOmark())) {
+                        saveTradingInfo = true;
+                        tradingInfo.setICOMarkAvailable(true);
+                    }
+                    else {
+                        tradingInfo.setICOMarkAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(tradingInfo.getOtherGrade())) {
+                        saveTradingInfo = true;
+                        tradingInfo.setOtherGradeAvailable(true);
+                    }
+                    else {
+                        tradingInfo.setOtherGradeAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(tradingInfo.getOtherInfo())) {
+                        saveTradingInfo = true;
+                        tradingInfo.setOtherInfoAvailable(true);
+                    }
+                    else {
+                        tradingInfo.setOtherInfoAvailable(false);
+                    }
+                    
+                    
+                    
+                    if (saveTradingInfo) {
+                        tradingInfo.setSampleId(savedSample.get().getUidSample());
+                        tradingInfoRepository.save(tradingInfo);
+                    }
+                }
             }
         }
         
