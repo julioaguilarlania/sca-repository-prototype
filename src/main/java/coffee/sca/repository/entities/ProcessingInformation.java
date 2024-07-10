@@ -31,7 +31,7 @@ public class ProcessingInformation {
     @Column(name="dry_mill_name")
     private String dryMillName;
     @Basic
-    @Column(name="other_processor_information_available")
+    @Column(name="other_processors_information_available")
     private Boolean otherProcessorsInfoAvailable;
     @Basic
     @Column(name="other_processors_information")
