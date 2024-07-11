@@ -251,12 +251,14 @@ public class CuppingSessionService {
                     LOGGER.trace("Processing CATA values");
                     List<DescriptiveCataValueDto> cataSections = assessment.getDescriptiveSection().getCataValues();
                     CataSearchResults cataIds = findCataIds(cataSections, apiVersion);
-                    LOGGER.trace("Found CATA ids: {}", cataIds.getFoundIds());
-                    List<DescriptiveCata> descCatas = cataIds.getFoundIds()
-                            .stream()
-                            .map(idCata -> new DescriptiveCata(uuidAssessment, idCata))
-                            .toList();
-                    descriptiveCataRepository.saveAll(descCatas);
+                    if (cataIds.getFoundIdsCount() > 0) {
+                        LOGGER.trace("Found CATA ids: {}", cataIds.getFoundIds());
+                        List<DescriptiveCata> descCatas = cataIds.getFoundIds()
+                                .stream()
+                                .map(idCata -> new DescriptiveCata(uuidAssessment, idCata))
+                                .toList();
+                        descriptiveCataRepository.saveAll(descCatas);
+                    }
                 }
                 
             }
