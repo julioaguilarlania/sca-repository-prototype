@@ -135,7 +135,7 @@ public class CuppingSessionService {
         LOGGER.debug("create CuppingSession");
         
         OperationResult operResult = new OperationResult();
-        checkApiVersion(cuppingSession);
+        ApiVersion apiVersion = checkApiVersion(cuppingSession);
         CuppingSession session = mapper.map(cuppingSession, CuppingSession.class);
         SourceDataProvider provider = providerRepository.findByName(cuppingSession.getProviderId()).get(0);
         session.setDataprovider(provider);
@@ -250,7 +250,7 @@ public class CuppingSessionService {
                 if (assessment.getDescriptiveSection().getCataValues() != null) {
                     LOGGER.trace("Processing CATA values");
                     List<DescriptiveCataValueDto> cataSections = assessment.getDescriptiveSection().getCataValues();
-                    CataSearchResults cataIds = findCataIds(cataSections);
+                    CataSearchResults cataIds = findCataIds(cataSections, apiVersion);
                     LOGGER.trace("Found CATA ids: {}", cataIds.getFoundIds());
                     List<DescriptiveCata> descCatas = cataIds.getFoundIds()
                             .stream()
@@ -484,11 +484,11 @@ public class CuppingSessionService {
         return true;
     }
     
-    private CataSearchResults findCataIds(List<DescriptiveCataValueDto> cataValues) {
+    private CataSearchResults findCataIds(List<DescriptiveCataValueDto> cataValues, ApiVersion apiVersion) {
         CataSearchResults results = new CataSearchResults();
         for (DescriptiveCataValueDto section : cataValues) {
             for (String value : section.getValues()) {
-                List<Long> idList = cataDescriptorRepository.findByCategoryAndDescriptor(section.getSection(), value);
+                List<Long> idList = cataDescriptorRepository.findByCategoryAndDescriptor(section.getSection(), value, apiVersion.getNumber());
                 if (idList != null && !idList.isEmpty()) {
                     LOGGER.trace("CATA {}/{} -> {}", section.getSection(), value, idList.get(0));
                     results.addFoundId(idList.get(0).intValue());
@@ -504,28 +504,28 @@ public class CuppingSessionService {
     }
 
     private static Integer[] VALID_API_VERSIONS = {1, 2};
-    private enum Version {
+    private enum ApiVersion {
         INITIAL_2023(1),
         SECOND_JUNE_2024(2);
         private final int number;
-        private Version(int n) {
+        private ApiVersion(int n) {
             this.number = n;
         }
         public int getNumber() { return number; }
-        public static Version valueOf(int vi) {
-            for (Version v : Version.values()) {
+        public static ApiVersion valueOf(int vi) {
+            for (ApiVersion v : ApiVersion.values()) {
                 if (v.getNumber() == vi) return v;
             }
             throw new IllegalArgumentException("API version value not valid");
         }
     }
     private static Integer DEFAULT_API_VERSION = 1;
-    private void checkApiVersion(CuppingSessionDto cuppingSession) {
+    private ApiVersion checkApiVersion(CuppingSessionDto cuppingSession) {
         if (cuppingSession.getApiVersion() == null) {
             cuppingSession.setApiVersion(DEFAULT_API_VERSION);
         }
         
-        Version version = Version.valueOf(cuppingSession.getApiVersion());
+        ApiVersion version = ApiVersion.valueOf(cuppingSession.getApiVersion());
         
         switch(version) {
             case INITIAL_2023:
@@ -548,5 +548,6 @@ public class CuppingSessionService {
                 }
                 break;
         }
+        return version;
     }
 }

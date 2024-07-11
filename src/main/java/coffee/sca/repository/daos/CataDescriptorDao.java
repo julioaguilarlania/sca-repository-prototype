@@ -13,8 +13,8 @@ import org.springframework.data.repository.query.Param;
 public interface CataDescriptorDao extends JpaRepository<CataDescriptor, Integer>{
 
     @Query(value = "SELECT cata_id FROM cata_descriptor WHERE UPPER(category)"
-            + " LIKE UPPER(:cat) AND UPPER(descriptor) LIKE UPPER(:desc)",
+            + " LIKE UPPER(:cat) AND UPPER(descriptor) LIKE UPPER(:desc) AND api_version = :apiVersion",
             nativeQuery = true)
     public List<Long> findByCategoryAndDescriptor(
-            @Param("cat")String section, @Param("desc")String value);    
+            @Param("cat")String section, @Param("desc")String value, @Param("apiVersion") Integer apiVersion);
 }
