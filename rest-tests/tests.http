@@ -37,7 +37,7 @@ POST {{host}}/api/cupping_session
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
-< ./session-01.json
+< ./session-02.json
 
 ###
 # Query assessments

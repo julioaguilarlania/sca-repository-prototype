@@ -82,6 +82,19 @@
                     "country":"México",
                     "region":"Coatepec, Veracruz",
                     "otherInfo":"Ejemplo local"
+                },
+                "certifications":{
+                    "fourC":true,
+                    "fourCDetails":"Obtained in January 2024",
+                    "organic":true
+                },
+                "processingInfo":{
+                    "wetMillName":"",
+                    "dryMillName":""
+                },
+                "tradingInfo":{
+                    "ICOmark":"",
+                    "sizeGrade":""
                 }
             }
         },
