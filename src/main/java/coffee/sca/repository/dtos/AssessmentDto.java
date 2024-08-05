@@ -16,9 +16,12 @@ import java.util.Date;
 )
 public class AssessmentDto {
     
-    @Schema(description = "Unique identifier of a sample within the context of the cupping session."
+    @Schema(description = "Unique identifier of a cofee sample as specified in the `samples` section."
             + " It might bear no conection to a unique identifier within the app.")
     private String sampleId;
+    @Schema(description = "Unique identifier of the cupper who made the assessment,"
+            + " as specified in the `cuppers` section.")
+    private String cupperId;
     @Schema(description = "Assessment type such as: simple, example, combined.")
     private String assessmentType;
     private boolean isBlind;
@@ -37,6 +40,16 @@ public class AssessmentDto {
     public void setSampleId(String sampleId) {
         this.sampleId = sampleId;
     }
+
+    public String getCupperId() {
+        return cupperId;
+    }
+
+    public void setCupperId(String cupperId) {
+        this.cupperId = cupperId;
+    }
+    
+    
     
      public String getAssessmentType() {
         return assessmentType;

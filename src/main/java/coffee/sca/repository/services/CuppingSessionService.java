@@ -448,18 +448,12 @@ public class CuppingSessionService {
     }
     
     private Cupper saveCupper(CupperDto cdto) {
-        LOGGER.trace("saveCupper: {}", cdto.getEmail());
+        LOGGER.trace("saveCupper: {}");
         Cupper cupper = mapper.map(cdto, Cupper.class);
-        if (StringUtils.hasText(cupper.getEmail())) {
-            List<Cupper> prevCupper = cupperRepository.findByEmail(cupper.getEmail());
-            if (!prevCupper.isEmpty()) {
-                LOGGER.trace("{} found", cupper.getEmail());
-                cupper.setUidCupper(prevCupper.get(0).getUidCupper());
-            }
-        }
         String id = cupper.getId();
+        // TODO: Implement unique ID verification
         cupper = cupperRepository.save(cupper);
-        cupper.setId(id);//Recover id since its get lost on saving
+        cupper.setId(id);//Recover id since its gets lost on saving
         return cupper;
     }
 

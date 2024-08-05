@@ -13,14 +13,13 @@ import io.swagger.v3.oas.annotations.media.Schema;
         requiredProperties = {"id"}
 )
 public class CupperDto {
-    @Schema(description = "Unique identifier of a Cupper within the context of a cupping session."
-        + " It might bear no conection to a unique identifier within the app.")    
+    @Schema(description = "Unique identifier of a Cupper within the app.")    
     private String id;
-    @Schema(description = "Optional email. If it's specified it might be used to link"
-            + "information through different cupping sessions.")
-    private String email;
-    private String name;
-    private CompanyDto company;
+    private String country;
+    @Schema(description = "Self specified role in the coffee chain.")
+    private String role;
+    @Schema(description = "Non identifying extra information.")
+    private String otherInformation;
 
     public String getId() {
         return id;
@@ -30,29 +29,30 @@ public class CupperDto {
         this.id = id;
     }
 
-    public String getEmail() {
-        return email;
+    public String getCountry() {
+        return country;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
+    public void setCountry(String country) {
+        this.country = country;
     }
 
-    public String getName() {
-        return name;
+    public String getRole() {
+        return role;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setRole(String role) {
+        this.role = role;
     }
 
-    public CompanyDto getCompany() {
-        return company;
+    public String getOtherInformation() {
+        return otherInformation;
     }
 
-    public void setCompany(CompanyDto company) {
-        this.company = company;
+    public void setOtherInformation(String otherInformation) {
+        this.otherInformation = otherInformation;
     }
+    
     
     
 }
