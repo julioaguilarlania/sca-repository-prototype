@@ -11,6 +11,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
  */
 public interface CupperDao extends JpaRepository<Cupper, UUID>{
 
-    public List<Cupper> findByEmail(String email);
+    public List<Cupper> findById(String id);
     
 }

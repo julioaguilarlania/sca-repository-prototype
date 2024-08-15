@@ -49,7 +49,7 @@ class AssignedId {
 )
 public class CuppingSessionIdsDto {
     private String uid;
-    //private List<AssignedId> cuppers;
+    private List<AssignedId> cuppers;
     private List<AssignedId> samples;
 
     public String getUid() {
@@ -60,7 +60,6 @@ public class CuppingSessionIdsDto {
         this.uid = uid;
     }
 
-    /*
     public List<AssignedId> getCuppers() {
         return cuppers;
     }
@@ -75,7 +74,6 @@ public class CuppingSessionIdsDto {
         }
         cuppers.add(new AssignedId(id, uid));
     }
-    */
 
     public List<AssignedId> getSamples() {
         return samples;

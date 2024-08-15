@@ -40,6 +40,7 @@ import coffee.sca.repository.entities.FarmingInformation;
 import coffee.sca.repository.entities.ProcessingInformation;
 import coffee.sca.repository.entities.SourceDataProvider;
 import coffee.sca.repository.entities.TradingInformation;
+import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -161,13 +162,14 @@ public class CuppingSessionService {
                 .map(cs -> {idsDto.addSample(cs.getId(), cs.getUidSample().toString()); return cs;})
                 .count();
 
-        /*
-        List<Cupper> cuppers = cuppingSession.getCuppers()
-                .stream()
-                .map(cp -> saveCupper(cp))
-                .map(scp -> {idsDto.addCupper(scp.getId(), scp.getUidCupper().toString()); return scp;})
-                .toList();
-                */
+        Collection<CupperDto> cuppersDto = cuppingSession.getCuppers();
+        if (cuppersDto != null && !cuppersDto.isEmpty()) {
+            List<Cupper> cuppers = cuppersDto
+                    .stream()
+                    .map(cp -> saveCupper(cp))
+                    .map(scp -> {idsDto.addCupper(scp.getId(), scp.getUidCupper().toString()); return scp;})
+                    .toList();
+        }
         
         for (AssessmentDto assessment : cuppingSession.getAssessments()) {
             String sampleId = assessment.getSampleId();

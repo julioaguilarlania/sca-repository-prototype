@@ -4,6 +4,7 @@
  */
 package coffee.sca.repository.entities;
 
+import jakarta.persistence.Basic;
 import java.io.Serializable;
 import java.util.Collection;
 import jakarta.persistence.CascadeType;
@@ -31,21 +32,12 @@ public class Cupper implements Serializable {
     @GeneratedValue
     @Column(name = "uid_cupper")
     private UUID uidCupper;
+    /*
     @Column(name = "email")
     private String email;
     @Column(name = "name")
     private String name;
-    @JoinColumn(name = "company_id", referencedColumnName = "company_id")
-    @ManyToOne
-    private Company companyId;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "uidCupper")
-    private Collection<AssessmentExtrinsic> assessmentExtrinsicCollection;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "uidCupper")
-    private Collection<AssessmentDescriptive> assessmentDescriptiveCollection;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "uidCupper")
-    private Collection<AssessmentAffective> assessmentAffectiveCollection;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "uidCupper")
-    private Collection<AssessmentPhysical> assessmentPhysicalCollection;
+    */
 
     public Cupper() {
     }
@@ -62,6 +54,7 @@ public class Cupper implements Serializable {
         this.uidCupper = uidCupper;
     }
 
+    /*
     public String getEmail() {
         return email;
     }
@@ -77,49 +70,21 @@ public class Cupper implements Serializable {
     public void setName(String name) {
         this.name = name;
     }
+    */
 
-    public Collection<AssessmentExtrinsic> getAssessmentExtrinsicCollection() {
-        return assessmentExtrinsicCollection;
-    }
 
-    public void setAssessmentExtrinsicCollection(Collection<AssessmentExtrinsic> assessmentExtrinsicCollection) {
-        this.assessmentExtrinsicCollection = assessmentExtrinsicCollection;
-    }
-
-    public Company getCompanyId() {
-        return companyId;
-    }
-
-    public void setCompanyId(Company companyId) {
-        this.companyId = companyId;
-    }
-
-    public Collection<AssessmentDescriptive> getAssessmentDescriptiveCollection() {
-        return assessmentDescriptiveCollection;
-    }
-
-    public void setAssessmentDescriptiveCollection(Collection<AssessmentDescriptive> assessmentDescriptiveCollection) {
-        this.assessmentDescriptiveCollection = assessmentDescriptiveCollection;
-    }
-
-    public Collection<AssessmentAffective> getAssessmentAffectiveCollection() {
-        return assessmentAffectiveCollection;
-    }
-
-    public void setAssessmentAffectiveCollection(Collection<AssessmentAffective> assessmentAffectiveCollection) {
-        this.assessmentAffectiveCollection = assessmentAffectiveCollection;
-    }
-
-    public Collection<AssessmentPhysical> getAssessmentPhysicalCollection() {
-        return assessmentPhysicalCollection;
-    }
-
-    public void setAssessmentPhysicalCollection(Collection<AssessmentPhysical> assessmentPhysicalCollection) {
-        this.assessmentPhysicalCollection = assessmentPhysicalCollection;
-    }
-    
-    @Transient
+    @Basic(optional = false)
+    @Column(name="id")
     private String id;
+    @Basic(optional = true)
+    @Column(name = "country")
+    private String country;
+    @Basic(optional = true)
+    @Column(name = "role")
+    private String role;
+    @Basic(optional = true)
+    @Column(name = "other_information")
+    private String otherInformation;
 
     public String getId() {
         return id;
@@ -128,6 +93,32 @@ public class Cupper implements Serializable {
     public void setId(String id) {
         this.id = id;
     }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public void setCountry(String country) {
+        this.country = country;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    public String getOtherInformation() {
+        return otherInformation;
+    }
+
+    public void setOtherInformation(String otherInformation) {
+        this.otherInformation = otherInformation;
+    }
+    
+    
 
     @Override
     public int hashCode() {
@@ -151,7 +142,7 @@ public class Cupper implements Serializable {
 
     @Override
     public String toString() {
-        return "coffee.sca.repository.entities.Cupper[ uidCupper=" + uidCupper + " ]";
+        return "Cupper[ uidCupper=" + uidCupper + " ]";
     }
     
 }
