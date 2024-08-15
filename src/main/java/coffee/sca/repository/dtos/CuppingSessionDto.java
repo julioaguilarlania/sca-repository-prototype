@@ -34,7 +34,7 @@ public class CuppingSessionDto {
     private Set<CoffeeSampleDto> samples;
     @Schema(description = "Assesments as per the SCA Value System. Each entry pertains a coffee sample and a cupper.")
     private Set<AssessmentDto> assessments;
-    
+    @Schema(description = "Minimal informatio about the cuppers")
     private Set<CupperDto> cuppers;
 
     public Date getDate() {

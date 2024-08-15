@@ -8,7 +8,8 @@ import io.swagger.v3.oas.annotations.media.Schema;
  */
 @Schema(
         name = "Coffee Cupper",
-        description = "Cupper that performed an assessment",
+        description = "Cupper that performed an assessment. "
+                + "This contains non-personal information but it should allow to estimate the number of cuppers using the app and the SCA Value System ",
         type = "object",
         requiredProperties = {"id"}
 )
@@ -18,7 +19,7 @@ public class CupperDto {
     private String country;
     @Schema(description = "Self specified role in the coffee chain.")
     private String role;
-    @Schema(description = "Non identifying extra information.")
+    @Schema(description = "Extra information.")
     private String otherInformation;
 
     public String getId() {
