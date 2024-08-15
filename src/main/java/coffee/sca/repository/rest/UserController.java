@@ -20,7 +20,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-import org.modelmapper.Converter;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeMap;
 import org.springframework.http.HttpStatus;
@@ -52,7 +51,7 @@ public class UserController {
         this.mapper = mapper;
     }
     
-    private Converter<UUID, String> uuidToString = u -> u.toString();
+    //private Converter<UUID, String> uuidToString = u -> u.toString();
     @PostConstruct
     private void prepareMapper() {
         TypeMap<UserAccess, UserDto> dtoMapper = this.mapper.createTypeMap(UserAccess.class, UserDto.class);

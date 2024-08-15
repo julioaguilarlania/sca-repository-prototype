@@ -2,7 +2,6 @@ package coffee.sca.repository.rest;
 
 import coffee.sca.repository.dtos.AssessmentDto;
 import coffee.sca.repository.dtos.CoffeeSampleDto;
-import coffee.sca.repository.dtos.CupperDto;
 import io.swagger.v3.oas.annotations.Operation;
 import java.util.Collections;
 import java.util.List;
@@ -29,6 +28,7 @@ public class AssessmentController {
     }
     */
     
+    @SuppressWarnings("unchecked")
     @GetMapping("/sample/assessments")
     @Operation(
             description = "Obtain all the assessments of a coffee sample"

@@ -36,7 +36,7 @@ public class JsonFormatExceptionHandler extends ResponseEntityExceptionHandler {
     
     private String extractMessage(Exception ex) {
         String message = "";
-        logger.debug(ex.getMessage());
+        LOGGER.debug(ex.getMessage());
         if (ex.getMessage().contains("JSON parse error")) {
             message = ex.getMessage();
         }

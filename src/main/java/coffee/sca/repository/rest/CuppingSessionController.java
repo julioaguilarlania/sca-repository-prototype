@@ -11,11 +11,9 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.UUID;
 import java.util.stream.Collectors;
-import org.hibernate.HibernateException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessException;
@@ -43,7 +41,7 @@ public class CuppingSessionController {
     private static Logger LOGGER = LoggerFactory.getLogger(CuppingSessionController.class);
     CuppingSessionService cuppingSessionService;
     SessionExcelGenerator sessionExcelGenerator;
-    private final static String AUTHORIZATION_HEADER = "Authorization";
+    //private final static String AUTHORIZATION_HEADER = "Authorization";
     private final static int HEADER_LIMIT = 8100;
 
     public CuppingSessionController(CuppingSessionService cuppingSessionService, 

@@ -134,7 +134,7 @@ public class CuppingSessionService {
     public OperationResult<CuppingSessionIdsDto> create(CuppingSessionDto cuppingSession) {
         LOGGER.debug("create CuppingSession");
         
-        OperationResult operResult = new OperationResult();
+        OperationResult<CuppingSessionIdsDto> operResult = new OperationResult<>();
         ApiVersion apiVersion = checkApiVersion(cuppingSession);
         CuppingSession session = mapper.map(cuppingSession, CuppingSession.class);
         SourceDataProvider provider = providerRepository.findByName(cuppingSession.getProviderId()).get(0);
@@ -499,7 +499,6 @@ public class CuppingSessionService {
         return results;
     }
 
-    private static Integer[] VALID_API_VERSIONS = {1, 2};
     private enum ApiVersion {
         INITIAL_2023(1),
         SECOND_JUNE_2024(2);
