@@ -40,6 +40,7 @@ import coffee.sca.repository.entities.FarmingInformation;
 import coffee.sca.repository.entities.ProcessingInformation;
 import coffee.sca.repository.entities.SourceDataProvider;
 import coffee.sca.repository.entities.TradingInformation;
+import java.math.BigDecimal;
 import java.util.Collection;
 import java.util.Date;
 import java.util.List;
@@ -135,6 +136,8 @@ public class CuppingSessionService {
     public OperationResult<CuppingSessionIdsDto> create(CuppingSessionDto cuppingSession) {
         LOGGER.debug("create CuppingSession");
         
+        CuppingSessionDto validSession = CuppingSessionValidator.validate(cuppingSession);
+        
         OperationResult<CuppingSessionIdsDto> operResult = new OperationResult<>();
         ApiVersion apiVersion = checkApiVersion(cuppingSession);
         CuppingSession session = mapper.map(cuppingSession, CuppingSession.class);
@@ -210,6 +213,11 @@ public class CuppingSessionService {
                 assessmentAffective.setUidCupper(anonCupper);
                 assessmentAffective.setAssessmentDate(session1.getSessionDate());
                 assessmentAffective.setAssessmentType(assessment.getAssessmentType());
+                // TODO: Calculate score if appropiate
+                if (assessmentAffective.getScore() == null) {
+                    assessmentAffective.setScore(BigDecimal.ZERO);
+                }
+                
                 final AssessmentAffective assessmentAffective1 = affectiveRepository.save(assessmentAffective);
                 if (assessment.getAffectiveSection().getValues() != null) {
                     List<AffectiveValue> affValues = assessment.getAffectiveSection().getValues()
@@ -466,6 +474,10 @@ public class CuppingSessionService {
         }
         if (!sensoryNames.contains(value.getSensoryName())) {
             operResult.addWarning(value.getSensoryName() + " is not recognized");
+            return false;
+        }
+        if (value.getImpressionOfQuality() == null || value.getImpressionOfQuality() == 0) {
+            operResult.addWarning(value.getSensoryName() + " impression of quality has to be in integer between 1 and 9. Value ignored");
             return false;
         }
         return true;

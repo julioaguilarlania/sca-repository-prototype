@@ -1,6 +1,7 @@
 package coffee.sca.repository.dtos;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import java.util.ArrayList;
 import java.util.Date;
 
 /**
@@ -115,6 +116,38 @@ public class AssessmentDto {
 
     public void setExtrinsicSection(AssessmentExtrinsicSectionDto extrinsicSection) {
         this.extrinsicSection = extrinsicSection;
+    }
+
+    //@Override
+    protected Object clone() {
+        AssessmentDto aCopy = new AssessmentDto();
+
+        if (this.physicalSection != null) {
+            aCopy.physicalSection = new AssessmentPhysicalSectionDto();
+        }
+        
+        if (this.affectiveSection != null) {
+            aCopy.affectiveSection = new AssessmentAffectiveSectionDto();
+            aCopy.affectiveSection.setHasDefectMoldy(this.affectiveSection.isHasDefectMoldy());
+            aCopy.affectiveSection.setHasDefectPhenolic(this.affectiveSection.isHasDefectPhenolic());
+            aCopy.affectiveSection.setHasDefectPotato(this.affectiveSection.isHasDefectPotato());
+            aCopy.affectiveSection.setIsScoreCalculated(this.affectiveSection.isIsScoreCalculated());
+            aCopy.affectiveSection.setScore(this.affectiveSection.getScore());
+            aCopy.affectiveSection.setValues(new ArrayList<>());
+            aCopy.affectiveSection.getValues().addAll(this.affectiveSection.getValues());
+        }
+
+        if (this.descriptiveSection != null) {
+            aCopy.descriptiveSection = new AssessmentDescriptiveSectionDto();
+            aCopy.descriptiveSection.setAdditionalInfo(this.descriptiveSection.getAdditionalInfo());
+            aCopy.descriptiveSection.setCataValues(new ArrayList<>());
+            aCopy.descriptiveSection.getCataValues().addAll(this.descriptiveSection.getCataValues());
+            aCopy.descriptiveSection.setValues(new ArrayList<>());
+            aCopy.descriptiveSection.getValues().addAll(this.descriptiveSection.getValues());
+        }
+        
+        
+        return aCopy;
     }
     
     

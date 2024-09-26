@@ -2,8 +2,12 @@ package coffee.sca.repository.dtos;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import io.swagger.v3.oas.annotations.media.Schema;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -109,6 +113,18 @@ public class CuppingSessionDto {
 
     public void setCuppers(Set<CupperDto> cuppers) {
         this.cuppers = cuppers;
+    }
+
+    @Override
+    public Object clone() throws CloneNotSupportedException {
+        CuppingSessionDto clone = new CuppingSessionDto();
+        clone.setApiVersion(this.apiVersion);
+        Set<AssessmentDto> assessmentsCopy = this.assessments
+                .stream()
+                .map(a -> (AssessmentDto) a.clone())
+                .collect(Collectors.toSet());
+        clone.setAssessments(assessmentsCopy);
+        return clone;
     }
     
     
