@@ -1,22 +1,12 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package coffee.sca.repository.entities;
 
 import jakarta.persistence.Basic;
 import java.io.Serializable;
-import java.util.Collection;
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
-import jakarta.persistence.Transient;
 import java.util.UUID;
 
 /**
@@ -74,7 +64,7 @@ public class Cupper implements Serializable {
 
 
     @Basic(optional = false)
-    @Column(name="id")
+    @Column(name="app_id")
     private String id;
     @Basic(optional = true)
     @Column(name = "country")
