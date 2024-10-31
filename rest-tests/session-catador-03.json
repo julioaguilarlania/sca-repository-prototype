@@ -1,0 +1,114 @@
+{
+    "apiVersion": 2,
+    "providerId": 353,
+    "date": "2024-10-17T12:33:32Z",
+    "number": 353,
+    "notes": "morning brew",
+    "samples": [
+        {
+            "id": 3933,
+            "date": "2024-10-17T12:33:32Z",
+            "identifier": "A"
+        }
+    ],
+    "assessments": [
+        {
+            "sampleId": 3933,
+            "descriptiveSection": {
+                "values": [
+                    {
+                        "sensoryName": "Acidity",
+                        "intensity": 7
+                    },
+                    {
+                        "sensoryName": "Fragrance",
+                        "intensity": 8
+                    },
+                    {
+                        "sensoryName": "Flavor",
+                        "intensity": 9
+                    },
+                    {
+                        "sensoryName": "Aftertaste",
+                        "intensity": 9
+                    },
+                    {
+                        "sensoryName": "Sweetness",
+                        "intensity": 12
+                    },
+                    {
+                        "sensoryName": "Mouthfeel",
+                        "intensity": 12
+                    }
+                ],
+                "cataValues": [
+                    {
+                        "section": "Fragrance\/Aroma",
+                        "values": []
+                    },
+                    {
+                        "section": "Flavor\/Aftertaste",
+                        "values": []
+                    },
+                    {
+                        "section": "Acidity",
+                        "values": []
+                    },
+                    {
+                        "section": "Mouthfeel",
+                        "values": []
+                    }
+                ]
+            },
+            "affectiveSection": {
+                "hasDefectMoldy": false,
+                "hasDefectPhenolic": false,
+                "hasDefectPotato": false,
+                "score": 80,
+                "isScoreCalculated": true,
+                "values": [
+                    {
+                        "sensoryName": "Fragrance",
+                        "impressionOfQuality": 4,
+                        "comments": "lacking intensity and complexity"
+                    },
+                    {
+                        "sensoryName": "Aroma",
+                        "impressionOfQuality": 5,
+                        "comments": ""
+                    },
+                    {
+                        "sensoryName": "Flavor",
+                        "impressionOfQuality": 6,
+                        "comments": "long and pleasant aftertaste. flavour is lacking complexity for me, but wholesale customers will like it for espresso"
+                    },
+                    {
+                        "sensoryName": "Aftertaste",
+                        "impressionOfQuality": 7,
+                        "comments": ""
+                    },
+                    {
+                        "sensoryName": "Acidity",
+                        "impressionOfQuality": 5,
+                        "comments": "very low acidity which fades as cools. acidity quality is pleasant"
+                    },
+                    {
+                        "sensoryName": "Sweetness",
+                        "impressionOfQuality": 8,
+                        "comments": "very sweet, this is the backbone of the coffee"
+                    },
+                    {
+                        "sensoryName": "Mouthfeel",
+                        "impressionOfQuality": 8,
+                        "comments": "viscous, pleasant"
+                    },
+                    {
+                        "sensoryName": "Overall",
+                        "impressionOfQuality": 1,
+                        "comments": "not my favourite profile, a little flat for me, but customers will like its richness, especially for espresso"
+                    }
+                ]
+            }
+        }
+    ]
+}

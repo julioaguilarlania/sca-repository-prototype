@@ -11,6 +11,11 @@ content-type: application/json
 }
 
 ###
+# @name change_key
+POST {{host}}/api/users/d563ba27-64ce-4314-94bd-9f8f5f7c0d80/access_key
+Authorization: Bearer {{ admintoken }}
+
+###
 # @name tastify_token_request
 POST {{host}}/api/auth/request_token
 content-type: application/json
