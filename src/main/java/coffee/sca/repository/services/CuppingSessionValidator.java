@@ -9,8 +9,13 @@ import coffee.sca.repository.dtos.CuppingSessionDto;
  */
 public class CuppingSessionValidator {
 
-    public static CuppingSessionDto validate(CuppingSessionDto session) throws CloneNotSupportedException {
-        CuppingSessionDto validData = (CuppingSessionDto) session.clone();
-        return validData;
+    public static CuppingSessionDto validate(CuppingSessionDto session) {
+        try {
+            CuppingSessionDto validData = (CuppingSessionDto) session.clone();
+            return validData;
+        }
+        catch(CloneNotSupportedException cnse) {
+            return null;
+        }
     }
 }

@@ -124,6 +124,13 @@ public class AssessmentDto {
 
         if (this.physicalSection != null) {
             aCopy.physicalSection = new AssessmentPhysicalSectionDto();
+            aCopy.physicalSection.setAppearence(this.physicalSection.getAppearence());
+            aCopy.physicalSection.setBeanSize(this.physicalSection.getBeanSize());
+            aCopy.physicalSection.setChemicalDescription(this.physicalSection.getChemicalDescription());
+            aCopy.physicalSection.setCoffeeColor(this.physicalSection.getCoffeeColor());
+            aCopy.physicalSection.setDescription(this.physicalSection.getDescription());
+            aCopy.physicalSection.setMoisturePercentage(this.physicalSection.getMoisturePercentage());
+            aCopy.physicalSection.setWaterActivity(this.physicalSection.getWaterActivity());
         }
         
         if (this.affectiveSection != null) {
@@ -146,6 +153,13 @@ public class AssessmentDto {
             aCopy.descriptiveSection.getValues().addAll(this.descriptiveSection.getValues());
         }
         
+        if (this.extrinsicSection != null) {
+            aCopy.extrinsicSection = new AssessmentExtrinsicSectionDto();
+            aCopy.extrinsicSection.setCertifications(this.extrinsicSection.getCertifications());
+            aCopy.extrinsicSection.setFarmingInfo(this.extrinsicSection.getFarmingInfo());
+            aCopy.extrinsicSection.setProcessingInfo(this.extrinsicSection.getProcessingInfo());
+            aCopy.extrinsicSection.setTradingInfo(this.extrinsicSection.getTradingInfo());
+        }
         
         return aCopy;
     }

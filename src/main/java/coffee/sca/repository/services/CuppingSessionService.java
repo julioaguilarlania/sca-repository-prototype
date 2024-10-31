@@ -151,7 +151,7 @@ public class CuppingSessionService {
                 .stream()
                 .map(cs -> mapper.map(cs, CoffeeSample.class))
                 .map(cs -> {LOGGER.trace("Sample: {},{}", cs.getId(),cs.getExtendedInformation());return cs;})
-                .map(s -> {s.setSession(session1); s.setSampleDate(new Date()); ; return s;})
+                .map(s -> {s.setSession(session1); s.setSampleDate(new Date()); return s;})
                 .toList();
         sampleRepository.saveAll(samples);
         for (CoffeeSample cs : samples) {
