@@ -14,34 +14,59 @@ import java.util.List;
         description = "Affective section of a coffee sample assessment"
 )
 public class AssessmentAffectiveSectionDto {
-    private boolean hasDefectMoldy;
-    private boolean hasDefectPhenolic;
-    private boolean hasDefectPotato;
+    private Boolean hasDefectMoldy;
+    private Boolean hasDefectPhenolic;
+    private Boolean hasDefectPotato;
     private BigDecimal score;
-    private boolean isScoreCalculated;
+    private Boolean isScoreCalculated;
     private List<AffectiveValueDto> values;
 
-    public boolean isHasDefectMoldy() {
+    public boolean hasValidData() {
+        boolean hasValues = false;
+        if (values != null) {
+            for (int ii = 0; ii < values.size(); ii++) {
+                AffectiveValueDto value = values.get(ii);
+                if (value.getImpressionOfQuality() != null) {
+                    int ioq = value.getImpressionOfQuality();
+                    if (ioq >= 1 && ioq <=15) { 
+                        hasValues = true;
+                        continue;
+                    }
+                    else {
+                        values.set(ii, null);
+                    }
+                }
+            }
+            hasValues = values.stream().anyMatch(v -> v != null);
+        }
+        return hasValues ||
+                hasDefectMoldy != null ||
+                hasDefectPhenolic != null ||
+                hasDefectPotato != null ||
+                isScoreCalculated != null;
+    }
+    
+    public Boolean isHasDefectMoldy() {
         return hasDefectMoldy;
     }
 
-    public void setHasDefectMoldy(boolean hasDefectMoldy) {
+    public void setHasDefectMoldy(Boolean hasDefectMoldy) {
         this.hasDefectMoldy = hasDefectMoldy;
     }
 
-    public boolean isHasDefectPhenolic() {
+    public Boolean isHasDefectPhenolic() {
         return hasDefectPhenolic;
     }
 
-    public void setHasDefectPhenolic(boolean hasDefectPhenolic) {
+    public void setHasDefectPhenolic(Boolean hasDefectPhenolic) {
         this.hasDefectPhenolic = hasDefectPhenolic;
     }
 
-    public boolean isHasDefectPotato() {
+    public Boolean isHasDefectPotato() {
         return hasDefectPotato;
     }
 
-    public void setHasDefectPotato(boolean hasDefectPotato) {
+    public void setHasDefectPotato(Boolean hasDefectPotato) {
         this.hasDefectPotato = hasDefectPotato;
     }
 
@@ -53,11 +78,11 @@ public class AssessmentAffectiveSectionDto {
         this.score = score;
     }
 
-    public boolean isIsScoreCalculated() {
+    public Boolean isIsScoreCalculated() {
         return isScoreCalculated;
     }
 
-    public void setIsScoreCalculated(boolean isScoreCalculated) {
+    public void setIsScoreCalculated(Boolean isScoreCalculated) {
         this.isScoreCalculated = isScoreCalculated;
     }
 
@@ -68,6 +93,8 @@ public class AssessmentAffectiveSectionDto {
     public void setValues(List<AffectiveValueDto> values) {
         this.values = values;
     }
+
+
 
     
     

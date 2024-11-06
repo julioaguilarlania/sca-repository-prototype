@@ -82,6 +82,7 @@ public class CuppingSessionService {
     FarmingInformationDao farmingInfoRepository;
     ProcessingInformationDao processingInfoRepository;
     TradingInformationDao tradingInfoRepository;
+    CuppingSessionValidator sessionValidator;
     
 
     public CuppingSessionService(ModelMapper mapper, 
@@ -103,7 +104,8 @@ public class CuppingSessionService {
             CertificationsDao certsRepository,
             FarmingInformationDao farmingInfoRepository,
             ProcessingInformationDao processingInfoRepository,
-            TradingInformationDao tradingInfoRepository) {
+            TradingInformationDao tradingInfoRepository,
+            CuppingSessionValidator sessionValidator) {
         this.mapper = mapper;
         this.cuppingSessionRepository = cuppingSessionRepository;
         this.cupperRepository = cupperRepository;
@@ -124,19 +126,18 @@ public class CuppingSessionService {
         this.farmingInfoRepository = farmingInfoRepository;
         this.processingInfoRepository = processingInfoRepository;
         this.tradingInfoRepository = tradingInfoRepository;
+        this.sessionValidator = sessionValidator;
     }
 
-
     
-
-
-
-
     @Transactional
     public OperationResult<CuppingSessionIdsDto> create(CuppingSessionDto cuppingSession) {
         LOGGER.debug("create CuppingSession");
         
-        CuppingSessionDto validSession = CuppingSessionValidator.validate(cuppingSession);
+        CuppingSessionDto validSession = sessionValidator.clean(cuppingSession);
+        if (validSession == null) {
+            throw new IllegalArgumentException("Session contains no valid data");
+        }
         
         OperationResult<CuppingSessionIdsDto> operResult = new OperationResult<>();
         ApiVersion apiVersion = checkApiVersion(cuppingSession);

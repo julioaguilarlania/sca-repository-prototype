@@ -140,8 +140,10 @@ public class AssessmentDto {
             aCopy.affectiveSection.setHasDefectPotato(this.affectiveSection.isHasDefectPotato());
             aCopy.affectiveSection.setIsScoreCalculated(this.affectiveSection.isIsScoreCalculated());
             aCopy.affectiveSection.setScore(this.affectiveSection.getScore());
-            aCopy.affectiveSection.setValues(new ArrayList<>());
-            aCopy.affectiveSection.getValues().addAll(this.affectiveSection.getValues());
+            if (this.affectiveSection.getValues() != null) {
+                aCopy.affectiveSection.setValues(new ArrayList<>());
+                aCopy.affectiveSection.getValues().addAll(this.affectiveSection.getValues());
+            }
         }
 
         if (this.descriptiveSection != null) {
@@ -149,8 +151,10 @@ public class AssessmentDto {
             aCopy.descriptiveSection.setAdditionalInfo(this.descriptiveSection.getAdditionalInfo());
             aCopy.descriptiveSection.setCataValues(new ArrayList<>());
             aCopy.descriptiveSection.getCataValues().addAll(this.descriptiveSection.getCataValues());
-            aCopy.descriptiveSection.setValues(new ArrayList<>());
-            aCopy.descriptiveSection.getValues().addAll(this.descriptiveSection.getValues());
+            if (this.descriptiveSection.getValues() != null) { 
+                aCopy.descriptiveSection.setValues(new ArrayList<>());
+                aCopy.descriptiveSection.getValues().addAll(this.descriptiveSection.getValues());
+            }
         }
         
         if (this.extrinsicSection != null) {

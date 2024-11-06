@@ -18,6 +18,51 @@ public class AssessmentDescriptiveSectionDto {
     private List<DescriptiveValueDto> values;
     private List<DescriptiveCataValueDto> cataValues;
 
+    
+    private static boolean isNotEmpty(String s) {
+        if (s == null) return false;
+        if (s.isBlank()) return false;
+        return true;
+    }
+    
+    public boolean hasValidData() {
+        boolean hasValues = false;
+        if (values != null) {
+            for (int ii = 0; ii < values.size(); ii++) {
+                DescriptiveValueDto value = values.get(ii);
+                if (value.getIntensity() != null) {
+                    int ioq = value.getIntensity();
+                    if (ioq >= 1 && ioq <=15) { 
+                        hasValues = true;
+                        continue;
+                    }
+                    else {
+                        values.set(ii, null);
+                    }
+                }
+            }
+            hasValues = hasValues || values.stream().anyMatch(v -> v != null);
+        }
+        
+        boolean hasCataValues = false;
+        if (cataValues != null) {
+            for (int ii = 0; ii < cataValues.size(); ii++) {
+                DescriptiveCataValueDto value = cataValues.get(ii);
+                if (value.getValues() != null && !value.getValues().isEmpty()) {
+                    hasCataValues = true;
+                    continue;
+                }
+                else {
+                    cataValues.set(ii, null);
+                }
+            }
+            hasCataValues = hasCataValues || cataValues.stream().anyMatch(v -> v != null);
+        }
+        
+        return hasValues ||
+                isNotEmpty(additionalInfo);
+    }
+    
     public String getAdditionalInfo() {
         return additionalInfo;
     }
@@ -41,6 +86,7 @@ public class AssessmentDescriptiveSectionDto {
     public void setCataValues(List<DescriptiveCataValueDto> cataValues) {
         this.cataValues = cataValues;
     }
-    
+
+
     
 }
