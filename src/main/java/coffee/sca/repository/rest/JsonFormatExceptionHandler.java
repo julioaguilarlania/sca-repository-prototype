@@ -31,13 +31,18 @@ public class JsonFormatExceptionHandler extends ResponseEntityExceptionHandler {
         return handleExceptionInternal(ex, 
             "{\"error\":\"" + extractMessage(ex) + "\"}",
             new HttpHeaders(), 
-            HttpStatus.CONFLICT, request);
+            HttpStatus.UNPROCESSABLE_ENTITY, request);
     }
     
     private String extractMessage(Exception ex) {
         String message = "";
         LOGGER.debug(ex.getMessage());
-        if (ex.getMessage().contains("JSON parse error")) {
+        if (ex.getMessage() == null) {
+            logger.warn("Error without a message", ex);
+            message = ex.getClass().getName();
+        }
+        else if (ex.getMessage().contains("JSON parse error")
+                || ex.getMessage().contains("body is missing")) {
             message = ex.getMessage();
         }
         else {
@@ -54,6 +59,9 @@ public class JsonFormatExceptionHandler extends ResponseEntityExceptionHandler {
                 .replace("Integer", "integer")
                 .replace("String", "string")
                 .replace("HashSet", "set");
+        if (message.contains("body is missing")) {
+            message = message.split(":")[0];
+        }
         return message;
     }
 }
