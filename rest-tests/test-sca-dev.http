@@ -1,0 +1,85 @@
+#@host = https://localhost:8443
+@host = https://sca-dev.lania.mx
+
+###
+# @name admin_token_request
+POST {{host}}/api/auth/request_token
+content-type: application/json
+
+{
+    "email":"{{$dotenv ADMIN_EMAIL}}",
+    "access_key":"{{$dotenv PROD_ADMIN_KEY}}"
+}
+
+###
+# @name tastify_token_request
+POST {{host}}/api/auth/request_token
+content-type: application/json
+
+{
+    "email":"{{$dotenv TASTIFY_EMAIL}}",
+    "access_key":"{{$dotenv TASTIFY_ACCESS_KEY}}"
+}
+###
+
+@token = {{ tastify_token_request.response.body.token }}
+POST {{host}}/api/cupping_session
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+< ./session-03-empty-physical.json
+
+
+###
+@admintoken = {{ admin_token_request.response.body.token }}
+GET {{host}}/api/users?name=LANIA
+Authorization: Bearer {{admintoken}}
+
+###
+POST {{host}}/api/users/{{$dotenv LANIA_TESTING_ID}}/access_key
+Authorization: Bearer {{ admintoken }}
+
+
+###
+# @name token_request
+POST {{host}}/api/auth/request_token
+content-type: application/json
+
+{
+    "email":"testing@lania.edu.mx",
+    "access_key":"{{$dotenv LANIA_TESTING_KEY}}"
+}
+
+###
+
+@testing_token = {{ token_request.response.body.token }}
+POST {{host}}/api/cupping_session
+Authorization: Bearer {{testing_token}}
+Content-Type: application/json
+
+< ./session-catador-03.json
+###
+# Query assessments
+#@token = {{ admin_token_request.response.body.token }}
+GET {{host}}/api/assessments?startDate=2023-01-01&endDate=2024-06-05
+Authorization: Bearer {{token}}
+Accept: application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+
+
+###
+# @name catador_token_request
+POST {{host}}/api/auth/request_token
+content-type: application/json
+
+{
+    "email":"{{$dotenv CATADOR_EMAIL}}",
+    "access_key":"{{$dotenv CATADOR_ACCESS_KEY}}"
+}
+###
+
+@catador_token = {{ catador_token_request.response.body.token }}
+POST {{host}}/api/cupping_session
+Authorization: Bearer {{catador_token}}
+Content-Type: application/json
+
+< ./session-catador-03.json

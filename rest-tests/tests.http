@@ -1,4 +1,4 @@
-@host = http://localhost:8080
+@host = http://localhost:8085
 
 ###
 # @name admin_token_request
@@ -37,7 +37,7 @@ POST {{host}}/api/cupping_session
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
-< ./session-02.json
+< ./session-03-empty-physical.json
 
 ###
 # Query assessments

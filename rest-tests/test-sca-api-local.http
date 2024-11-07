@@ -27,7 +27,7 @@ POST {{host}}/api/cupping_session
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
-< ./session-01.json
+< ./session-03-empty-physical.json
 
 
 ###
@@ -50,6 +50,13 @@ content-type: application/json
     "access_key":"{{$dotenv LANIA_TESTING_KEY}}"
 }
 
+###
+@testing_token = {{ token_request.response.body.token }}
+POST {{host}}/api/cupping_session
+Authorization: Bearer {{testing_token}}
+Content-Type: application/json
+
+< ./session-catador-03.json
 ###
 # Query assessments
 #@token = {{ admin_token_request.response.body.token }}
