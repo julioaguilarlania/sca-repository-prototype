@@ -34,19 +34,19 @@ public class AssessmentAffective implements Serializable {
     @Basic(optional = false)
     @Column(name = "uid_assessment")
     private UUID uidAssessment;
-    @Basic(optional = false)
+    @Basic(optional=false)
     @Column(name = "assessment_date")
     @Temporal(TemporalType.DATE)
     private Date assessmentDate;
-    @Basic(optional = false)
+    @Basic
     @Column(name = "assessment_type")
     private String assessmentType;
-    @Basic(optional = false)
-    @Column(name = "is_blind")
+    @Basic
+    @Column
     private boolean isBlind;
     @Column(name = "purpose")
     private String purpose;
-    @Basic(optional = false)
+    @Basic
     @Column(name = "has_defect_moldy")
     private boolean hasDefectMoldy;
     @Basic(optional = false)
