@@ -139,9 +139,12 @@ public class CuppingSessionService {
             throw new IllegalArgumentException("Session contains no valid data");
         }
         
+        if (cuppingSession.getDate() == null) {
+            throw new IllegalArgumentException("The session date is required");
+        }
         OperationResult<CuppingSessionIdsDto> operResult = new OperationResult<>();
         ApiVersion apiVersion = checkApiVersion(cuppingSession);
-        CuppingSession session = mapper.map(cuppingSession, CuppingSession.class);
+        CuppingSession session = mapper.map(validSession, CuppingSession.class);
         SourceDataProvider provider = providerRepository.findByName(cuppingSession.getProviderId()).get(0);
         session.setDataprovider(provider);
         final CuppingSession session1 = this.cuppingSessionRepository.save(session);
@@ -175,7 +178,7 @@ public class CuppingSessionService {
                     .toList();
         }
         
-        for (AssessmentDto assessment : cuppingSession.getAssessments()) {
+        for (AssessmentDto assessment : validSession.getAssessments()) {
             String sampleId = assessment.getSampleId();
             Optional<CoffeeSample> savedSample = samples
                     .stream()
@@ -538,7 +541,7 @@ public class CuppingSessionService {
         ApiVersion version = ApiVersion.valueOf(cuppingSession.getApiVersion());
         
         switch(version) {
-            case INITIAL_2023:
+            case INITIAL_2023 -> {
                 for (AssessmentDto assessment : cuppingSession.getAssessments()) {
                     if (assessment.getExtrinsicSection() != null) {
                         assessment.getExtrinsicSection().setCertifications(null);
@@ -547,8 +550,8 @@ public class CuppingSessionService {
                         assessment.getExtrinsicSection().setTradingInfo(null);
                     }
                 }
-                break;
-            case SECOND_JUNE_2024:
+            }
+            case SECOND_JUNE_2024 -> {
                 for (AssessmentDto assessment : cuppingSession.getAssessments()) {
                     if (assessment.getExtrinsicSection() != null) {
                         assessment.getExtrinsicSection().setCoffeeLot(null);
@@ -556,7 +559,8 @@ public class CuppingSessionService {
                         assessment.getExtrinsicSection().setOrigin(null);
                     }
                 }
-                break;
+            }
+            default -> throw new IllegalArgumentException(version + " is not a valid version");
         }
         return version;
     }

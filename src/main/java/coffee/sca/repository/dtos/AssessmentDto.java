@@ -121,6 +121,13 @@ public class AssessmentDto {
     //@Override
     protected Object clone() {
         AssessmentDto aCopy = new AssessmentDto();
+        
+        aCopy.cupperId = this.cupperId;
+        aCopy.assessmentType = this.assessmentType;
+        aCopy.date = this.date;
+        aCopy.isBlind = this.isBlind;
+        aCopy.purpose = this.purpose;
+        aCopy.sampleId = this.sampleId;
 
         if (this.physicalSection != null) {
             aCopy.physicalSection = new AssessmentPhysicalSectionDto();

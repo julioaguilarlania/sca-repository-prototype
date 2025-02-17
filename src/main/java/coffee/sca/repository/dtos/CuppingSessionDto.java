@@ -2,10 +2,7 @@ package coffee.sca.repository.dtos;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import io.swagger.v3.oas.annotations.media.Schema;
-import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -17,7 +14,7 @@ import java.util.stream.Collectors;
         name = "Cupping Session",
         type = "object",
         description = "Container for a cupping session elements.",
-        requiredProperties = {"samples","cuppers","assessments"}
+        requiredProperties = {"samples","cuppers","assessments","date"}
 )
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class CuppingSessionDto {
@@ -118,7 +115,16 @@ public class CuppingSessionDto {
     @Override
     public Object clone() throws CloneNotSupportedException {
         CuppingSessionDto clone = new CuppingSessionDto();
+        
         clone.setApiVersion(this.apiVersion);
+        clone.setCupDescription(this.cupDescription);
+        clone.setDate(this.date);
+        clone.setNotes(this.notes);
+        clone.setNumber(this.getNumber());
+        clone.setProviderId(this.providerId);
+        
+        clone.setSamples(this.samples);
+        
         Set<AssessmentDto> assessmentsCopy = this.assessments
                 .stream()
                 .map(a -> (AssessmentDto) a.clone())
