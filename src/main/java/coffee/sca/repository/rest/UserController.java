@@ -192,8 +192,9 @@ public class UserController {
                 headers = {@Header(name = "Error", description = "Details of the wrong information")})
     })
     @SecurityRequirements()
-    public ResponseEntity<AccessToken> requestAccessToken(@RequestBody AuthRequestDto request) {
+    public ResponseEntity<AccessToken> requestAccessToken(@RequestBody AuthRequestDto request, HttpServletRequest httpRequest) {
         try {
+            httpRequest.setAttribute("EMAIL", request.getEmail());
             return ResponseEntity.ok(userService.createAccessToken(request));
         }
         catch (Exception ex) {

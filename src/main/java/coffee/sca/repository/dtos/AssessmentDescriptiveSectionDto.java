@@ -68,7 +68,8 @@ public class AssessmentDescriptiveSectionDto {
                     cataValues.set(ii, null);
                 }
             }
-            hasCataValues = hasCataValues || cataValues.stream().anyMatch(v -> v != null);
+            cataValues = cataValues.stream().filter(v -> v != null).toList();
+            hasCataValues = hasCataValues || cataValues.size() > 0;
             LOGGER.trace("has cata values: {}", hasCataValues);
         }
         
