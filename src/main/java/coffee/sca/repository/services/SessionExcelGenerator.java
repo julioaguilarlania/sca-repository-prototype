@@ -68,10 +68,10 @@ public class SessionExcelGenerator {
         try {
             response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
             response.setHeader("Content-Disposition","attachment; filename=\"SCA-Repository.xlsx\"");
-            ServletOutputStream outputStream = response.getOutputStream();
-            workbook.write(outputStream);
-            workbook.close();
-            outputStream.close();
+            try (ServletOutputStream outputStream = response.getOutputStream()) {
+                workbook.write(outputStream);
+                workbook.close();
+            }
         } catch (Exception ex) {
             LOGGER.warn("ERROR generating Excel", ex);
             throw new RuntimeException("Error generating Excel: " + ex.getMessage());
@@ -110,7 +110,7 @@ public class SessionExcelGenerator {
         headerCell = headersRow.createCell(1);
         headerCell.setCellValue("# Sessions");
 
-        Integer currentRow = headersRow.getRowNum();
+        int currentRow = headersRow.getRowNum();
         List<VSessionsCount> sessionCounts = sessionCountRep.getCountsByProvider(begin, end);
 
         CellStyle providerStyle = workbook.createCellStyle();
@@ -225,7 +225,7 @@ public class SessionExcelGenerator {
                     }
                 } else {//if (!SKIP_COLS.contains(originalColIndex)) {
                     Object obj = objs[originalColIndex];
-                    LOGGER.trace("col {} should be {} is {}", originalColIndex, ASSESSMENTS_COLS_TYPES[originalColIndex],
+                    LOGGER.trace("Assessments - col {} should be {} is {}", originalColIndex, ASSESSMENTS_COLS_TYPES[originalColIndex],
                             obj != null ? obj.getClass().getName() : "NULL");
                     Cell cell = row.createCell(colIndex);
                     if (obj != null) {
@@ -288,7 +288,7 @@ public class SessionExcelGenerator {
             Row row = sheet.createRow(rowIndex++);
             for (colIndex = 0; colIndex < SAMPLES_HEADERS_LABELS.length; colIndex++) {
                 Object obj = objs[colIndex];
-                LOGGER.trace("col {} should be {} is {}", colIndex, SAMPLES_COL_TYPES[colIndex],
+                LOGGER.trace("Samples - col {} should be {} is {}", colIndex, SAMPLES_COL_TYPES[colIndex],
                         obj != null ? obj.getClass().getName() : "NULL");
                 Cell cell = row.createCell(colIndex);
                 if (obj != null) {

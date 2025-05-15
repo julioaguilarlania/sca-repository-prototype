@@ -22,7 +22,7 @@ public class CuppingSessionValidator {
     public CuppingSessionDto clean(CuppingSessionDto session) {
         try {
             CuppingSessionDto validData = (CuppingSessionDto) session.clone();
-            validData.getAssessments().stream().forEach(a -> CuppingSessionValidator.this.clean(a));
+            validData.getAssessments().stream().forEach(CuppingSessionValidator.this::clean);
             return validData;
         }
         catch(CloneNotSupportedException cnse) {

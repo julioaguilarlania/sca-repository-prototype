@@ -173,7 +173,7 @@ public class CuppingSessionService {
         if (cuppersDto != null && !cuppersDto.isEmpty()) {
             List<Cupper> cuppers = cuppersDto
                     .stream()
-                    .map(cp -> saveCupper(cp))
+                    .map(this::saveCupper)
                     .map(scp -> {idsDto.addCupper(scp.getId(), scp.getUidCupper().toString()); return scp;})
                     .toList();
         }
@@ -462,7 +462,7 @@ public class CuppingSessionService {
     }
     
     private Cupper saveCupper(CupperDto cdto) {
-        LOGGER.trace("saveCupper: {}");
+        LOGGER.trace("saveCupper: {}", cdto.getId());
         Cupper cupper = mapper.map(cdto, Cupper.class);
         String id = cupper.getId();
         // TODO: Implement unique ID verification
