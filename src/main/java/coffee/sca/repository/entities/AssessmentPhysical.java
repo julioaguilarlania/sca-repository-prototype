@@ -210,14 +210,10 @@ public class AssessmentPhysical implements Serializable {
     @Override
     public boolean equals(Object object) {
         // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof AssessmentPhysical)) {
+        if (!(object instanceof AssessmentPhysical other)) {
             return false;
         }
-        AssessmentPhysical other = (AssessmentPhysical) object;
-        if ((this.uidAssessment == null && other.uidAssessment != null) || (this.uidAssessment != null && !this.uidAssessment.equals(other.uidAssessment))) {
-            return false;
-        }
-        return true;
+        return (this.uidAssessment != null || other.uidAssessment == null) && (this.uidAssessment == null || this.uidAssessment.equals(other.uidAssessment));
     }
 
     @Override

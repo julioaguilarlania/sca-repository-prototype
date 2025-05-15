@@ -132,14 +132,10 @@ public class UserAccess implements Serializable {
     @Override
     public boolean equals(Object object) {
         // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof UserAccess)) {
+        if (!(object instanceof UserAccess other)) {
             return false;
         }
-        UserAccess other = (UserAccess) object;
-        if ((this.uidUser == null && other.uidUser != null) || (this.uidUser != null && !this.uidUser.equals(other.uidUser))) {
-            return false;
-        }
-        return true;
+        return (this.uidUser != null || other.uidUser == null) && (this.uidUser == null || this.uidUser.equals(other.uidUser));
     }
 
     @Override

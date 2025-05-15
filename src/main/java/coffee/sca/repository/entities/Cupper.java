@@ -66,13 +66,13 @@ public class Cupper implements Serializable {
     @Basic(optional = false)
     @Column(name="app_id")
     private String id;
-    @Basic(optional = true)
+    @Basic
     @Column(name = "country")
     private String country;
-    @Basic(optional = true)
+    @Basic
     @Column(name = "role")
     private String role;
-    @Basic(optional = true)
+    @Basic
     @Column(name = "other_information")
     private String otherInformation;
 

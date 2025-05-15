@@ -146,10 +146,9 @@ public class AssessmentDescriptive implements Serializable {
     @Override
     public boolean equals(Object object) {
         // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof AssessmentDescriptive)) {
+        if (!(object instanceof AssessmentDescriptive other)) {
             return false;
         }
-        AssessmentDescriptive other = (AssessmentDescriptive) object;
         if ((this.uidAssessment == null && other.uidAssessment != null) || (this.uidAssessment != null && !this.uidAssessment.equals(other.uidAssessment))) {
             return false;
         }

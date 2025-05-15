@@ -69,14 +69,10 @@ public class AffectiveDescription implements Serializable {
     @Override
     public boolean equals(Object object) {
         // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof AffectiveDescription)) {
+        if (!(object instanceof AffectiveDescription other)) {
             return false;
         }
-        AffectiveDescription other = (AffectiveDescription) object;
-        if ((this.descriptionId == null && other.descriptionId != null) || (this.descriptionId != null && !this.descriptionId.equals(other.descriptionId))) {
-            return false;
-        }
-        return true;
+        return (this.descriptionId != null || other.descriptionId == null) && (this.descriptionId == null || this.descriptionId.equals(other.descriptionId));
     }
 
     @Override
