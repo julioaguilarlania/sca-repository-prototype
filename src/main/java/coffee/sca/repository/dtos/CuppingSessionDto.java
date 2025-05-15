@@ -114,6 +114,7 @@ public class CuppingSessionDto {
 
     @Override
     public Object clone() throws CloneNotSupportedException {
+        super.clone();
         CuppingSessionDto clone = new CuppingSessionDto();
         
         clone.setApiVersion(this.apiVersion);
@@ -127,7 +128,10 @@ public class CuppingSessionDto {
         
         Set<AssessmentDto> assessmentsCopy = this.assessments
                 .stream()
-                .map(a -> (AssessmentDto) a.clone())
+                .map(a -> {
+                    try { return (AssessmentDto) a.clone();}
+                    catch (CloneNotSupportedException e) { throw new RuntimeException(e); }
+                })
                 .collect(Collectors.toSet());
         clone.setAssessments(assessmentsCopy);
         return clone;

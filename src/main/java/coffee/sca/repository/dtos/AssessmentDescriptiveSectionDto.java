@@ -2,6 +2,8 @@ package coffee.sca.repository.dtos;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.List;
+import java.util.Objects;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -24,9 +26,7 @@ public class AssessmentDescriptiveSectionDto {
 
     
     private static boolean isNotEmpty(String s) {
-        if (s == null) return false;
-        if (s.isBlank()) return false;
-        return true;
+        return !(s == null || s.isBlank());
     }
     
     public boolean hasValidData() {
@@ -39,7 +39,6 @@ public class AssessmentDescriptiveSectionDto {
                     LOGGER.trace("{} -> {}", value.getSensoryName(), value.getIntensity());
                     if (ioq >= 1 && ioq <=15) { 
                         hasValues = true;
-                        continue;
                     }
                     else {
                         values.set(ii, null);
@@ -50,8 +49,8 @@ public class AssessmentDescriptiveSectionDto {
                     values.set(ii, null);
                 }
             }
-            values = values.stream().filter(v -> v != null).toList();
-            hasValues = hasValues || values.size() > 0;
+            values = values.stream().filter(Objects::nonNull).toList();
+            hasValues = hasValues || !values.isEmpty();
             LOGGER.trace("has values: {}", hasValues);
             
         }
@@ -62,14 +61,13 @@ public class AssessmentDescriptiveSectionDto {
                 DescriptiveCataValueDto value = cataValues.get(ii);
                 if (value.getValues() != null && !value.getValues().isEmpty()) {
                     hasCataValues = true;
-                    continue;
                 }
                 else {
                     cataValues.set(ii, null);
                 }
             }
-            cataValues = cataValues.stream().filter(v -> v != null).toList();
-            hasCataValues = hasCataValues || cataValues.size() > 0;
+            cataValues = cataValues.stream().filter(Objects::nonNull).toList();
+            hasCataValues = hasCataValues || !cataValues.isEmpty();
             LOGGER.trace("has cata values: {}", hasCataValues);
         }
         

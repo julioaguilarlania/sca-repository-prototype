@@ -118,8 +118,9 @@ public class AssessmentDto {
         this.extrinsicSection = extrinsicSection;
     }
 
-    //@Override
-    protected Object clone() {
+    @Override
+    protected Object clone() throws CloneNotSupportedException {
+        super.clone();
         AssessmentDto aCopy = new AssessmentDto();
         
         aCopy.cupperId = this.cupperId;
