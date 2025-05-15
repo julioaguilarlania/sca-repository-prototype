@@ -7,13 +7,11 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.util.Date;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import org.springframework.web.servlet.HandlerInterceptor;
-import org.springframework.web.util.ContentCachingRequestWrapper;
 
 /**
  *
@@ -45,15 +43,6 @@ public class LogInterceptor implements HandlerInterceptor {
             log = logRepository.save(log);
             request.setAttribute("LOG_ID", log.getOperationId());
         }
-        /*
-        else if (log.getOperation().endsWith("request_token")) {
-            HttpServletRequest requestCache = new ContentCachingRequestWrapper(request);
-            String body = requestCache.getReader()
-                    .lines()
-                    .collect(Collectors.joining());
-            LOGGER.trace(body);
-        }
-         */
         return true;
     }
 

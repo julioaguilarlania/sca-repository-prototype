@@ -225,12 +225,7 @@ public class UserController {
         
     private boolean checkRole(HttpServletRequest request, String role) {
         String foundRole = (String) request.getAttribute("ROLE");
-        if (StringUtils.hasText(role) && role.equals(foundRole)) {
-            return true;
-        }
-        else {
-            return false;
-        }
+        return StringUtils.hasText(role) && role.equals(foundRole);
     }
     
     
