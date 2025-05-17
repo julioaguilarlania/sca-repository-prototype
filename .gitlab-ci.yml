@@ -12,3 +12,7 @@ maven-build:
   artifacts:
     paths:
       - target/*.jar
+
+cache:
+  paths:
+    - .m2/repository
