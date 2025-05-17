@@ -1,0 +1,14 @@
+image: maven:3.9-eclipse-temurin-21
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+
+stages:
+  - build
+
+maven-build:
+  stage: build
+  script: "mvn -B package"
+  artifacts:
+    paths:
+      - target/*.jar
