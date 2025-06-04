@@ -16,7 +16,7 @@ import java.util.Set;
         requiredProperties = {"samples","cuppers","assessments"}
 )
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class CuppingSessionDto {
+public class CuppingSessionDto implements Cloneable {
     @Schema(description = "Date of the session")
     private Date date;
     @Schema(description = "Id provided by the App")
@@ -90,5 +90,39 @@ public class CuppingSessionDto {
     public void setAssessments(Set<AssessmentDto> assessments) {
         this.assessments = assessments;
     }
+
+    public Set<CupperDto> getCuppers() {
+        return cuppers;
+    }
+
+    public void setCuppers(Set<CupperDto> cuppers) {
+        this.cuppers = cuppers;
+    }
+
+    @Override
+    public Object clone() throws CloneNotSupportedException {
+        CuppingSessionDto clone = (CuppingSessionDto) super.clone();
+        
+        clone.setApiVersion(this.apiVersion);
+        clone.setCupDescription(this.cupDescription);
+        clone.setDate(this.date);
+        clone.setNotes(this.notes);
+        clone.setNumber(this.getNumber());
+        clone.setProviderId(this.providerId);
+        
+        clone.setSamples(this.samples);
+        
+        Set<AssessmentDto> assessmentsCopy = this.assessments
+                .stream()
+                .map(a -> {
+                    try { return (AssessmentDto) a.clone();}
+                    catch (CloneNotSupportedException e) { throw new RuntimeException(e); }
+                })
+                .collect(Collectors.toSet());
+        clone.setAssessments(assessmentsCopy);
+        return clone;
+    }
+    
+    
 
 }

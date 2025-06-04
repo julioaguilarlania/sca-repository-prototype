@@ -14,7 +14,7 @@ import java.util.Date;
         type = "object",
         requiredProperties = {"cupperId","sampleId"}
 )
-public class AssessmentDto {
+public class AssessmentDto implements Cloneable {
     
     @Schema(description = "Unique identifier of a sample within the context of the cupping session."
             + " It might bear no conection to a unique identifier within the app.")
@@ -103,6 +103,63 @@ public class AssessmentDto {
     public void setExtrinsicSection(AssessmentExtrinsicSectionDto extrinsicSection) {
         this.extrinsicSection = extrinsicSection;
     }
-    
+
+    @Override
+    protected Object clone() throws CloneNotSupportedException {
+        //super.clone();
+        AssessmentDto aCopy = (AssessmentDto) super.clone();
+        
+        //aCopy.cupperId = this.cupperId;
+        aCopy.assessmentType = this.assessmentType;
+        aCopy.date = this.date;
+        aCopy.isBlind = this.isBlind;
+        aCopy.purpose = this.purpose;
+        aCopy.sampleId = this.sampleId;
+
+        if (this.physicalSection != null) {
+            aCopy.physicalSection = new AssessmentPhysicalSectionDto();
+            aCopy.physicalSection.setAppearence(this.physicalSection.getAppearence());
+            aCopy.physicalSection.setBeanSize(this.physicalSection.getBeanSize());
+            aCopy.physicalSection.setChemicalDescription(this.physicalSection.getChemicalDescription());
+            aCopy.physicalSection.setCoffeeColor(this.physicalSection.getCoffeeColor());
+            aCopy.physicalSection.setDescription(this.physicalSection.getDescription());
+            aCopy.physicalSection.setMoisturePercentage(this.physicalSection.getMoisturePercentage());
+            aCopy.physicalSection.setWaterActivity(this.physicalSection.getWaterActivity());
+        }
+        
+        if (this.affectiveSection != null) {
+            aCopy.affectiveSection = new AssessmentAffectiveSectionDto();
+            aCopy.affectiveSection.setHasDefectMoldy(this.affectiveSection.isHasDefectMoldy());
+            aCopy.affectiveSection.setHasDefectPhenolic(this.affectiveSection.isHasDefectPhenolic());
+            aCopy.affectiveSection.setHasDefectPotato(this.affectiveSection.isHasDefectPotato());
+            aCopy.affectiveSection.setIsScoreCalculated(this.affectiveSection.isIsScoreCalculated());
+            aCopy.affectiveSection.setScore(this.affectiveSection.getScore());
+            if (this.affectiveSection.getValues() != null) {
+                aCopy.affectiveSection.setValues(new ArrayList<>());
+                aCopy.affectiveSection.getValues().addAll(this.affectiveSection.getValues());
+            }
+        }
+
+        if (this.descriptiveSection != null) {
+            aCopy.descriptiveSection = new AssessmentDescriptiveSectionDto();
+            aCopy.descriptiveSection.setAdditionalInfo(this.descriptiveSection.getAdditionalInfo());
+            aCopy.descriptiveSection.setCataValues(new ArrayList<>());
+            aCopy.descriptiveSection.getCataValues().addAll(this.descriptiveSection.getCataValues());
+            if (this.descriptiveSection.getValues() != null) { 
+                aCopy.descriptiveSection.setValues(new ArrayList<>());
+                aCopy.descriptiveSection.getValues().addAll(this.descriptiveSection.getValues());
+            }
+        }
+        
+        if (this.extrinsicSection != null) {
+            aCopy.extrinsicSection = new AssessmentExtrinsicSectionDto();
+            aCopy.extrinsicSection.setCertifications(this.extrinsicSection.getCertifications());
+            aCopy.extrinsicSection.setFarmingInfo(this.extrinsicSection.getFarmingInfo());
+            aCopy.extrinsicSection.setProcessingInfo(this.extrinsicSection.getProcessingInfo());
+            aCopy.extrinsicSection.setTradingInfo(this.extrinsicSection.getTradingInfo());
+        }
+        
+        return aCopy;
+    }
     
 }

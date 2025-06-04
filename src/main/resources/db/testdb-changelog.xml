@@ -15,5 +15,7 @@
     <include file="01-structure.sql" labels="structure" relativeToChangelogFile="true"/>
     <include file="02-views.sql" labels="structure" relativeToChangelogFile="true"/>
     <include file="03-users.sql" labels="basic-data" relativeToChangelogFile="true"/>
+    <include file="04-attributes.sql" labels="basic-data" relativeToChangelogFile="true"/>
+    <!--include file="05-test-users.sql" labels="test-data" relativeToChangelogFile="true"/-->
 </databaseChangeLog>
 

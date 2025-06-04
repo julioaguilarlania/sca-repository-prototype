@@ -37,7 +37,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class CuppingSessionController {
 
     
-    private static Logger LOGGER = LoggerFactory.getLogger(CuppingSessionController.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(CuppingSessionController.class);
     CuppingSessionService cuppingSessionService;
     SessionExcelGenerator sessionExcelGenerator;
     private final static String AUTHORIZATION_HEADER = "Authorization";
@@ -72,7 +72,7 @@ public class CuppingSessionController {
             String userUid = ((UUID) request.getAttribute(AuthenticationInterceptor.UID_ATTRIBUTE)).toString();
             String appName = (String) request.getAttribute(AuthenticationInterceptor.APP_ATTRIBUTE);
             if (!StringUtils.hasText(appName)) {
-                LOGGER.warn("Session submitted by non App user. UID: {}", userUid.toString());
+                LOGGER.warn("Session submitted by non App user. UID: {}", userUid);
                 throw new IllegalAccessException("Session submitted by non App user.");
             }
             LOGGER.debug("App: {}", appName);
@@ -92,7 +92,19 @@ public class CuppingSessionController {
         }
         catch(Exception ex) {
             LOGGER.error("ERROR POSTing cupping session", ex);
-            String errorMessage = ex.getMessage().replaceAll("[\\r\\n]+", "");
+            if (ex instanceof DataAccessException) {
+                String errorMessage = "Internal error. Cause has been registered for analysis and correction.";
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                        .header("ERROR", errorMessage)
+                        .build();
+            }
+            String errorMessage = ex.getMessage();
+            if (errorMessage == null) {
+                LOGGER.error("Exception with no message: {}", ex.getClass().getCanonicalName());
+            }
+            else {
+                errorMessage = errorMessage.replaceAll("[\\r\\n]+", "");
+            }
             return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY)
                     .header("ERROR", errorMessage)
                     .build();
