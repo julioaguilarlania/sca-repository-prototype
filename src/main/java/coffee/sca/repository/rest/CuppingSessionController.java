@@ -106,13 +106,6 @@ public class CuppingSessionController {
             else {
                 errorMessage = errorMessage.replaceAll("[\\r\\n]+", "");
             }
-            if (ex instanceof DataAccessException) {
-                String errorMessage = "Internal error. Cause has been registered for analysis and correction.";
-                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                        .header("ERROR", errorMessage)
-                        .build();
-            }
-            String errorMessage = ex.getMessage().replaceAll("[\\r\\n]+", "");
             return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY)
                     .header("ERROR", errorMessage)
                     .build();
