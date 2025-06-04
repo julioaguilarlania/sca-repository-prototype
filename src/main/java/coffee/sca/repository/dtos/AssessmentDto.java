@@ -1,6 +1,7 @@
 package coffee.sca.repository.dtos;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import java.util.ArrayList;
 import java.util.Date;
 
 /**
@@ -9,16 +10,19 @@ import java.util.Date;
  */
 @Schema(
         name = "Coffee Assessment",
-        description = "Coffee assessment according the the 2023 SCA Value System. "
+        description = "Coffee assessment according the the 2024 revision of the SCA Value Assessment System."
                 + "No specific section is required but at least one section should be uploaded.",
         type = "object",
         requiredProperties = {"cupperId","sampleId"}
 )
 public class AssessmentDto implements Cloneable {
     
-    @Schema(description = "Unique identifier of a sample within the context of the cupping session."
+    @Schema(description = "Unique identifier of a cofee sample as specified in the `samples` section."
             + " It might bear no conection to a unique identifier within the app.")
     private String sampleId;
+    @Schema(description = "Unique identifier of the cupper who made the assessment,"
+            + " as specified in the `cuppers` section.")
+    private String cupperId;
     @Schema(description = "Assessment type such as: simple, example, combined.")
     private String assessmentType;
     private boolean isBlind;
@@ -37,6 +41,16 @@ public class AssessmentDto implements Cloneable {
     public void setSampleId(String sampleId) {
         this.sampleId = sampleId;
     }
+
+    public String getCupperId() {
+        return cupperId;
+    }
+
+    public void setCupperId(String cupperId) {
+        this.cupperId = cupperId;
+    }
+    
+    
     
      public String getAssessmentType() {
         return assessmentType;
@@ -106,10 +120,10 @@ public class AssessmentDto implements Cloneable {
 
     @Override
     protected Object clone() throws CloneNotSupportedException {
-        //super.clone();
-        AssessmentDto aCopy = (AssessmentDto) super.clone();
+        super.clone();
+        AssessmentDto aCopy = new AssessmentDto();
         
-        //aCopy.cupperId = this.cupperId;
+        aCopy.cupperId = this.cupperId;
         aCopy.assessmentType = this.assessmentType;
         aCopy.date = this.date;
         aCopy.isBlind = this.isBlind;
@@ -161,5 +175,6 @@ public class AssessmentDto implements Cloneable {
         
         return aCopy;
     }
+    
     
 }

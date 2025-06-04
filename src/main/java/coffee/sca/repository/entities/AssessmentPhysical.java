@@ -12,8 +12,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.NamedQueries;
-import jakarta.persistence.NamedQuery;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
@@ -212,14 +210,10 @@ public class AssessmentPhysical implements Serializable {
     @Override
     public boolean equals(Object object) {
         // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof AssessmentPhysical)) {
+        if (!(object instanceof AssessmentPhysical other)) {
             return false;
         }
-        AssessmentPhysical other = (AssessmentPhysical) object;
-        if ((this.uidAssessment == null && other.uidAssessment != null) || (this.uidAssessment != null && !this.uidAssessment.equals(other.uidAssessment))) {
-            return false;
-        }
-        return true;
+        return (this.uidAssessment != null || other.uidAssessment == null) && (this.uidAssessment == null || this.uidAssessment.equals(other.uidAssessment));
     }
 
     @Override

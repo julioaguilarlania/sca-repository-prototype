@@ -2,6 +2,7 @@ package coffee.sca.repository.dtos;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import io.swagger.v3.oas.annotations.media.Schema;
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -27,9 +28,10 @@ public class CoffeeSampleDto {
     private String description;
     private String producerName;
     private String producerInfo;
+    @Schema(description="Measured as a number from 1 to 15 with one decimal figure.")
+    private BigDecimal roastLevel;
     @Schema(description = "Any extra information that might be submitted. Any JSON structure can be submitted.")
     private JsonNode extendedInformation;
-    private FarmDto farm;
     private String origin;
     private CoffeeLotDto lot;
     
@@ -101,20 +103,21 @@ public class CoffeeSampleDto {
         this.producerInfo = producerInfo;
     }
 
+    public BigDecimal getRoastLevel() {
+        return roastLevel;
+    }
+
+    @Schema(description="Number between 1 and 15 with an optional digit after the decimal point.")
+    public void setRoastLevel(BigDecimal roastLevel) {
+        this.roastLevel = roastLevel;
+    }
+    
     public JsonNode getExtendedInformation() {
         return extendedInformation;
     }
 
     public void setExtendedInformation(JsonNode extendedInformation) {
         this.extendedInformation = extendedInformation;
-    }
-
-    public FarmDto getFarm() {
-        return farm;
-    }
-
-    public void setFarm(FarmDto farm) {
-        this.farm = farm;
     }
 
     public String getOrigin() {

@@ -12,10 +12,16 @@ import io.swagger.v3.oas.annotations.media.Schema;
         type = "object",
         requiredProperties = {}
 )
-class AssessmentExtrinsicSectionDto {
+public class AssessmentExtrinsicSectionDto {
+    
     private FarmDto farm;
     private CoffeeLotDto coffeeLot;
     private OriginDto origin;
+
+    private FarmingInformationDto farmingInfo;
+    private ProcessingInformationDto processingInfo;
+    private TradingInformationDto tradingInfo;
+    private CertificationsDto certifications;
 
     public FarmDto getFarm() {
         return farm;
@@ -39,6 +45,40 @@ class AssessmentExtrinsicSectionDto {
 
     public void setOrigin(OriginDto origin) {
         this.origin = origin;
+    }
+
+    
+    
+    public FarmingInformationDto getFarmingInfo() {
+        return farmingInfo;
+    }
+
+    public void setFarmingInfo(FarmingInformationDto farmingInfo) {
+        this.farmingInfo = farmingInfo;
+    }
+
+    public ProcessingInformationDto getProcessingInfo() {
+        return processingInfo;
+    }
+
+    public void setProcessingInfo(ProcessingInformationDto preocessingInfo) {
+        this.processingInfo = preocessingInfo;
+    }
+
+    public TradingInformationDto getTradingInfo() {
+        return tradingInfo;
+    }
+
+    public void setTradingInfo(TradingInformationDto tradingInfo) {
+        this.tradingInfo = tradingInfo;
+    }
+
+    public CertificationsDto getCertifications() {
+        return certifications;
+    }
+
+    public void setCertifications(CertificationsDto certifications) {
+        this.certifications = certifications;
     }
     
     

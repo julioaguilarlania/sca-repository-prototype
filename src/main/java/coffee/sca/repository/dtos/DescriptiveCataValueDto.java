@@ -20,15 +20,12 @@ public class DescriptiveCataValueDto {
     private String section;
     @Schema(description = "Selected values of a section."
             + " In each section, only some of the values are considered, as per the SCA form."
-            + " Any value that doesn't match the section will be ignored."
-            + " Also, SCA specifies a maximum number of values per section. "
-            + "If there are more values than the maximum, those will be ignored",
-            allowableValues = {"Floral","Fruity","Berry","Dried Fruit","Citrus Fruit",
-                "Sour/Fermented","Sour","Fermented","Green/Vegetative","Other","Chemical",
-                "Musty/Earthy","Papery","Roasted","Nutty/Cocoa","Nutty","Cocoa","Spicy",
-                "Sweet","Vanilla/Vanillin","Brown Sugar","Salty","Bitter","Umami",
-                "Dry Acidity","Sweet Acidity","Rough","Oily","Smooth","Mouth-drying",
-                "Metallic"
+            + " Any value that doesn't match the section will be ignored.",
+            allowableValues = {"Berry", "Bitter", "Brown Sugar", "Burnt", "Ceral",
+                "Chemical", "Citrus Fruit", "Cocoa", "Dried Fruit", "Fermented", 
+                "Floral", "Green/Vegetative", "Metallic", "Mouth-drying", "Musty/Earthy", 
+                "Nutty", "Oily", "Roasted", "Rough", "Salty", "Smooth", "Sour", "Spice", 
+                "Sweet", "Tobacco/Pipe Tobacco", "Umami", "Vanilla/Vanillin", "Woody"
             })
     private List<String> values;
 

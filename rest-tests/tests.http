@@ -1,4 +1,4 @@
-@host = http://localhost:8080
+@host = http://localhost:8085
 
 ###
 # @name admin_token_request
@@ -37,10 +37,10 @@ POST {{host}}/api/cupping_session
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
-< ./session-01.json
+< ./session-03-empty-physical.json
 
 ###
 # Query assessments
-GET {{host}}/api/assessments?startDate=2023-01-01&endDate=2024-01-17
+GET {{host}}/api/assessments?startDate=2023-01-01&endDate=2024-02-22
 Authorization: Bearer {{token}}
 Accept: application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet

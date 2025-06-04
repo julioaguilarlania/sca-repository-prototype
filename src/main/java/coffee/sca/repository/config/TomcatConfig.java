@@ -4,11 +4,12 @@ import org.apache.catalina.Context;
 import org.apache.catalina.connector.Connector;
 import org.apache.tomcat.util.descriptor.web.SecurityCollection;
 import org.apache.tomcat.util.descriptor.web.SecurityConstraint;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
 import org.springframework.boot.web.servlet.server.ServletWebServerFactory;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 
 /**
  *
@@ -19,6 +20,8 @@ public class TomcatConfig {
 
     @Value("${sca_api.ssl}")
     Boolean usingSSL;
+    
+    private static final Logger LOGGER = LoggerFactory.getLogger(TomcatConfig.class);
     
     @Bean
     public ServletWebServerFactory servletContainer() {
@@ -34,18 +37,19 @@ public class TomcatConfig {
                 context.addConstraint(securityConstraint);
             }
         };
-        tomcat.addAdditionalTomcatConnectors(getHttpConnector());
+        if (usingSSL) {
+            tomcat.addAdditionalTomcatConnectors(getHttpConnector());
+        }
         return tomcat;
     }
 
     private Connector getHttpConnector() {
         var connector = new Connector(TomcatServletWebServerFactory.DEFAULT_PROTOCOL);
-        if (usingSSL) {
-            connector.setScheme("http");
-            connector.setPort(8080);
-            connector.setSecure(false);
-            connector.setRedirectPort(8443);
-        }
+        LOGGER.trace("Using SSL");
+        connector.setScheme("http");
+        connector.setPort(8080);
+        connector.setSecure(false);
+        connector.setRedirectPort(8443);
         return connector;
     }
 

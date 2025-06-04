@@ -3,8 +3,10 @@ package coffee.sca.repository.services;
 import coffee.sca.repository.daos.AffectiveValueDao;
 import coffee.sca.repository.daos.AssessmentAffectiveDao;
 import coffee.sca.repository.daos.AssessmentDescriptiveDao;
+import coffee.sca.repository.daos.AssessmentExtrinsicDao;
 import coffee.sca.repository.daos.AssessmentPhysicalDao;
 import coffee.sca.repository.daos.CataDescriptorDao;
+import coffee.sca.repository.daos.CertificationsDao;
 import coffee.sca.repository.daos.CoffeeLotDao;
 import coffee.sca.repository.daos.CoffeeSampleDao;
 import coffee.sca.repository.daos.CupperDao;
@@ -12,8 +14,11 @@ import coffee.sca.repository.daos.CuppingSessionDao;
 import coffee.sca.repository.daos.DescriptiveCataDao;
 import coffee.sca.repository.daos.DescriptiveValueDao;
 import coffee.sca.repository.daos.FarmDao;
+import coffee.sca.repository.daos.FarmingInformationDao;
+import coffee.sca.repository.daos.ProcessingInformationDao;
 import coffee.sca.repository.daos.SensoryAttributeDao;
 import coffee.sca.repository.daos.SourceDataProviderDao;
+import coffee.sca.repository.daos.TradingInformationDao;
 import coffee.sca.repository.dtos.AffectiveValueDto;
 import coffee.sca.repository.dtos.AssessmentDto;
 import coffee.sca.repository.dtos.CupperDto;
@@ -31,7 +36,12 @@ import coffee.sca.repository.entities.Cupper;
 import coffee.sca.repository.entities.CuppingSession;
 import coffee.sca.repository.entities.DescriptiveCata;
 import coffee.sca.repository.entities.DescriptiveValue;
+import coffee.sca.repository.entities.FarmingInformation;
+import coffee.sca.repository.entities.ProcessingInformation;
 import coffee.sca.repository.entities.SourceDataProvider;
+import coffee.sca.repository.entities.TradingInformation;
+import java.math.BigDecimal;
+import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -65,8 +75,15 @@ public class CuppingSessionService {
     SensoryAttributeDao sensoryAttributeRepository;
     CataDescriptorDao cataDescriptorRepository;
     DescriptiveCataDao descriptiveCataRepository;
+    AssessmentExtrinsicDao extrinsicRepository;
     CoffeeLotDao coffeeLotRepository;
     FarmDao farmRepository;
+    CertificationsDao certificationsRepository;
+    FarmingInformationDao farmingInfoRepository;
+    ProcessingInformationDao processingInfoRepository;
+    TradingInformationDao tradingInfoRepository;
+    CuppingSessionValidator sessionValidator;
+    
 
     public CuppingSessionService(ModelMapper mapper, 
             CuppingSessionDao cuppingSessionRepository, 
@@ -81,7 +98,14 @@ public class CuppingSessionService {
             SensoryAttributeDao sensoryAttributeRepository, 
             CataDescriptorDao cataDescriptorRepository, 
             DescriptiveCataDao descriptiveCataRepository,
-            CoffeeLotDao coffeeLotRepository, FarmDao farmRepository) {
+            AssessmentExtrinsicDao extrinsicRepository,
+            CoffeeLotDao coffeeLotRepository, 
+            FarmDao farmRepository,
+            CertificationsDao certsRepository,
+            FarmingInformationDao farmingInfoRepository,
+            ProcessingInformationDao processingInfoRepository,
+            TradingInformationDao tradingInfoRepository,
+            CuppingSessionValidator sessionValidator) {
         this.mapper = mapper;
         this.cuppingSessionRepository = cuppingSessionRepository;
         this.cupperRepository = cupperRepository;
@@ -95,22 +119,32 @@ public class CuppingSessionService {
         this.sensoryAttributeRepository = sensoryAttributeRepository;
         this.cataDescriptorRepository = cataDescriptorRepository;
         this.descriptiveCataRepository = descriptiveCataRepository;
+        this.extrinsicRepository = extrinsicRepository;
         this.coffeeLotRepository = coffeeLotRepository;
         this.farmRepository = farmRepository;
+        this.certificationsRepository = certsRepository;
+        this.farmingInfoRepository = farmingInfoRepository;
+        this.processingInfoRepository = processingInfoRepository;
+        this.tradingInfoRepository = tradingInfoRepository;
+        this.sessionValidator = sessionValidator;
     }
 
-
     
-
-
-
-
     @Transactional
     public OperationResult<CuppingSessionIdsDto> create(CuppingSessionDto cuppingSession) {
         LOGGER.debug("create CuppingSession");
         
-        OperationResult operResult = new OperationResult();
-        CuppingSession session = mapper.map(cuppingSession, CuppingSession.class);
+        CuppingSessionDto validSession = sessionValidator.clean(cuppingSession);
+        if (validSession == null) {
+            throw new IllegalArgumentException("Session contains no valid data");
+        }
+        
+        if (cuppingSession.getDate() == null) {
+            throw new IllegalArgumentException("The session date is required");
+        }
+        OperationResult<CuppingSessionIdsDto> operResult = new OperationResult<>();
+        ApiVersion apiVersion = checkApiVersion(cuppingSession);
+        CuppingSession session = mapper.map(validSession, CuppingSession.class);
         SourceDataProvider provider = providerRepository.findByName(cuppingSession.getProviderId()).get(0);
         session.setDataprovider(provider);
         final CuppingSession session1 = this.cuppingSessionRepository.save(session);
@@ -121,7 +155,7 @@ public class CuppingSessionService {
                 .stream()
                 .map(cs -> mapper.map(cs, CoffeeSample.class))
                 .map(cs -> {LOGGER.trace("Sample: {},{}", cs.getId(),cs.getExtendedInformation());return cs;})
-                .map(s -> {s.setSession(session1); s.setSampleDate(new Date()); ; return s;})
+                .map(s -> {s.setSession(session1); s.setSampleDate(new Date()); return s;})
                 .toList();
         sampleRepository.saveAll(samples);
         for (CoffeeSample cs : samples) {
@@ -135,15 +169,16 @@ public class CuppingSessionService {
                 .map(cs -> {idsDto.addSample(cs.getId(), cs.getUidSample().toString()); return cs;})
                 .count();
 
-        /*
-        List<Cupper> cuppers = cuppingSession.getCuppers()
-                .stream()
-                .map(cp -> saveCupper(cp))
-                .map(scp -> {idsDto.addCupper(scp.getId(), scp.getUidCupper().toString()); return scp;})
-                .toList();
-                */
+        Collection<CupperDto> cuppersDto = cuppingSession.getCuppers();
+        if (cuppersDto != null && !cuppersDto.isEmpty()) {
+            List<Cupper> cuppers = cuppersDto
+                    .stream()
+                    .map(this::saveCupper)
+                    .map(scp -> {idsDto.addCupper(scp.getId(), scp.getUidCupper().toString()); return scp;})
+                    .toList();
+        }
         
-        for (AssessmentDto assessment : cuppingSession.getAssessments()) {
+        for (AssessmentDto assessment : validSession.getAssessments()) {
             String sampleId = assessment.getSampleId();
             Optional<CoffeeSample> savedSample = samples
                     .stream()
@@ -182,6 +217,11 @@ public class CuppingSessionService {
                 assessmentAffective.setUidCupper(anonCupper);
                 assessmentAffective.setAssessmentDate(session1.getSessionDate());
                 assessmentAffective.setAssessmentType(assessment.getAssessmentType());
+                // TODO: Calculate score if appropiate
+                if (assessmentAffective.getScore() == null) {
+                    assessmentAffective.setScore(BigDecimal.ZERO);
+                }
+                
                 final AssessmentAffective assessmentAffective1 = affectiveRepository.save(assessmentAffective);
                 if (assessment.getAffectiveSection().getValues() != null) {
                     List<AffectiveValue> affValues = assessment.getAffectiveSection().getValues()
@@ -224,13 +264,15 @@ public class CuppingSessionService {
                 if (assessment.getDescriptiveSection().getCataValues() != null) {
                     LOGGER.trace("Processing CATA values");
                     List<DescriptiveCataValueDto> cataSections = assessment.getDescriptiveSection().getCataValues();
-                    CataSearchResults cataIds = findCataIds(cataSections);
-                    LOGGER.trace("Found CATA ids: {}", cataIds.getFoundIds());
-                    List<DescriptiveCata> descCatas = cataIds.getFoundIds()
-                            .stream()
-                            .map(idCata -> new DescriptiveCata(uuidAssessment, idCata))
-                            .toList();
-                    descriptiveCataRepository.saveAll(descCatas);
+                    CataSearchResults cataIds = findCataIds(cataSections, apiVersion);
+                    if (cataIds.getFoundIdsCount() > 0) {
+                        LOGGER.trace("Found CATA ids: {}", cataIds.getFoundIds());
+                        List<DescriptiveCata> descCatas = cataIds.getFoundIds()
+                                .stream()
+                                .map(idCata -> new DescriptiveCata(uuidAssessment, idCata))
+                                .toList();
+                        descriptiveCataRepository.saveAll(descCatas);
+                    }
                 }
                 
             }
@@ -243,8 +285,175 @@ public class CuppingSessionService {
                 assessmentExtrinsic.setUidCupper(anonCupper);
                 assessmentExtrinsic.setAssessmentDate(session1.getSessionDate());
                 assessmentExtrinsic.setAssessmentType(assessment.getAssessmentType());
+                extrinsicRepository.save(assessmentExtrinsic);
+                if (assessmentExtrinsic.getCertifications() != null) {
+                    assessmentExtrinsic.getCertifications().setSampleId(savedSample.get().getUidSample());
+                    certificationsRepository.save(assessmentExtrinsic.getCertifications());
+                }
+                if (assessmentExtrinsic.getFarmingInfo() != null) {
+                    FarmingInformation farmingInfo = assessmentExtrinsic.getFarmingInfo();
+                    boolean saveFarmingInfo = false;
+                    if (StringUtils.hasText(farmingInfo.getCountry())) {
+                        farmingInfo.setCountryAvailable(true);
+                        saveFarmingInfo = true;
+                    }
+                    else {
+                        farmingInfo.setCountryAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(farmingInfo.getRegion())) {
+                        farmingInfo.setRegionAvailable(true);
+                        saveFarmingInfo = true;
+                    }
+                    else {
+                        farmingInfo.setRegionAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(farmingInfo.getFarmName())) {
+                        farmingInfo.setFarmNameAvailable(true);
+                        saveFarmingInfo = true;
+                    }
+                    else {
+                        farmingInfo.setFarmNameAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(farmingInfo.getProducerName())) {
+                        farmingInfo.setProducerNameAvailable(true);
+                        saveFarmingInfo = true;
+                    }
+                    else {
+                        farmingInfo.setProducerNameAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(farmingInfo.getSpecies())) {
+                        farmingInfo.setRegionAvailable(true);
+                        saveFarmingInfo = true;
+                    }
+                    else {
+                        farmingInfo.setSpeciesAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(farmingInfo.getVarieties())) {
+                        farmingInfo.setVarietiesAvailable(true);
+                        saveFarmingInfo = true;
+                    }
+                    else {
+                        farmingInfo.setVarietiesAvailable(false);
+                    }
+                    
+                    if (farmingInfo.getHarvestDate()!= null) {
+                        farmingInfo.setHarvestDateAvailable(true);
+                        saveFarmingInfo = true;
+                    }
+                    else {
+                        farmingInfo.setHarvestDateAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(farmingInfo.getOtherInfo())) {
+                        farmingInfo.setOtherInformationAvailable(true);
+                        saveFarmingInfo = true;
+                    }
+                    else {
+                        farmingInfo.setOtherInformationAvailable(false);
+                    }
+                    
+                    if (saveFarmingInfo) {
+                        farmingInfo.setSampleId(savedSample.get().getUidSample());
+                        farmingInfoRepository.save(farmingInfo);
+                    }
+                }
                 
+                if (assessmentExtrinsic.getProcessingInfo() != null) {
+                    boolean saveProcessingInfo = false;
+                    ProcessingInformation processingInfo = assessmentExtrinsic.getProcessingInfo();
+                    
+                    if (StringUtils.hasText(processingInfo.getDryMillName())) {
+                        saveProcessingInfo = true;
+                        processingInfo.setDryMillNameAvailable(true);
+                    }
+                    else {
+                        processingInfo.setDryMillNameAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(processingInfo.getWetMillName())) {
+                        saveProcessingInfo = true;
+                        processingInfo.setWetMillNameAvailable(true);
+                    }
+                    else {
+                        processingInfo.setWetMillNameAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(processingInfo.getOtherProcessorsInfo())) {
+                        saveProcessingInfo = true;
+                        processingInfo.setOtherProcessorsInfoAvailable(true);
+                    }
+                    else {
+                        processingInfo.setOtherProcessorsInfoAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(processingInfo.getOtherProcessInfo())) {
+                        saveProcessingInfo = true;
+                        processingInfo.setOtherProcessInfoAvailable(true);
+                    }
+                    else {
+                        processingInfo.setOtherProcessInfoAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(processingInfo.getWashProcessDescription())
+                            || StringUtils.hasText(processingInfo.getNaturalProcessDescription())
+                        ) {
+                        saveProcessingInfo = true;
+                    }
+                    
+                    if (saveProcessingInfo) {
+                        processingInfo.setSampleId(savedSample.get().getUidSample());
+                        processingInfoRepository.save(processingInfo);
+                    }
+                }
                 
+                if (assessmentExtrinsic.getTradingInfo() != null) {
+                    boolean saveTradingInfo = false;
+                    TradingInformation tradingInfo = assessmentExtrinsic.getTradingInfo();
+                    
+                    if (StringUtils.hasText(tradingInfo.getSizeGrade())) {
+                        saveTradingInfo = true;
+                        tradingInfo.setSizeGradeAvailable(true);
+                    }
+                    else {
+                        tradingInfo.setSizeGradeAvailable(false);
+                    }
+
+                    if (StringUtils.hasText(tradingInfo.getICOmark())) {
+                        saveTradingInfo = true;
+                        tradingInfo.setICOMarkAvailable(true);
+                    }
+                    else {
+                        tradingInfo.setICOMarkAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(tradingInfo.getOtherGrade())) {
+                        saveTradingInfo = true;
+                        tradingInfo.setOtherGradeAvailable(true);
+                    }
+                    else {
+                        tradingInfo.setOtherGradeAvailable(false);
+                    }
+                    
+                    if (StringUtils.hasText(tradingInfo.getOtherInfo())) {
+                        saveTradingInfo = true;
+                        tradingInfo.setOtherInfoAvailable(true);
+                    }
+                    else {
+                        tradingInfo.setOtherInfoAvailable(false);
+                    }
+                    
+                    
+                    
+                    if (saveTradingInfo) {
+                        tradingInfo.setSampleId(savedSample.get().getUidSample());
+                        tradingInfoRepository.save(tradingInfo);
+                    }
+                }
             }
         }
         
@@ -253,18 +462,12 @@ public class CuppingSessionService {
     }
     
     private Cupper saveCupper(CupperDto cdto) {
-        LOGGER.trace("saveCupper: {}", cdto.getEmail());
+        LOGGER.trace("saveCupper: {}", cdto.getId());
         Cupper cupper = mapper.map(cdto, Cupper.class);
-        if (StringUtils.hasText(cupper.getEmail())) {
-            List<Cupper> prevCupper = cupperRepository.findByEmail(cupper.getEmail());
-            if (!prevCupper.isEmpty()) {
-                LOGGER.trace("{} found", cupper.getEmail());
-                cupper.setUidCupper(prevCupper.get(0).getUidCupper());
-            }
-        }
         String id = cupper.getId();
+        // TODO: Implement unique ID verification
         cupper = cupperRepository.save(cupper);
-        cupper.setId(id);//Recover id since its get lost on saving
+        cupper.setId(id);//Recover id since its gets lost on saving
         return cupper;
     }
 
@@ -275,6 +478,10 @@ public class CuppingSessionService {
         }
         if (!sensoryNames.contains(value.getSensoryName())) {
             operResult.addWarning(value.getSensoryName() + " is not recognized");
+            return false;
+        }
+        if (value.getImpressionOfQuality() == null || value.getImpressionOfQuality() == 0) {
+            operResult.addWarning(value.getSensoryName() + " impression of quality has to be in integer between 1 and 9. Value ignored");
             return false;
         }
         return true;
@@ -291,12 +498,12 @@ public class CuppingSessionService {
         return true;
     }
     
-    private CataSearchResults findCataIds(List<DescriptiveCataValueDto> cataValues) {
+    private CataSearchResults findCataIds(List<DescriptiveCataValueDto> cataValues, ApiVersion apiVersion) {
         CataSearchResults results = new CataSearchResults();
         for (DescriptiveCataValueDto section : cataValues) {
             for (String value : section.getValues()) {
-                List<Long> idList = cataDescriptorRepository.findByCategoryAndDescriptor(section.getSection(), value);
-                if (idList != null && idList.size() > 0) {
+                List<Long> idList = cataDescriptorRepository.findByCategoryAndDescriptor(section.getSection(), value, apiVersion.getNumber());
+                if (idList != null && !idList.isEmpty()) {
                     LOGGER.trace("CATA {}/{} -> {}", section.getSection(), value, idList.get(0));
                     results.addFoundId(idList.get(0).intValue());
                 }
@@ -308,5 +515,53 @@ public class CuppingSessionService {
         }
         LOGGER.trace("{} ids found, {} values ignored", results.getFoundIdsCount(), results.getNotFoundValuesCount());
         return results;
+    }
+
+    private enum ApiVersion {
+        INITIAL_2023(1),
+        SECOND_JUNE_2024(2);
+        private final int number;
+        private ApiVersion(int n) {
+            this.number = n;
+        }
+        public int getNumber() { return number; }
+        public static ApiVersion valueOf(int vi) {
+            for (ApiVersion v : ApiVersion.values()) {
+                if (v.getNumber() == vi) return v;
+            }
+            throw new IllegalArgumentException("API version value not valid");
+        }
+    }
+    private static Integer DEFAULT_API_VERSION = 1;
+    private ApiVersion checkApiVersion(CuppingSessionDto cuppingSession) {
+        if (cuppingSession.getApiVersion() == null) {
+            cuppingSession.setApiVersion(DEFAULT_API_VERSION);
+        }
+        
+        ApiVersion version = ApiVersion.valueOf(cuppingSession.getApiVersion());
+        
+        switch(version) {
+            case INITIAL_2023 -> {
+                for (AssessmentDto assessment : cuppingSession.getAssessments()) {
+                    if (assessment.getExtrinsicSection() != null) {
+                        assessment.getExtrinsicSection().setCertifications(null);
+                        assessment.getExtrinsicSection().setFarmingInfo(null);
+                        assessment.getExtrinsicSection().setProcessingInfo(null);
+                        assessment.getExtrinsicSection().setTradingInfo(null);
+                    }
+                }
+            }
+            case SECOND_JUNE_2024 -> {
+                for (AssessmentDto assessment : cuppingSession.getAssessments()) {
+                    if (assessment.getExtrinsicSection() != null) {
+                        assessment.getExtrinsicSection().setCoffeeLot(null);
+                        assessment.getExtrinsicSection().setFarm(null);
+                        assessment.getExtrinsicSection().setOrigin(null);
+                    }
+                }
+            }
+            default -> throw new IllegalArgumentException(version + " is not a valid version");
+        }
+        return version;
     }
 }

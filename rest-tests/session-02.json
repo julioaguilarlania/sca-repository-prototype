@@ -1,0 +1,143 @@
+{
+    "date":"2024-06-27",
+    "notes":"Cupping Session 2",
+    "number":"Session 1 2024 siguiendo la nueva versión de la SCA",
+    "apiVersion":2,
+    "samples":[
+        {
+            "number":1,
+            "id":"A",
+            "type":"Contest",
+            "description":"Coffee One",
+            "producerName":"Farm A1",
+            "farm": {
+                "farmName": "Farm Name",
+                "locationRegion": "locationStrin",
+                "gpsLatitude": 11,
+                "gpsLongitude": 12
+            },
+            "extendedInformation":{
+                "fieldUno":"valueA",
+                "fieldDos":2,
+                "fieldTres":[{"x":11,"y":"12"},{"x":21,"y":"22"}]
+            }
+        },
+        {
+            "number":2,
+            "id":"B",
+            "type":"Contest",
+            "producerName":"Farm B2"
+        },
+        {
+            "number":3,
+            "id":"C",
+            "identifier":"SystemID_ABCDEFG",
+            "type":"Contest",
+            "extendedInformation":{
+                "field1":"valueA",
+                "fieldB":2,
+                "fieldC":[{"x":11,"y":"12"},{"x":21,"y":"22"}]
+            }
+        }
+    ],
+    "assessments":[
+        {
+            "cupperId":"c1",
+            "sampleId":"A",
+            "assessmentType":"simple",
+            "purpose":"API testing",
+            "physicalSection":{
+                "coffeeColor":"blueish-green",
+                "appearance":"Rough",
+                "moisturePercentage":"25"
+            },
+            "affectiveSection":{
+                "hasDeffectMoldy":false,
+                "score":"12.5",
+                "isScoreCalculated":false,
+                "values": [
+                    {"sensoryName":"Fragrance", "impressionOfQuality":7,"comments":"Test comments"},
+                    {"sensoryName":"Aroma", "impressionOfQuality":6},
+                    {"sensoryName":"Flavor", "impressionOfQuality":9}
+                ]
+            },
+            "descriptiveSection":{
+                "values":[
+                    {"sensoryName":"Fragrance","intensity":7},
+                    {"sensoryName":"Aroma","intensity":6},
+                    {"sensoryName":"Flavor","intensity":8},
+                    {"sensoryName":"Aftertaste","intensity":7}
+                ],
+                "cataValues":[
+                    {"section":"Fragrance/Aroma","values":["Floral","Fruity","Sweet"]},
+                    {"section":"Flavor/Afterste","values":["Sour/Fermented","Sour","Roasted"]},
+                    {"section":"Flavor/Aftertaste","values":["Sour/Fermented","Sour","Roasted"]},
+                    {"section":"Flavor/Aftertaste/Main Tastes", "values":["Sour", "Bitter","Hot"]},
+                    {"section":"MOUTHFEEL","values":["OILY","WISHY WASHY"]},
+                    {"section":"acidity","values":["dry acidity","sweet"]}
+                ]
+            },
+            "extrinsicSection":{
+                "farmingInfo":{
+                    "country":"México",
+                    "region":"Coatepec, Veracruz",
+                    "otherInfo":"Ejemplo local"
+                },
+                "certifications":{
+                    "fourC":true,
+                    "fourCDetails":"Obtained in January 2024",
+                    "organic":true
+                },
+                "processingInfo":{
+                    "wetMillName":"",
+                    "dryMillName":""
+                },
+                "tradingInfo":{
+                    "ICOmark":"",
+                    "sizeGrade":""
+                }
+            }
+        },
+        {
+            "cupperId":"c1",
+            "sampleId":"B",
+            "assessmentType":"simple",
+            "physicalSection":{
+                "coffeeColor":"green",
+                "appearance":"Perfectly treated",
+                "moisturePercentage":"27"
+            }
+        },
+        {
+            "cupperId":"c2",
+            "sampleId":"A",
+            "assessmentType":"simple",
+            "affectiveSection":{
+                "hasDeffectMoldy":true,
+                "score":"7.21",
+                "isScoreCalculated":false
+            },
+            "extrinsicSection":{
+                "farmingInfo":{
+                    "country":"México",
+                    "region":"Uruapan, Michoacán",
+                    "otherInfo":"Ejemplo local"
+                },
+                "processingInfo":{
+                    "wetMillName":"Wet Mill Uno",
+                    "dryMillName":"Dry Mill Dos"
+                },
+                "tradingInfo":{
+                    "ICOmark":"MEX1234",
+                    "otherGrade":"Premium"
+                }
+            }
+        },
+        {
+            "cupperId":"c2",
+            "sampleId":"C",
+            "assessmentType":"simple"
+        }
+
+    ]
+}

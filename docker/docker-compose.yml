@@ -24,3 +24,4 @@ services:
     image: julioaguilarlania/sca_repository:0.1
     ports:
       - "80:8080"
+    

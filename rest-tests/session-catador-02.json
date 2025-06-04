@@ -1,0 +1,122 @@
+{
+    "apiVersion": 2,
+    "providerId": 87,
+    "date": "2024-05-30T23:02:01Z",
+    "number": 87,
+    "notes": "peru geisha natural sample",
+    "samples": [
+        {
+            "id": 1574,
+            "date": "2024-05-30T23:02:01Z",
+            "identifier": "A"
+        }
+    ],
+    "assessments": [
+        {
+            "sampleId": 1574,
+            "descriptiveSection": {
+                "values": [
+                    {
+                        "sensoryName": "Acidity",
+                        "intensity": 11
+                    },
+                    {
+                        "sensoryName": "Fragrance",
+                        "intensity": 12
+                    },
+                    {
+                        "sensoryName": "Flavor",
+                        "intensity": 12
+                    },
+                    {
+                        "sensoryName": "Aftertaste",
+                        "intensity": 12
+                    },
+                    {
+                        "sensoryName": "Sweetness",
+                        "intensity": 12
+                    },
+                    {
+                        "sensoryName": "Mouthfeel",
+                        "intensity": 12
+                    }
+                ],
+                "cataValues": [
+                    {
+                        "section": "Fragrance\/Aroma",
+                        "values": [
+                            "Floral"
+                        ]
+                    },
+                    {
+                        "section": "Flavor\/Aftertaste",
+                        "values": [
+                            "Floral"
+                        ]
+                    },
+                    {
+                        "section": "Acidity",
+                        "values": [
+                            "Sweet acidity (juicy, fruit-like, bright)"
+                        ]
+                    },
+                    {
+                        "section": "Mouthfeel",
+                        "values": [
+                            "Oily"
+                        ]
+                    }
+                ]
+            },
+            "affectiveSection": {
+                "hasDefectMoldy": false,
+                "hasDefectPhenolic": false,
+                "hasDefectPotato": false,
+                "score": null,
+                "isScoreCalculated": true,
+                "values": [
+                    {
+                        "sensoryName": "Fragrance",
+                        "impressionOfQuality": 0,
+                        "comments": null
+                    },
+                    {
+                        "sensoryName": "Aroma",
+                        "impressionOfQuality": 0,
+                        "comments": ""
+                    },
+                    {
+                        "sensoryName": "Flavor",
+                        "impressionOfQuality": 0,
+                        "comments": null
+                    },
+                    {
+                        "sensoryName": "Aftertaste",
+                        "impressionOfQuality": 0,
+                        "comments": ""
+                    },
+                    {
+                        "sensoryName": "Acidity",
+                        "impressionOfQuality": 0,
+                        "comments": null
+                    },
+                    {
+                        "sensoryName": "Sweetness",
+                        "impressionOfQuality": 0,
+                        "comments": null
+                    },
+                    {
+                        "sensoryName": "Mouthfeel",
+                        "impressionOfQuality": 0,
+                        "comments": null
+                    },
+                    {
+                        "sensoryName": "Overall",
+                        "impressionOfQuality": null,
+                        "comments": "tealike wellbalanced geisha"
+                    }
+                ]
+            }
+        }
+    ]
+}

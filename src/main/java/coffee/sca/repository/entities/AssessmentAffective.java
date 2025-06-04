@@ -34,19 +34,19 @@ public class AssessmentAffective implements Serializable {
     @Basic(optional = false)
     @Column(name = "uid_assessment")
     private UUID uidAssessment;
-    @Basic(optional = false)
+    @Basic(optional=false)
     @Column(name = "assessment_date")
     @Temporal(TemporalType.DATE)
     private Date assessmentDate;
-    @Basic(optional = false)
+    @Basic
     @Column(name = "assessment_type")
     private String assessmentType;
-    @Basic(optional = false)
-    @Column(name = "is_blind")
+    @Basic
+    @Column
     private boolean isBlind;
     @Column(name = "purpose")
     private String purpose;
-    @Basic(optional = false)
+    @Basic
     @Column(name = "has_defect_moldy")
     private boolean hasDefectMoldy;
     @Basic(optional = false)
@@ -215,14 +215,10 @@ public class AssessmentAffective implements Serializable {
     @Override
     public boolean equals(Object object) {
         // TODO: Warning - this method won't work in the case the id fields are not set
-        if (!(object instanceof AssessmentAffective)) {
+        if (!(object instanceof AssessmentAffective other)) {
             return false;
         }
-        AssessmentAffective other = (AssessmentAffective) object;
-        if ((this.uidAssessment == null && other.uidAssessment != null) || (this.uidAssessment != null && !this.uidAssessment.equals(other.uidAssessment))) {
-            return false;
-        }
-        return true;
+        return (this.uidAssessment != null || other.uidAssessment == null) && (this.uidAssessment == null || this.uidAssessment.equals(other.uidAssessment));
     }
 
     @Override

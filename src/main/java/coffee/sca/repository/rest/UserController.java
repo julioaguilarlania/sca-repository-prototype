@@ -20,7 +20,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-import org.modelmapper.Converter;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.TypeMap;
 import org.springframework.http.HttpStatus;
@@ -52,7 +51,7 @@ public class UserController {
         this.mapper = mapper;
     }
     
-    private Converter<UUID, String> uuidToString = u -> u.toString();
+    //private Converter<UUID, String> uuidToString = u -> u.toString();
     @PostConstruct
     private void prepareMapper() {
         TypeMap<UserAccess, UserDto> dtoMapper = this.mapper.createTypeMap(UserAccess.class, UserDto.class);
@@ -193,8 +192,9 @@ public class UserController {
                 headers = {@Header(name = "Error", description = "Details of the wrong information")})
     })
     @SecurityRequirements()
-    public ResponseEntity<AccessToken> requestAccessToken(@RequestBody AuthRequestDto request) {
+    public ResponseEntity<AccessToken> requestAccessToken(@RequestBody AuthRequestDto request, HttpServletRequest httpRequest) {
         try {
+            httpRequest.setAttribute("EMAIL", request.getEmail());
             return ResponseEntity.ok(userService.createAccessToken(request));
         }
         catch (Exception ex) {
@@ -225,12 +225,7 @@ public class UserController {
         
     private boolean checkRole(HttpServletRequest request, String role) {
         String foundRole = (String) request.getAttribute("ROLE");
-        if (StringUtils.hasText(role) && role.equals(foundRole)) {
-            return true;
-        }
-        else {
-            return false;
-        }
+        return StringUtils.hasText(role) && role.equals(foundRole);
     }
     
     

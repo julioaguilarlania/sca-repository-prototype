@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.Date;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  *
@@ -12,8 +13,8 @@ import java.util.Set;
 @Schema(
         name = "Cupping Session",
         type = "object",
-        description = "Container for a cupping session elements",
-        requiredProperties = {"samples","cuppers","assessments"}
+        description = "Container for a cupping session elements.",
+        requiredProperties = {"samples","cuppers","assessments","date"}
 )
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class CuppingSessionDto implements Cloneable {
@@ -25,11 +26,17 @@ public class CuppingSessionDto implements Cloneable {
     private String notes;
     @Schema(description = "Description of the cups")
     private String cupDescription;
+    @Schema(description = "API version. 1 for the inicial SCA specification and 2 for the June 2024 revision.", 
+            allowableValues = {"1","2"},
+            defaultValue = "1")
+    private Integer apiVersion;
     
     @Schema(description = "Coffee samples evaluated in the session")
     private Set<CoffeeSampleDto> samples;
     @Schema(description = "Assesments as per the SCA Value System. Each entry pertains a coffee sample and a cupper.")
     private Set<AssessmentDto> assessments;
+    @Schema(description = "Minimal informatio about the cuppers")
+    private Set<CupperDto> cuppers;
 
     public Date getDate() {
         return date;
@@ -73,8 +80,14 @@ public class CuppingSessionDto implements Cloneable {
         this.cupDescription = cupDescription;
     }
 
-    
-    
+    public Integer getApiVersion() {
+        return apiVersion;
+    }
+
+    public void setApiVersion(Integer apiVersion) {
+        this.apiVersion = apiVersion;
+    }
+
     public Set<CoffeeSampleDto> getSamples() {
         return samples;
     }
@@ -101,7 +114,8 @@ public class CuppingSessionDto implements Cloneable {
 
     @Override
     public Object clone() throws CloneNotSupportedException {
-        CuppingSessionDto clone = (CuppingSessionDto) super.clone();
+        super.clone();
+        CuppingSessionDto clone = new CuppingSessionDto();
         
         clone.setApiVersion(this.apiVersion);
         clone.setCupDescription(this.cupDescription);

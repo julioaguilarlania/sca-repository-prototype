@@ -1,5 +1,5 @@
 {
-    "date":"2023-05-20",
+    "date":"2024-02-05",
     "notes":"Cupping Session 1",
     "number":"Session 12 2023",
     "cuppers": [
@@ -22,7 +22,19 @@
             "number":1,
             "id":"A",
             "type":"Contest",
-            "producerName":"Farm A1"
+            "description":"Coffee One",
+            "producerName":"Farm A1",
+            "farm": {
+                "farmName": "Farm Name",
+                "locationRegion": "locationStrin",
+                "gpsLatitude": 11,
+                "gpsLongitude": 12
+            },
+            "extendedInformation":{
+                "fieldUno":"valueA",
+                "fieldDos":2,
+                "fieldTres":[{"x":11,"y":"12"},{"x":21,"y":"22"}]
+            }
         },
         {
             "number":2,
@@ -33,6 +45,7 @@
         {
             "number":3,
             "id":"C",
+            "identifier":"SystemID_ABCDEFG",
             "type":"Contest",
             "extendedInformation":{
                 "field1":"valueA",

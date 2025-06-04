@@ -16,6 +16,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataAccessException;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -40,7 +41,7 @@ public class CuppingSessionController {
     private static final Logger LOGGER = LoggerFactory.getLogger(CuppingSessionController.class);
     CuppingSessionService cuppingSessionService;
     SessionExcelGenerator sessionExcelGenerator;
-    private final static String AUTHORIZATION_HEADER = "Authorization";
+    //private final static String AUTHORIZATION_HEADER = "Authorization";
     private final static int HEADER_LIMIT = 8100;
 
     public CuppingSessionController(CuppingSessionService cuppingSessionService, 
@@ -105,6 +106,13 @@ public class CuppingSessionController {
             else {
                 errorMessage = errorMessage.replaceAll("[\\r\\n]+", "");
             }
+            if (ex instanceof DataAccessException) {
+                String errorMessage = "Internal error. Cause has been registered for analysis and correction.";
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                        .header("ERROR", errorMessage)
+                        .build();
+            }
+            String errorMessage = ex.getMessage().replaceAll("[\\r\\n]+", "");
             return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY)
                     .header("ERROR", errorMessage)
                     .build();

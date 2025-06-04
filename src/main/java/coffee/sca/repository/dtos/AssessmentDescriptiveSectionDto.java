@@ -2,6 +2,10 @@ package coffee.sca.repository.dtos;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.List;
+import java.util.Objects;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  *
@@ -14,10 +18,63 @@ import java.util.List;
 )
 public class AssessmentDescriptiveSectionDto {
     private static final long serialVersionUID = 1L;
+    private static final Logger LOGGER = LoggerFactory.getLogger(AssessmentDescriptiveSectionDto.class);
+    
     private String additionalInfo;
     private List<DescriptiveValueDto> values;
     private List<DescriptiveCataValueDto> cataValues;
 
+    
+    private static boolean isNotEmpty(String s) {
+        return !(s == null || s.isBlank());
+    }
+    
+    public boolean hasValidData() {
+        boolean hasValues = false;
+        if (values != null) {
+            for (int ii = 0; ii < values.size(); ii++) {
+                DescriptiveValueDto value = values.get(ii);
+                if (value.getIntensity() != null) {
+                    int ioq = value.getIntensity();
+                    LOGGER.trace("{} -> {}", value.getSensoryName(), value.getIntensity());
+                    if (ioq >= 1 && ioq <=15) { 
+                        hasValues = true;
+                    }
+                    else {
+                        values.set(ii, null);
+                    }
+                }
+                else {
+                    LOGGER.trace("{} removed", value.getSensoryName());
+                    values.set(ii, null);
+                }
+            }
+            values = values.stream().filter(Objects::nonNull).toList();
+            hasValues = hasValues || !values.isEmpty();
+            LOGGER.trace("has values: {}", hasValues);
+            
+        }
+        
+        boolean hasCataValues = false;
+        if (cataValues != null) {
+            for (int ii = 0; ii < cataValues.size(); ii++) {
+                DescriptiveCataValueDto value = cataValues.get(ii);
+                if (value.getValues() != null && !value.getValues().isEmpty()) {
+                    hasCataValues = true;
+                }
+                else {
+                    cataValues.set(ii, null);
+                }
+            }
+            cataValues = cataValues.stream().filter(Objects::nonNull).toList();
+            hasCataValues = hasCataValues || !cataValues.isEmpty();
+            LOGGER.trace("has cata values: {}", hasCataValues);
+        }
+        
+        return hasValues || hasCataValues ||
+                isNotEmpty(additionalInfo);
+    }
+    
     public String getAdditionalInfo() {
         return additionalInfo;
     }
@@ -41,6 +98,7 @@ public class AssessmentDescriptiveSectionDto {
     public void setCataValues(List<DescriptiveCataValueDto> cataValues) {
         this.cataValues = cataValues;
     }
-    
+
+
     
 }

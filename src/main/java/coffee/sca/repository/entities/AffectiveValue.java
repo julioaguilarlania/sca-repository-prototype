@@ -72,7 +72,7 @@ public class AffectiveValue {
     }
 
     public void setComments(String comments) {
-        if (comments != null && comments.trim().length() > 0) {
+        if (comments != null && !comments.trim().isEmpty()) {
             if (description == null) {
                 description = new AffectiveDescription();
             }

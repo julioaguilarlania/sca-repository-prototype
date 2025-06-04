@@ -1,6 +1,7 @@
 package coffee.sca.repository.dtos;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import java.util.stream.Stream;
 
 /**
  *
@@ -21,6 +22,17 @@ public class AssessmentPhysicalSectionDto {
     private String chemicalDescription;
     private String waterActivity;    
 
+    private static boolean isNotEmpty(String s) {
+        if (s == null) return false;
+        if (s.isBlank()) return false;
+        return true;
+    }
+    
+    public boolean hasValidData() {
+        return Stream.of(coffeeColor, appearence, description, beanSize, 
+                moisturePercentage, chemicalDescription, waterActivity)
+                .anyMatch(AssessmentPhysicalSectionDto::isNotEmpty);
+    }
    
     public String getCoffeeColor() {
         return coffeeColor;

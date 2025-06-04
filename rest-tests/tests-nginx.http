@@ -1,0 +1,46 @@
+@host = https://localhost:8443
+
+###
+# @name admin_token_request
+POST {{host}}/api/auth/request_token
+content-type: application/json
+
+{
+    "email":"{{$dotenv ADMIN_EMAIL}}",
+    "access_key":"{{$dotenv ADMIN_KEY}}"
+}
+
+###
+@admintoken = {{ admin_token_request.response.body.token }}
+GET {{host}}/api/users?name=LANIA
+Authorization: Bearer {{admintoken}}
+
+###
+POST {{host}}/api/users/{{$dotenv LANIA_TESTING_ID}}/access_key
+Authorization: Bearer {{ admintoken }}
+
+
+###
+# @name token_request
+POST {{host}}/api/auth/request_token
+content-type: application/json
+
+{
+    "email":"testing@lania.edu.mx",
+    "access_key":"{{$dotenv LANIA_TESTING_KEY}}"
+}
+
+###
+
+@token = {{ token_request.response.body.token }}
+POST {{host}}/api/cupping_session
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+< ./session-01.json
+
+###
+# Query assessments
+GET {{host}}/api/assessments?startDate=2023-01-01&endDate=2024-02-22
+Authorization: Bearer {{token}}
+Accept: application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet

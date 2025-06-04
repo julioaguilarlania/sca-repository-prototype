@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package coffee.sca.repository.entities;
 
 import java.io.Serializable;
@@ -42,6 +38,10 @@ public class CuppingSession implements Serializable {
     private String sessionNotes;
     @Column(name = "cup_description")
     private String cupDescription;
+    
+    @Column(name = "api_version")
+    private Integer apiVersion;
+    
     @JoinColumn(name = "dataprovider_id", referencedColumnName = "dataprovider_id")
     @ManyToOne(optional = false)
     private SourceDataProvider dataprovider;
@@ -102,6 +102,14 @@ public class CuppingSession implements Serializable {
     public void setCupDescription(String cupDescription) {
         this.cupDescription = cupDescription;
     }
+    
+    public Integer getApiVersion() {
+        return apiVersion;
+    }
+
+    public void setApiVersion(Integer apiVersion) {
+        this.apiVersion = apiVersion;
+    }    
 
     public SourceDataProvider getDataprovider() {
         return dataprovider;

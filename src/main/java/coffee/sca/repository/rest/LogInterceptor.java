@@ -34,7 +34,7 @@ public class LogInterceptor implements HandlerInterceptor {
         log.setDate(new Date());
         log.setOperation(request.getServletPath().substring(4));
         if (log.getOperation().length() > 50) {
-            log.setOperation(log.getOperation().substring(0,50));
+            log.setOperation(log.getOperation().substring(0, 50));
         }
         LOGGER.trace("Path: {}", log.getOperation());
         if (request.getAttribute("USER_UID") != null) {
@@ -48,6 +48,7 @@ public class LogInterceptor implements HandlerInterceptor {
 
     @Override
     public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) throws Exception {
+        LOGGER.debug("afterCompletion()");
         Integer idLog = (Integer) request.getAttribute("LOG_ID");
         if (idLog != null && idLog > 0) {
             Optional<OperationLog> opLog = logRepository.findById(idLog);
@@ -59,18 +60,23 @@ public class LogInterceptor implements HandlerInterceptor {
         } else {
             LOGGER.trace("OP WITH NO LOG");
             String userUid = response.getHeader("USER_UID");
+            OperationLog log = new OperationLog();
+            log.setDate(new Date());
+            log.setOperation(request.getServletPath().substring(4));
             if (StringUtils.hasText(userUid)) {
                 try {
-                    OperationLog log = new OperationLog();
-                    log.setDate(new Date());
-                    log.setOperation(request.getServletPath().substring(4));
+
                     log.setUidUser(UUID.fromString(userUid));
                     log.setDetails("STATUS=" + response.getStatus());
                     logRepository.save(log);
-                }
-                catch(Exception ex2) {
+                } catch (Exception ex2) {
                     LOGGER.warn("ERROR saving log", ex2);
                 }
+            } else if (log.getOperation().endsWith("request_token")) {
+                String email = (String) request.getAttribute("EMAIL");
+                log.setDetails("USER:" + email + ""
+                + " STATUS=" + response.getStatus());
+                logRepository.save(log);
             }
         }
     }
