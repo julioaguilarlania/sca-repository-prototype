@@ -1,0 +1,248 @@
+{
+    "apiVersion": 2,
+    "providerId": 349,
+    "date": "2024-10-16T04:43:20Z",
+    "number": 349,
+    "notes": "Caf\u00e9 ar\u00e1bigo ceipa",
+    "samples": [
+        {
+            "id": 3916,
+            "date": "2024-10-16T04:43:20Z",
+            "identifier": "A"
+        },
+        {
+            "id": 3917,
+            "date": "2024-10-16T04:43:20Z",
+            "identifier": "B"
+        }
+    ],
+    "assessments": [
+        {
+            "sampleId": 3916,
+            "descriptiveSection": {
+                "values": [
+                    {
+                        "sensoryName": "Acidity",
+                        "intensity": null
+                    },
+                    {
+                        "sensoryName": "Fragrance",
+                        "intensity": null
+                    },
+                    {
+                        "sensoryName": "Flavor",
+                        "intensity": null
+                    },
+                    {
+                        "sensoryName": "Aftertaste",
+                        "intensity": null
+                    },
+                    {
+                        "sensoryName": "Sweetness",
+                        "intensity": null
+                    },
+                    {
+                        "sensoryName": "Mouthfeel",
+                        "intensity": null
+                    }
+                ],
+                "cataValues": [
+                    {
+                        "section": "Fragrance\/Aroma",
+                        "values": [
+                            "Fruity - Citrus fruit",
+                            "Sweet - Brown sugar",
+                            "Fruity - Berry",
+                            "Green\/vegetative",
+                            "Burnt"
+                        ]
+                    },
+                    {
+                        "section": "Flavor\/Aftertaste",
+                        "values": [
+                            "Fruity - Berry",
+                            "Fruity - Citrus fruit",
+                            "Burnt"
+                        ]
+                    },
+                    {
+                        "section": "Acidity",
+                        "values": [
+                            "Sweet acidity (juicy, fruit-like, bright)"
+                        ]
+                    },
+                    {
+                        "section": "Mouthfeel",
+                        "values": [
+                            "Rough (gritty, chalky, sandy)",
+                            "Oily"
+                        ]
+                    }
+                ]
+            },
+            "affectiveSection": {
+                "hasDefectMoldy": false,
+                "hasDefectPhenolic": false,
+                "hasDefectPotato": false,
+                "score": "50.00",
+                "isScoreCalculated": true,
+                "values": [
+                    {
+                        "sensoryName": "Fragrance",
+                        "impressionOfQuality": 8,
+                        "comments": null
+                    },
+                    {
+                        "sensoryName": "Aroma",
+                        "impressionOfQuality": 8,
+                        "comments": ""
+                    },
+                    {
+                        "sensoryName": "Flavor",
+                        "impressionOfQuality": 9,
+                        "comments": null
+                    },
+                    {
+                        "sensoryName": "Aftertaste",
+                        "impressionOfQuality": 8,
+                        "comments": ""
+                    },
+                    {
+                        "sensoryName": "Acidity",
+                        "impressionOfQuality": 8,
+                        "comments": null
+                    },
+                    {
+                        "sensoryName": "Sweetness",
+                        "impressionOfQuality": 6,
+                        "comments": null
+                    },
+                    {
+                        "sensoryName": "Mouthfeel",
+                        "impressionOfQuality": null,
+                        "comments": null
+                    },
+                    {
+                        "sensoryName": "Overall",
+                        "impressionOfQuality": 8,
+                        "comments": null
+                    }
+                ]
+            }
+        },
+        {
+            "sampleId": 3917,
+            "descriptiveSection": {
+                "values": [
+                    {
+                        "sensoryName": "Acidity",
+                        "intensity": null
+                    },
+                    {
+                        "sensoryName": "Fragrance",
+                        "intensity": null
+                    },
+                    {
+                        "sensoryName": "Flavor",
+                        "intensity": null
+                    },
+                    {
+                        "sensoryName": "Aftertaste",
+                        "intensity": null
+                    },
+                    {
+                        "sensoryName": "Sweetness",
+                        "intensity": null
+                    },
+                    {
+                        "sensoryName": "Mouthfeel",
+                        "intensity": null
+                    }
+                ],
+                "cataValues": [
+                    {
+                        "section": "Fragrance\/Aroma",
+                        "values": [
+                            "Fruity - Berry",
+                            "Fruity - Citrus fruit",
+                            "Sour",
+                            "Burnt",
+                            "Sweet - Brown sugar"
+                        ]
+                    },
+                    {
+                        "section": "Flavor\/Aftertaste",
+                        "values": [
+                            "Fruity - Berry",
+                            "Fruity - Citrus fruit",
+                            "Burnt",
+                            "Sweet - Brown sugar"
+                        ]
+                    },
+                    {
+                        "section": "Acidity",
+                        "values": [
+                            "Sweet acidity (juicy, fruit-like, bright)"
+                        ]
+                    },
+                    {
+                        "section": "Mouthfeel",
+                        "values": [
+                            "Rough (gritty, chalky, sandy)",
+                            "Oily"
+                        ]
+                    }
+                ]
+            },
+            "affectiveSection": {
+                "hasDefectMoldy": false,
+                "hasDefectPhenolic": false,
+                "hasDefectPotato": false,
+                "score": "58.00",
+                "isScoreCalculated": true,
+                "values": [
+                    {
+                        "sensoryName": "Fragrance",
+                        "impressionOfQuality": 8,
+                        "comments": null
+                    },
+                    {
+                        "sensoryName": "Aroma",
+                        "impressionOfQuality": 8,
+                        "comments": ""
+                    },
+                    {
+                        "sensoryName": "Flavor",
+                        "impressionOfQuality": 8,
+                        "comments": null
+                    },
+                    {
+                        "sensoryName": "Aftertaste",
+                        "impressionOfQuality": 7,
+                        "comments": ""
+                    },
+                    {
+                        "sensoryName": "Acidity",
+                        "impressionOfQuality": 8,
+                        "comments": null
+                    },
+                    {
+                        "sensoryName": "Sweetness",
+                        "impressionOfQuality": 7,
+                        "comments": null
+                    },
+                    {
+                        "sensoryName": "Mouthfeel",
+                        "impressionOfQuality": 7,
+                        "comments": null
+                    },
+                    {
+                        "sensoryName": "Overall",
+                        "impressionOfQuality": 8,
+                        "comments": null
+                    }
+                ]
+            }
+        }
+    ]
+}
