@@ -14,10 +14,15 @@ import java.util.Date;
         requiredProperties = {"token"}
 )
 public class AccessToken {
+    @Schema(description = "Access token to use in the Bearer authorization header")
     String token;
+    @Schema(description = "Creation date relative to the server")
     Date creationDate;
+    @Schema(description = "Expiration date relative to the server")
     Date expirationDate;
+    @Schema(description = "Expiration period in minutes")
     Integer expiration;
+    @Schema(description = "Expiration period in minutes")
     Integer expirationInMinutes;
 
     public String getToken() {
