@@ -46,6 +46,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import org.apache.catalina.util.StringUtil;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -476,8 +477,16 @@ public class CuppingSessionService {
         if (sensoryNames == null) {
             sensoryNames = sensoryAttributeRepository.getNames();
         }
+        if (value == null) {
+            operResult.addWarning("Affective values should not be empty");
+            return false;
+        }
+        if (!StringUtils.hasText(value.getSensoryName())) {
+            operResult.addWarning("Affective values should have a sensory name");
+            return false;
+        }
         if (!sensoryNames.contains(value.getSensoryName())) {
-            operResult.addWarning(value.getSensoryName() + " is not recognized");
+            operResult.addWarning("Affective value " + value.getSensoryName() + " is not recognized");
             return false;
         }
         if (value.getImpressionOfQuality() == null || value.getImpressionOfQuality() == 0) {
@@ -532,7 +541,7 @@ public class CuppingSessionService {
             throw new IllegalArgumentException("API version value not valid");
         }
     }
-    private static Integer DEFAULT_API_VERSION = 1;
+    private static Integer DEFAULT_API_VERSION = 2;
     private ApiVersion checkApiVersion(CuppingSessionDto cuppingSession) {
         if (cuppingSession.getApiVersion() == null) {
             cuppingSession.setApiVersion(DEFAULT_API_VERSION);
