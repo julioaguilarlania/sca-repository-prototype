@@ -120,7 +120,6 @@ public class AssessmentDto implements Cloneable {
 
     @Override
     protected Object clone() throws CloneNotSupportedException {
-        super.clone();
         AssessmentDto aCopy = new AssessmentDto();
         
         aCopy.cupperId = this.cupperId;

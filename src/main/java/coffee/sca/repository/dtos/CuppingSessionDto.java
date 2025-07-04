@@ -114,7 +114,6 @@ public class CuppingSessionDto implements Cloneable {
 
     @Override
     public Object clone() throws CloneNotSupportedException {
-        super.clone();
         CuppingSessionDto clone = new CuppingSessionDto();
         
         clone.setApiVersion(this.apiVersion);
