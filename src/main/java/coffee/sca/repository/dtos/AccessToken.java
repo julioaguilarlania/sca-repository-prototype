@@ -1,19 +1,24 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package coffee.sca.repository.dtos;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.Date;
 
 /**
  *
  * @author JulioAguilar
  */
+@Schema(
+        name = "Access token",
+        type = "object",
+        description = "Container of the token to send as authorization.",
+        requiredProperties = {"token"}
+)
 public class AccessToken {
     String token;
     Date creationDate;
+    Date expirationDate;
     Integer expiration;
+    Integer expirationInMinutes;
 
     public String getToken() {
         return token;
@@ -31,6 +36,14 @@ public class AccessToken {
         this.creationDate = creationDate;
     }
 
+    public Date getExpirationDate() {
+        return expirationDate;
+    }
+
+    public void setExpirationDate(Date expirationDate) {
+        this.expirationDate = expirationDate;
+    }
+    
     public Integer getExpiration() {
         return expiration;
     }
@@ -38,6 +51,16 @@ public class AccessToken {
     public void setExpiration(Integer expiration) {
         this.expiration = expiration;
     }
+
+    public Integer getExpirationInMinutes() {
+        return expirationInMinutes;
+    }
+
+    public void setExpirationInMinutes(Integer expirationInMinutes) {
+        this.expirationInMinutes = expirationInMinutes;
+    }
+    
+    
     
     
 }

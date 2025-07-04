@@ -83,12 +83,16 @@ public class UserAccessService {
         AccessToken token = new AccessToken();
         token.setCreationDate(new Date());
         token.setExpiration(60);
+        token.setExpirationInMinutes(60);
         token.setToken(generateToken());
-            
-        user.setAccessToken(token.getToken());
+
         Calendar cal = Calendar.getInstance();
         cal.setTime(token.getCreationDate());
         cal.add(Calendar.MINUTE, 60);
+        
+        token.setExpirationDate(cal.getTime());
+        
+        user.setAccessToken(token.getToken());
         user.setAccessTokenExpiration(cal.getTime());
         userAccessRepository.save(user);
 
