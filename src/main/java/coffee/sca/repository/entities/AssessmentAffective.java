@@ -49,10 +49,10 @@ public class AssessmentAffective implements Serializable {
     @Basic
     @Column(name = "has_defect_moldy")
     private boolean hasDefectMoldy;
-    @Basic(optional = false)
+    @Basic
     @Column(name = "has_defect_phenolic")
     private boolean hasDefectPhenolic;
-    @Basic(optional = false)
+    @Basic
     @Column(name = "has_defect_potato")
     private boolean hasDefectPotato;
     // @Max(value=?)  @Min(value=?)//if you know range of your decimal fields consider using these annotations to enforce field validation
@@ -62,6 +62,12 @@ public class AssessmentAffective implements Serializable {
     @Basic(optional = false)
     @Column(name = "is_score_calculated")
     private boolean isScoreCalculated;
+    @Basic
+    @Column(name = "non_uniform_cups")
+    private int nonUniformCups;
+    @Basic
+    @Column(name = "deffective_cups")
+    private int deffectiveCups;
     @JoinColumn(name = "uid_sample", referencedColumnName = "uid_sample")
     @ManyToOne(optional = false)
     private CoffeeSample uidSample;
@@ -156,6 +162,22 @@ public class AssessmentAffective implements Serializable {
     public void setHasDefectPotato(boolean hasDefectPotato) {
         this.hasDefectPotato = hasDefectPotato;
     }
+    
+    public int getNonUniformCups() {
+        return nonUniformCups;
+    }
+
+    public void setNonUniformCups(int nonUniformCups) {
+        this.nonUniformCups = nonUniformCups;
+    }
+
+    public int getDeffectiveCups() {
+        return deffectiveCups;
+    }
+
+    public void setDeffectiveCups(int deffectiveCups) {
+        this.deffectiveCups = deffectiveCups;
+    }
 
     public BigDecimal getScore() {
         return score;
@@ -225,5 +247,7 @@ public class AssessmentAffective implements Serializable {
     public String toString() {
         return "AssessmentAffective[ uidAssessment=" + uidAssessment + " ]";
     }
+
+
     
 }

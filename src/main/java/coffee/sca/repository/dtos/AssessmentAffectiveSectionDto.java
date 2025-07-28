@@ -18,6 +18,8 @@ public class AssessmentAffectiveSectionDto {
     private Boolean hasDefectMoldy;
     private Boolean hasDefectPhenolic;
     private Boolean hasDefectPotato;
+    private int nonUniformCups;
+    private int deffectiveCups;
     private BigDecimal score;
     private Boolean isScoreCalculated;
     private List<AffectiveValueDto> values;
@@ -69,6 +71,22 @@ public class AssessmentAffectiveSectionDto {
 
     public void setHasDefectPotato(Boolean hasDefectPotato) {
         this.hasDefectPotato = hasDefectPotato;
+    }
+    
+    public int getNonUniformCups() {
+        return nonUniformCups;
+    }
+
+    public void setNonUniformCups(int nonUniformCups) {
+        this.nonUniformCups = nonUniformCups;
+    }
+
+    public int getDeffectiveCups() {
+        return deffectiveCups;
+    }
+
+    public void setDeffectiveCups(int deffectiveCups) {
+        this.deffectiveCups = deffectiveCups;
     }
 
     public BigDecimal getScore() {
