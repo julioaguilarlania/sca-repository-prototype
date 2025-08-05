@@ -117,6 +117,7 @@ public class UserAccessService {
         String newKey = generateToken();
         newKey = newKey.substring(0,newKey.length()-2);
         user.setAccessKey(passEncoder.encode(newKey));
+        user.setStatus("ACTIVE");
         userAccessRepository.saveAndFlush(user);
         LOGGER.trace("key:{}", user.getAccessKey());
         user.setTemp(newKey);
