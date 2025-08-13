@@ -1,6 +1,7 @@
 package coffee.sca.repository.config;
 
 import coffee.sca.repository.rest.AuthenticationInterceptor;
+import coffee.sca.repository.rest.ChecksumInterceptor;
 import coffee.sca.repository.rest.LogInterceptor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,11 +21,13 @@ public class WebConfig implements WebMvcConfigurer {
     private static final Logger LOGGER = LoggerFactory.getLogger(WebConfig.class);
     private final AuthenticationInterceptor auth;
     private final LogInterceptor log;
+    private final ChecksumInterceptor checksum;
 
-    public WebConfig(AuthenticationInterceptor auth, LogInterceptor log) {
+    public WebConfig(AuthenticationInterceptor auth, LogInterceptor log, ChecksumInterceptor cs) {
         LOGGER.debug("WebConfig({},{})", auth, log);
         this.auth = auth;
         this.log = log;
+        this.checksum = cs;
     }
 
  
@@ -41,6 +44,10 @@ public class WebConfig implements WebMvcConfigurer {
             registry.addInterceptor(log)
                     .addPathPatterns("/api/**")
                     .order(Ordered.LOWEST_PRECEDENCE);
+        }
+        if (checksum != null) {
+            registry.addInterceptor(checksum)
+                    .addPathPatterns("/api/cupping_session");
         }
     }
 
