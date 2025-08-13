@@ -2,6 +2,7 @@ package coffee.sca.repository.rest;
 
 import coffee.sca.repository.dtos.CuppingSessionDto;
 import coffee.sca.repository.dtos.CuppingSessionIdsDto;
+import coffee.sca.repository.services.ChecksumValidator;
 import coffee.sca.repository.services.CuppingSessionService;
 import coffee.sca.repository.services.OperationResult;
 import coffee.sca.repository.services.SessionExcelGenerator;
@@ -40,15 +41,17 @@ public class CuppingSessionController {
     
     private static final Logger LOGGER = LoggerFactory.getLogger(CuppingSessionController.class);
     CuppingSessionService cuppingSessionService;
+    ChecksumValidator csValidator;
     SessionExcelGenerator sessionExcelGenerator;
     //private final static String AUTHORIZATION_HEADER = "Authorization";
     private final static int HEADER_LIMIT = 8100;
 
-    public CuppingSessionController(CuppingSessionService cuppingSessionService, 
-            SessionExcelGenerator sessionExcelGenerator) {
+    public CuppingSessionController(CuppingSessionService cuppingSessionService, ChecksumValidator csValidator, SessionExcelGenerator sessionExcelGenerator) {
         this.cuppingSessionService = cuppingSessionService;
+        this.csValidator = csValidator;
         this.sessionExcelGenerator = sessionExcelGenerator;
     }
+
     
 
     @PostMapping(value="/cupping_session")
@@ -70,13 +73,20 @@ public class CuppingSessionController {
             HttpServletRequest request) {
         LOGGER.debug("POST /cupping_session");
         try {
-            String userUid = ((UUID) request.getAttribute(AuthenticationInterceptor.UID_ATTRIBUTE)).toString();
+            String userUid = String.valueOf((UUID) request.getAttribute(AuthenticationInterceptor.UID_ATTRIBUTE));
             String appName = (String) request.getAttribute(AuthenticationInterceptor.APP_ATTRIBUTE);
             if (!StringUtils.hasText(appName)) {
                 LOGGER.warn("Session submitted by non App user. UID: {}", userUid);
                 throw new IllegalAccessException("Session submitted by non App user.");
             }
             LOGGER.debug("App: {}", appName);
+            boolean isDuplicate = csValidator.isDuplicate(request);
+            if (isDuplicate) {
+                LOGGER.warn("Duplicate session from user {}", userUid);
+                return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY)
+                    .header("ERROR", "Cupping session is a duplicate of a previously uploaded session.")
+                    .build();
+            }
             tastingSession.setProviderId(appName);
             OperationResult<CuppingSessionIdsDto> result = cuppingSessionService.create(tastingSession);
             BodyBuilder respBuilder = ResponseEntity.ok();
