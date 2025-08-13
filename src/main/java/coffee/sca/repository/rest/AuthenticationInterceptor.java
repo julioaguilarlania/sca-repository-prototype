@@ -36,7 +36,6 @@ public class AuthenticationInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         LOGGER.debug("preHandle()");
-        //HandlerInterceptor.super.preHandle(request, response, handler); 
         String path = request.getServletPath();
         LOGGER.trace("Path: {}", path);
         try {
