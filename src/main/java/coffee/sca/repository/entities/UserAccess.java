@@ -14,6 +14,7 @@ import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
 import jakarta.persistence.Transient;
 import java.util.UUID;
+import java.time.ZonedDateTime;
 
 /**
  *
@@ -42,6 +43,9 @@ public class UserAccess implements Serializable {
     @Column(name = "access_token_expiration")
     @Temporal(TemporalType.TIMESTAMP)
     private Date accessTokenExpiration;
+    @Column(name = "last_login")
+    private ZonedDateTime lastLogin;
+    
     @JoinColumn(name = "role_name", referencedColumnName = "name")
     @ManyToOne(optional = false)
     private Role roleName;
@@ -113,6 +117,15 @@ public class UserAccess implements Serializable {
     public void setAccessTokenExpiration(Date accessTokenExpiration) {
         this.accessTokenExpiration = accessTokenExpiration;
     }
+
+    public ZonedDateTime getLastLogin() {
+        return lastLogin;
+    }
+
+    public void setLastLogin(ZonedDateTime lastLogin) {
+        this.lastLogin = lastLogin;
+    }
+    
 
     public Role getRoleName() {
         return roleName;

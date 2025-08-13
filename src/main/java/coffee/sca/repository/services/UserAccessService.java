@@ -15,6 +15,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.time.ZonedDateTime;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -94,6 +95,7 @@ public class UserAccessService {
         
         user.setAccessToken(token.getToken());
         user.setAccessTokenExpiration(cal.getTime());
+        user.setLastLogin(ZonedDateTime.now());
         userAccessRepository.save(user);
 
         return token;
