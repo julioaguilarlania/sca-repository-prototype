@@ -12,8 +12,21 @@ content-type: application/json
 
 ###
 # @name change_key
-POST {{host}}/api/users/d563ba27-64ce-4314-94bd-9f8f5f7c0d80/access_key
+POST {{host}}/api/users/_uid_/access_key
 Authorization: Bearer {{ admintoken }}
+
+###
+# New user registration
+@admintoken = {{ admin_token_request.response.body.token }}
+
+POST {{host}}/api/users/register
+Content-Type: application/json
+
+{
+    "name": "",
+    "email": "",
+    "role": "APPLICATION"
+}
 
 ###
 # @name tastify_token_request
@@ -21,8 +34,8 @@ POST {{host}}/api/auth/request_token
 content-type: application/json
 
 {
-    "email":"{{$dotenv TASTIFY_EMAIL}}",
-    "access_key":"{{$dotenv TASTIFY_ACCESS_KEY}}"
+    "email":"",
+    "access_key":""
 }
 ###
 @admintoken = {{ admin_token_request.response.body.token }}
@@ -35,15 +48,23 @@ Authorization: Bearer {{ admintoken }}
 
 
 ###
-# @name token_request
+# @name testing_token_request
 POST {{host}}/api/auth/request_token
 content-type: application/json
 
 {
     "email":"testing@lania.edu.mx",
-    "access_key":"{{$dotenv LANIA_TESTING_KEY}}"
+    "access_key":"{{$dotenv PROD_LANIA_TESTING_KEY}}"
 }
 
+###
+
+@token = {{ testing_token_request.response.body.token }}
+POST {{host}}/api/cupping_session
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+< ./session-catador-02.json
 ###
 
 @token = {{ tastify_token_request.response.body.token }}

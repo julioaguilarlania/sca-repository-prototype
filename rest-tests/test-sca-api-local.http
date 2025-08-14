@@ -39,6 +39,13 @@ Authorization: Bearer {{admintoken}}
 POST {{host}}/api/users/{{$dotenv LANIA_TESTING_ID}}/access_key
 Authorization: Bearer {{ admintoken }}
 
+###
+# Query assessments
+#@token = {{ admin_token_request.response.body.token }}
+GET {{host}}/api/assessments?startDate=2023-01-01&endDate=2024-06-05
+Authorization: Bearer {{admintoken}}
+Accept: application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+
 
 ###
 # @name token_request
@@ -56,13 +63,9 @@ POST {{host}}/api/cupping_session
 Authorization: Bearer {{testing_token}}
 Content-Type: application/json
 
-< ./session-catador-03.json
-###
-# Query assessments
-#@token = {{ admin_token_request.response.body.token }}
-GET {{host}}/api/assessments?startDate=2023-01-01&endDate=2024-06-05
-Authorization: Bearer {{token}}
-Accept: application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+< ./session-catador-04.json
+
+
 
 
 ###

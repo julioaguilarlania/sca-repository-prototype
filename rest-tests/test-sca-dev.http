@@ -1,5 +1,4 @@
-@host = http://localhost:8085
-#@host = https://sca-dev.lania.mx
+@host = https://sca-dev.lania.mx
 
 ###
 # Esto es un comentario
@@ -9,7 +8,20 @@ content-type: application/json
 
 {
     "email":"{{$dotenv ADMIN_EMAIL}}",
-    "access_key":"{{$dotenv PROD_ADMIN_KEY}}"
+    "access_key":"{{$dotenv ADMIN_DEV_KEY}}"
+}
+
+###
+# New user registration
+@admintoken = {{ admin_token_request.response.body.token }}
+
+POST {{host}}/api/users/register
+Content-Type: application/json
+
+{
+    "name": "",
+    "email": "",
+    "role": "APPLICATION"
 }
 
 ###
@@ -37,18 +49,36 @@ GET {{host}}/api/users?name=LANIA
 Authorization: Bearer {{admintoken}}
 
 ###
-POST {{host}}/api/users/{{$dotenv LANIA_TESTING_ID}}/access_key
+POST {{host}}/api/users/6c94bc09-6bb0-4fd9-ade0-8f8b0f5e8f52/access_key
 Authorization: Bearer {{ admintoken }}
 
 
 ###
 # @name token_request
 POST {{host}}/api/auth/request_token
-content-type: application/json
+Content-Type: application/json
 
 {
     "email":"testing@lania.edu.mx",
-    "access_key":"{{$dotenv LANIA_TESTING_KEY}}"
+    "access_key":"{{$dotenv DEV_LANIA_TESTING_KEY}}"
+}
+###
+# @name token_request
+POST {{host}}/api/auth/request_token
+Content-Type: application/json
+
+{
+    "email":"",
+    "access_key":""
+}
+###
+@testing_token = {{ token_request.response.body.token }}
+POST {{host}}/api/auth/refresh_token
+Authorization: Bearer {{testing_token}}
+Content-Type: application/json
+
+{
+    "token":"{{ testing_token }}"
 }
 
 ###
