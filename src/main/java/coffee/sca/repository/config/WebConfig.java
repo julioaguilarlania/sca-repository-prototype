@@ -45,10 +45,6 @@ public class WebConfig implements WebMvcConfigurer {
                     .addPathPatterns("/api/**")
                     .order(Ordered.LOWEST_PRECEDENCE);
         }
-        if (checksum != null) {
-            registry.addInterceptor(checksum)
-                    .addPathPatterns("/api/cupping_session");
-        }
     }
 
     @Override
