@@ -6,6 +6,7 @@ import coffee.sca.repository.services.ChecksumValidator;
 import coffee.sca.repository.services.CuppingSessionService;
 import coffee.sca.repository.services.OperationResult;
 import coffee.sca.repository.services.SessionExcelGenerator;
+import coffee.sca.repository.spring.NonDuplicateSession;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.headers.Header;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -69,7 +70,7 @@ public class CuppingSessionController {
                 headers = {@Header(name = "ERROR", description = "Details of the error")})
     })
     public ResponseEntity<CuppingSessionIdsDto> uploadTastingSession(
-            @RequestBody CuppingSessionDto tastingSession, 
+            @NonDuplicateSession CuppingSessionDto tastingSession, 
             HttpServletRequest request) {
         LOGGER.debug("POST /cupping_session");
         try {
@@ -80,7 +81,7 @@ public class CuppingSessionController {
                 throw new IllegalAccessException("Session submitted by non App user.");
             }
             LOGGER.debug("App: {}", appName);
-            boolean isDuplicate = csValidator.isDuplicate(request);
+            boolean isDuplicate = (tastingSession == null);
             if (isDuplicate) {
                 LOGGER.warn("Duplicate session from user {}", userUid);
                 return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY)

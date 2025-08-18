@@ -1,12 +1,16 @@
 package coffee.sca.repository.config;
 
+import coffee.sca.repository.daos.CuppingSessionChecksumDao;
 import coffee.sca.repository.rest.AuthenticationInterceptor;
-import coffee.sca.repository.rest.ChecksumInterceptor;
 import coffee.sca.repository.rest.LogInterceptor;
+import coffee.sca.repository.spring.DuplicateSessionValidationArgumentResolver;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.Ordered;
+import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
@@ -21,15 +25,16 @@ public class WebConfig implements WebMvcConfigurer {
     private static final Logger LOGGER = LoggerFactory.getLogger(WebConfig.class);
     private final AuthenticationInterceptor auth;
     private final LogInterceptor log;
-    private final ChecksumInterceptor checksum;
+    private final ObjectMapper objMapper;
+    private final CuppingSessionChecksumDao csDao;
 
-    public WebConfig(AuthenticationInterceptor auth, LogInterceptor log, ChecksumInterceptor cs) {
+    public WebConfig(AuthenticationInterceptor auth, LogInterceptor log,  ObjectMapper om, CuppingSessionChecksumDao csd) {
         LOGGER.debug("WebConfig({},{})", auth, log);
         this.auth = auth;
         this.log = log;
-        this.checksum = cs;
+        this.objMapper = om;
+        this.csDao = csd;
     }
-
  
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
@@ -51,7 +56,11 @@ public class WebConfig implements WebMvcConfigurer {
     public void addViewControllers(ViewControllerRegistry registry) {
         registry.addRedirectViewController("/v3/api-docs", "/api-docs");
     }
-    
-    
 
+    @Override
+    public void addArgumentResolvers(List<HandlerMethodArgumentResolver> resolvers) {
+        resolvers.add(new DuplicateSessionValidationArgumentResolver(objMapper, csDao));
+    }
+    
+    
 }
