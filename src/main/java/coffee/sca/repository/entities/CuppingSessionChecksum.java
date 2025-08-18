@@ -4,6 +4,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import java.time.ZonedDateTime;
 import java.util.UUID;
 
 /**
@@ -16,9 +17,13 @@ public class CuppingSessionChecksum {
 
     @Id
     @Column(name = "checksum")
-    private long checksum;
+    private Long checksum;
     @Column(name = "uid_user")
     private UUID uidUser;
+    @Column(name = "last_datetime")
+    private ZonedDateTime lastDatetime;
+    @Column(name = "count")
+    private Integer count;
 
     public CuppingSessionChecksum() {
     }
@@ -33,11 +38,11 @@ public class CuppingSessionChecksum {
     }
     
 
-    public long getChecksum() {
+    public Long getChecksum() {
         return checksum;
     }
 
-    public void setChecksum(long checksum) {
+    public void setChecksum(Long checksum) {
         this.checksum = checksum;
     }
 
@@ -48,4 +53,21 @@ public class CuppingSessionChecksum {
     public void setUidUser(UUID uidUser) {
         this.uidUser = uidUser;
     }
+
+    public ZonedDateTime getLastDatetime() {
+        return lastDatetime;
+    }
+
+    public void setLastDatetime(ZonedDateTime lastDatetime) {
+        this.lastDatetime = lastDatetime;
+    }
+
+    public Integer getCount() {
+        return count;
+    }
+
+    public void setCount(Integer count) {
+        this.count = count;
+    }
+    
 }
