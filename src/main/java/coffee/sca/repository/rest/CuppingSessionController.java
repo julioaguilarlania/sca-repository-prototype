@@ -2,7 +2,6 @@ package coffee.sca.repository.rest;
 
 import coffee.sca.repository.dtos.CuppingSessionDto;
 import coffee.sca.repository.dtos.CuppingSessionIdsDto;
-import coffee.sca.repository.services.ChecksumValidator;
 import coffee.sca.repository.services.CuppingSessionService;
 import coffee.sca.repository.services.OperationResult;
 import coffee.sca.repository.services.SessionExcelGenerator;
@@ -42,14 +41,12 @@ public class CuppingSessionController {
     
     private static final Logger LOGGER = LoggerFactory.getLogger(CuppingSessionController.class);
     CuppingSessionService cuppingSessionService;
-    ChecksumValidator csValidator;
     SessionExcelGenerator sessionExcelGenerator;
     //private final static String AUTHORIZATION_HEADER = "Authorization";
     private final static int HEADER_LIMIT = 8100;
 
-    public CuppingSessionController(CuppingSessionService cuppingSessionService, ChecksumValidator csValidator, SessionExcelGenerator sessionExcelGenerator) {
+    public CuppingSessionController(CuppingSessionService cuppingSessionService, SessionExcelGenerator sessionExcelGenerator) {
         this.cuppingSessionService = cuppingSessionService;
-        this.csValidator = csValidator;
         this.sessionExcelGenerator = sessionExcelGenerator;
     }
 
