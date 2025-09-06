@@ -75,6 +75,7 @@ ASSESSMENTS_AFF_QRY = """SELECT
  """
 
 ASSESSMENTS_DESC_QRY = """SELECT
+    a.uid_assessment,
     a.assessment_date,
     a.assessment_type,
     a.purpose,
