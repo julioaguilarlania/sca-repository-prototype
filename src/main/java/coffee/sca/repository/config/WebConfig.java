@@ -1,10 +1,8 @@
 package coffee.sca.repository.config;
 
-import coffee.sca.repository.daos.CuppingSessionChecksumDao;
 import coffee.sca.repository.rest.AuthenticationInterceptor;
 import coffee.sca.repository.rest.LogInterceptor;
 import coffee.sca.repository.spring.DuplicateSessionValidationArgumentResolver;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,15 +23,12 @@ public class WebConfig implements WebMvcConfigurer {
     private static final Logger LOGGER = LoggerFactory.getLogger(WebConfig.class);
     private final AuthenticationInterceptor auth;
     private final LogInterceptor log;
-    private final ObjectMapper objMapper;
-    private final CuppingSessionChecksumDao csDao;
+    private final DuplicateSessionValidationArgumentResolver cuppingSessionRequestHandler;
 
-    public WebConfig(AuthenticationInterceptor auth, LogInterceptor log,  ObjectMapper om, CuppingSessionChecksumDao csd) {
-        LOGGER.debug("WebConfig({},{})", auth, log);
+    public WebConfig(AuthenticationInterceptor auth, LogInterceptor log, DuplicateSessionValidationArgumentResolver cuppingSessionRequestHandler) {
         this.auth = auth;
         this.log = log;
-        this.objMapper = om;
-        this.csDao = csd;
+        this.cuppingSessionRequestHandler = cuppingSessionRequestHandler;
     }
  
     @Override
@@ -59,7 +54,7 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addArgumentResolvers(List<HandlerMethodArgumentResolver> resolvers) {
-        resolvers.add(new DuplicateSessionValidationArgumentResolver(objMapper, csDao));
+        resolvers.add(cuppingSessionRequestHandler);
     }
     
     
