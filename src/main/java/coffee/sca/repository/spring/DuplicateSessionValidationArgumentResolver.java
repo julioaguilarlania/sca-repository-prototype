@@ -1,7 +1,9 @@
 package coffee.sca.repository.spring;
 
 import coffee.sca.repository.daos.CuppingSessionChecksumDao;
+import coffee.sca.repository.daos.JsonBody_SessionDao;
 import coffee.sca.repository.entities.CuppingSessionChecksum;
+import coffee.sca.repository.entities.JsonBody_Session;
 import coffee.sca.repository.rest.AuthenticationInterceptor;
 import org.springframework.core.MethodParameter;
 import org.springframework.web.bind.support.WebDataBinderFactory;
@@ -18,11 +20,14 @@ import net.jpountz.xxhash.XXHash64;
 import net.jpountz.xxhash.XXHashFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 import org.springframework.util.StreamUtils;
 import org.springframework.web.context.request.RequestAttributes;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 
 
+@Component
 public class DuplicateSessionValidationArgumentResolver implements HandlerMethodArgumentResolver {
     private static final Logger LOGGER = LoggerFactory.getLogger(DuplicateSessionValidationArgumentResolver.class);
     private static final XXHash64 hasher;
@@ -35,13 +40,18 @@ public class DuplicateSessionValidationArgumentResolver implements HandlerMethod
     
     private final ObjectMapper objectMapper;
     private final CuppingSessionChecksumDao cscsDao;
+    private final JsonBody_SessionDao jsonDao;
+    public static final String SAVED_JSON_ID = "JSON_BODY_ID";
+    
+    @Value("${sca.dev.save_sessions:false}")
+    Boolean saveSessions;
 
-    public DuplicateSessionValidationArgumentResolver(ObjectMapper objectMapper, CuppingSessionChecksumDao cscsDao) {
+    public DuplicateSessionValidationArgumentResolver(ObjectMapper objectMapper, CuppingSessionChecksumDao cscsDao, JsonBody_SessionDao jsonDao) {
         this.objectMapper = objectMapper;
         this.cscsDao = cscsDao;
+        this.jsonDao = jsonDao;
     }
 
-    
     
     @Override
     public boolean supportsParameter(MethodParameter methodParameter) {
@@ -76,7 +86,19 @@ public class DuplicateSessionValidationArgumentResolver implements HandlerMethod
             cs.setCount(1);
             cs.setLastDatetime(ZonedDateTime.now());
             cscsDao.save(cs);
+            
+            if (saveSessions) {
+                saveSession(jsonPayload, httpServletRequest);
+            }
+            
             return objectMapper.treeToValue(objectMapper.readTree(jsonPayload), methodParameter.getParameterType());
         }
+    }
+    
+    private void saveSession(String jsonBody, HttpServletRequest request) {
+        JsonBody_Session jsonSession = new JsonBody_Session(jsonBody.strip());
+        jsonSession = jsonDao.save(jsonSession);
+        Long jsonId = jsonSession.getId();
+        request.setAttribute(SAVED_JSON_ID, jsonId);
     }
 }
