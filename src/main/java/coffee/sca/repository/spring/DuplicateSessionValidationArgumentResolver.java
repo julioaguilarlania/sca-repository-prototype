@@ -96,7 +96,8 @@ public class DuplicateSessionValidationArgumentResolver implements HandlerMethod
     }
     
     private void saveSession(String jsonBody, HttpServletRequest request) {
-        JsonBody_Session jsonSession = new JsonBody_Session(jsonBody.strip());
+        String json = jsonBody.strip().replaceAll("\\s+", "");
+        JsonBody_Session jsonSession = new JsonBody_Session(json);
         jsonSession = jsonDao.save(jsonSession);
         Long jsonId = jsonSession.getId();
         request.setAttribute(SAVED_JSON_ID, jsonId);
