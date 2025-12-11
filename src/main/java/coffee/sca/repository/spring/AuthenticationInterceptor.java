@@ -1,4 +1,4 @@
-package coffee.sca.repository.rest;
+package coffee.sca.repository.spring;
 
 import coffee.sca.repository.daos.UserAccessDao;
 import coffee.sca.repository.entities.UserAccess;
@@ -20,6 +20,8 @@ import org.springframework.web.servlet.HandlerInterceptor;
 @Component
 public class AuthenticationInterceptor implements HandlerInterceptor {
 
+    public final static String UID_HEADER = "X-SCA-UID";
+    public final static String APP_HEADER = "X-SCA-APP";
     public final static String UID_ATTRIBUTE = "USER_UID";
     public final static String ROLE_ATTRIBUTE = "ROLE";
     public final static String APP_ATTRIBUTE = "APPLICATION";
@@ -58,7 +60,7 @@ public class AuthenticationInterceptor implements HandlerInterceptor {
     
     
     
-    public UserAccess getUser(HttpServletRequest request) {
+    public UserAccess getUser(HttpServletRequest request) throws AuthorizationException {
         LOGGER.debug("getUser()");
         String authHeader = request.getHeader(AUTHORIZATION_HEADER);
         if (authHeader == null || !authHeader.trim().startsWith("Bearer ")) {
