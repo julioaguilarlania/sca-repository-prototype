@@ -1,6 +1,6 @@
 package coffee.sca.repository.config;
 
-import coffee.sca.repository.rest.AuthenticationInterceptor;
+import coffee.sca.repository.spring.AuthenticationInterceptor;
 import coffee.sca.repository.rest.LogInterceptor;
 import coffee.sca.repository.spring.DuplicateSessionValidationArgumentResolver;
 import java.util.List;

@@ -15,6 +15,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 /**
  *
@@ -48,7 +50,8 @@ public class Farm implements Serializable {
     private String soilType;
     @Column(name = "agricultural_style")
     private String agriculturalStyle;
-    @Column(name = "extended_information")
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "extended_information", columnDefinition = "jsonb")
     private Object extendedInformation;
     @ManyToMany(mappedBy = "farmCollection")
     private Collection<CoffeeVariety> coffeeVarietyCollection;

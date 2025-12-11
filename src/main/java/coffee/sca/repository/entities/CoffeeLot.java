@@ -13,6 +13,8 @@ import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
 import java.util.UUID;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 /**
  *
@@ -44,7 +46,8 @@ public class CoffeeLot implements Serializable {
     private String bagWeight;
     @Column(name = "packaging_material")
     private String packagingMaterial;
-    @Column(name = "extended_information")
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "extended_information", columnDefinition = "jsonb")
     private Object extendedInformation;
     @OneToMany(mappedBy = "uidLot")
     private Collection<CoffeeSample> coffeeSampleCollection;

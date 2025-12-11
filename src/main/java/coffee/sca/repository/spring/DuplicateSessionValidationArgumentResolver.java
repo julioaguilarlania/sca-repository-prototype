@@ -4,7 +4,7 @@ import coffee.sca.repository.daos.CuppingSessionChecksumDao;
 import coffee.sca.repository.daos.JsonBody_SessionDao;
 import coffee.sca.repository.entities.CuppingSessionChecksum;
 import coffee.sca.repository.entities.JsonBody_Session;
-import coffee.sca.repository.rest.AuthenticationInterceptor;
+import coffee.sca.repository.spring.AuthenticationInterceptor;
 import org.springframework.core.MethodParameter;
 import org.springframework.web.bind.support.WebDataBinderFactory;
 import org.springframework.web.context.request.NativeWebRequest;

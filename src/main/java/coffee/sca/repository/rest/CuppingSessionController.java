@@ -7,6 +7,7 @@ import coffee.sca.repository.entities.JsonBody_Session;
 import coffee.sca.repository.services.CuppingSessionService;
 import coffee.sca.repository.services.OperationResult;
 import coffee.sca.repository.services.SessionExcelGenerator;
+import coffee.sca.repository.spring.AuthenticationInterceptor;
 import coffee.sca.repository.spring.DuplicateSessionValidationArgumentResolver;
 import coffee.sca.repository.spring.NonDuplicateSession;
 import io.swagger.v3.oas.annotations.Operation;
